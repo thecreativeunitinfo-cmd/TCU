@@ -1,0 +1,118 @@
+import React, { Suspense } from "react";
+import { buildPageMetadata } from "@/lib/seo";
+import { collaboratorProcess, collaboratorRoles } from "@/content/roles";
+import { siteConfig } from "@/content/site";
+import { JoinForm } from "@/components/JoinForm";
+
+export const metadata = buildPageMetadata({
+  title: "Join The Unit",
+  description:
+    "Register as a freelance creator, influencer, photographer, videographer, video editor, graphic designer, or web developer with The Creative Unit across Chhatrapati Sambhajinagar (Aurangabad), Pune, Mumbai, and Nashik.",
+  path: "/join",
+});
+
+export default function JoinPage() {
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
+      <header className="max-w-4xl space-y-5 border-b border-white/15 pb-12">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-stack-yellow">
+          Collaborator Network
+        </p>
+        <h1 className="font-display text-4xl uppercase leading-[0.96] text-ink sm:text-5xl lg:text-6xl">
+          Build Campaigns &amp; Productions With The Unit.
+        </h1>
+        <p className="text-lg leading-relaxed text-ink-muted">
+          We collaborate with independent talent across{" "}
+          {siteConfig.contact.citiesServed.join(", ")} (including Aurangabad). Submit your
+          craft and portfolio once—every registration lands directly in our Collaborators
+          sheet and opens WhatsApp for quick coordination.
+        </p>
+      </header>
+
+      {/* 8 Collaborator Roles */}
+      <section className="border-b border-white/15 py-14">
+        <div className="mb-8 space-y-2">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-stack-orange">
+            Eight Disciplines
+          </p>
+          <h2 className="font-display text-3xl uppercase text-ink sm:text-4xl">
+            Who We Collaborate With
+          </h2>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {collaboratorRoles.map((role) => (
+            <article
+              key={role.slug}
+              className="border border-white/14 bg-surface p-5"
+              style={{ borderTopWidth: "3px", borderTopColor: role.accentColor }}
+            >
+              <span className="font-mono text-xs font-bold text-mist">
+                {role.number}
+              </span>
+              <h3 className="mt-2 font-display text-2xl uppercase tracking-wide text-ink">
+                {role.title}
+              </h3>
+              <p className="mt-2 text-xs leading-relaxed text-ink-muted">
+                {role.description}
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* 3-Step Onboarding + Registration Form */}
+      <section className="grid gap-10 pt-12 sm:gap-12 sm:pt-14 lg:grid-cols-12">
+        <div className="min-w-0 space-y-6 lg:col-span-5">
+          <div className="space-y-2">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-stack-teal">
+              3-Step Onboarding
+            </p>
+            <h2 className="font-display text-3xl uppercase text-ink sm:text-4xl">
+              How Collaborations Work
+            </h2>
+          </div>
+
+          <div className="space-y-4">
+            {collaboratorProcess.map((item) => (
+              <div
+                key={item.step}
+                className="border border-white/14 bg-surface p-5"
+              >
+                <span className="font-mono text-xs font-bold uppercase tracking-widest text-stack-yellow">
+                  {item.step}
+                </span>
+                <h3 className="mt-1 font-display text-xl uppercase text-ink">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="min-w-0 lg:col-span-7">
+          <div className="mb-5 space-y-1">
+            <h2 className="font-display text-3xl uppercase text-ink">
+              Collaborator Registration
+            </h2>
+            <p className="text-sm text-ink-muted">
+              Fill in your craft, base city, and a link to your best work.
+            </p>
+          </div>
+          <Suspense
+            fallback={
+              <div className="border border-white/15 bg-surface p-8 text-sm text-mist">
+                Loading registration form...
+              </div>
+            }
+          >
+            <JoinForm />
+          </Suspense>
+        </div>
+      </section>
+    </div>
+  );
+}

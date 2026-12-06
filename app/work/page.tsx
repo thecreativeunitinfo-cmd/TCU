@@ -1,0 +1,41 @@
+import React, { Suspense } from "react";
+import { buildPageMetadata } from "@/lib/seo";
+import { WorkFilterGrid } from "@/components/WorkFilterGrid";
+
+export const metadata = buildPageMetadata({
+  title: "Our Work",
+  description:
+    "Explore brand case studies and retainer work across Lifestyle & Retail, Fashion & Apparel, Entertainment, Real Estate, Travel, Renewable Energy, Healthcare, Education, and Food & Hospitality.",
+  path: "/work",
+});
+
+export default function WorkPage() {
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
+      <header className="max-w-4xl space-y-5 border-b border-white/15 pb-12">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-stack-orange">
+          Selected Proof &amp; Client Roster
+        </p>
+        <h1 className="font-display text-4xl uppercase leading-[0.96] text-ink sm:text-5xl lg:text-6xl">
+          Work That Builds Real Showroom &amp; Digital Recall.
+        </h1>
+        <p className="text-lg leading-relaxed text-ink-muted">
+          Filter by industry sector or service capability. Every label matches our active
+          brand portfolio—never generic placeholders.
+        </p>
+      </header>
+
+      <div className="mt-10">
+        <Suspense
+          fallback={
+            <div className="border border-white/15 bg-surface p-8 text-sm text-mist">
+              Loading brand filters...
+            </div>
+          }
+        >
+          <WorkFilterGrid />
+        </Suspense>
+      </div>
+    </div>
+  );
+}

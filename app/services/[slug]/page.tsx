@@ -1,0 +1,189 @@
+import React from "react";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
+import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
+import { getServiceBySlug, services } from "@/content/services";
+import { getCasesByService } from "@/content/cases";
+import { CaseCard } from "@/components/CaseCard";
+
+interface ServiceDetailProps {
+  params: Promise<{ slug: string }>;
+}
+
+export async function generateStaticParams() {
+  return services.map((service) => ({ slug: service.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: ServiceDetailProps): Promise<Metadata> {
+  const { slug } = await params;
+  const service = getServiceBySlug(slug);
+  if (!service) {
+    return buildPageMetadata({
+      title: "Service Not Found",
+      description: "Requested service could not be found.",
+      path: `/services/${slug}`,
+    });
+  }
+  return buildPageMetadata({
+    title: service.title,
+    description: `${service.shortDescription} Offered by The Creative Unit in Chhatrapati Sambhajinagar (Aurangabad), Pune, Mumbai, and Nashik.`,
+    path: `/services/${service.slug}`,
+  });
+}
+
+export default async function ServiceDetailPage({ params }: ServiceDetailProps) {
+  const { slug } = await params;
+  const service = getServiceBySlug(slug);
+
+  if (!service) {
+    notFound();
+  }
+
+  const relatedCases = getCasesByService(service.slug);
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+      <Link
+        href="/services"
+        className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-mist transition hover:text-ink"
+      >
+        <ArrowLeft className="h-4 w-4" />
+        All Services
+      </Link>
+
+      <header className="mt-8 border-b border-white/15 pb-12">
+        <div className="flex items-center gap-3">
+          <span
+            className="h-3 w-3"
+            style={{ backgroundColor: service.accentColor }}
+            aria-hidden="true"
+          />
+          <span className="font-mono text-xs font-bold tracking-widest text-mist">
+            SERVICE {service.number}
+          </span>
+        </div>
+
+        <h1 className="mt-4 font-display text-4xl uppercase leading-none text-ink sm:text-5xl lg:text-6xl">
+          {service.title}
+        </h1>
+
+        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-ink-muted">
+          {service.summary}
+        </p>
+
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+          <Link
+            href={`/contact?service=${encodeURIComponent(service.title)}`}
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 bg-stack-orange px-6 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-black transition hover:bg-stack-yellow sm:w-auto"
+          >
+            Enquire about {service.title}
+            <ArrowUpRight className="h-4 w-4" />
+          </Link>
+          <Link
+            href="/work"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 border border-white/25 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-ink transition hover:border-stack-teal hover:text-stack-teal sm:w-auto"
+          >
+            Browse client work
+          </Link>
+        </div>
+      </header>
+
+      {/* Sub-services & Delivery */}
+      <section className="grid gap-10 border-b border-white/15 py-14 lg:grid-cols-12">
+        <div className="space-y-5 lg:col-span-6">
+          <h2 className="font-display text-3xl uppercase text-ink">
+            What&apos;s Included
+          </h2>
+          <ul className="space-y-3">
+            {service.subServices.map((item) => (
+              <li
+                key={item}
+                className="flex items-start gap-3 border border-white/12 bg-surface p-4 text-sm text-ink"
+              >
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-stack-teal" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="space-y-5 lg:col-span-6">
+          <h2 className="font-display text-3xl uppercase text-ink">
+            How TCU Delivers It
+          </h2>
+          <ol className="space-y-3">
+            {service.howWeDeliver.map((step, index) => (
+              <li
+                key={step}
+                className="flex items-start gap-4 border border-white/12 bg-surface p-4 text-sm text-ink-muted"
+              >
+                <span className="font-mono text-xs font-bold text-stack-yellow">
+                  0{index + 1}
+                </span>
+                <span>{step}</span>
+              </li>
+            ))}
+          </ol>
+
+          <div className="border-l-4 border-stack-orange bg-surface p-5">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-mist">
+              Best Fit For
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-ink">{service.idealFor}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Related Cases */}
+      <section className="pt-14">
+        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-stack-yellow">
+              Related Work
+            </p>
+            <h2 className="mt-1 font-display text-3xl uppercase text-ink sm:text-4xl">
+              Brands Using {service.title}
+            </h2>
+          </div>
+          <Link
+            href={`/work?service=${service.slug}`}
+            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-stack-teal hover:underline"
+          >
+            Filter all {service.title} work
+            <ArrowUpRight className="h-4 w-4" />
+          </Link>
+        </div>
+
+        {relatedCases.length > 0 ? (
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {relatedCases.map((item) => (
+              <CaseCard key={item.slug} item={item} />
+            ))}
+          </div>
+        ) : (
+          <div className="border border-white/15 bg-surface p-8">
+            <p className="text-sm text-ink-muted">
+              See how we pair {service.title} with our full production workflow across
+              our{" "}
+              <Link href="/work" className="text-stack-yellow underline">
+                client showcase
+              </Link>{" "}
+              and{" "}
+              <Link
+                href="/divisions/ai-productions"
+                className="text-stack-teal underline"
+              >
+                TCU AI Productions
+              </Link>
+              .
+            </p>
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}
