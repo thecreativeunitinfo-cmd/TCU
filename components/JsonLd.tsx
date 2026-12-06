@@ -23,6 +23,7 @@ export function JsonLd() {
       streetAddress: siteConfig.contact.officeAddress,
       addressLocality: siteConfig.contact.officeCity,
       addressRegion: siteConfig.contact.officeRegion,
+      postalCode: siteConfig.contact.officePostalCode,
       addressCountry: "IN",
     },
     areaServed: siteConfig.contact.localSeoAreas.map((city) => ({

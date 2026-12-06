@@ -24,7 +24,7 @@ export interface Pillar {
   description: string;
 }
 
-const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://thecreativeunit.net.in";
+const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://thecreativeunit.in";
 export const SITE_URL = rawSiteUrl.replace(/\/+$/, "");
 
 export const siteConfig = {
@@ -59,19 +59,19 @@ export const siteConfig = {
     whatsappUrl: "https://wa.me/917709775505",
     email: "thecreativeunit.info@gmail.com",
     emailHref: "mailto:thecreativeunit.info@gmail.com",
-    // TODO(decision): Confirm exact street/building address and Google Maps Place ID to match Google Business Profile.
     officeAddress:
-      "The Creative Unit Studio, Chhatrapati Sambhajinagar (Aurangabad), Maharashtra 431001, India",
+      "The Creative Unit, 8th Floor Tridal Apartment, Naralibag, Chhatrapati Sambhajinagar, Maharashtra 431001",
     officeCity: "Chhatrapati Sambhajinagar",
     officeLegacyCity: "Aurangabad",
     officeRegion: "Maharashtra",
+    officePostalCode: "431001",
     // TODO(decision): Confirm exact studio opening hours shown on Google Business Profile.
     officeHours: "Monday – Saturday, 10:00 AM – 7:00 PM IST",
     // TODO(decision): Replace with exact Google Business Profile share link once verification completes.
     googleBusinessProfileUrl:
-      "https://www.google.com/maps/search/?api=1&query=Chhatrapati+Sambhajinagar+Maharashtra",
+      "https://www.google.com/maps/search/?api=1&query=Tridal+Apartment,+Naralibag,+Chhatrapati+Sambhajinagar,+Maharashtra+431001",
     mapEmbedUrl:
-      "https://www.google.com/maps?q=Chhatrapati+Sambhajinagar,Maharashtra&output=embed",
+      "https://www.google.com/maps?q=Tridal+Apartment,+Naralibag,+Chhatrapati+Sambhajinagar,+Maharashtra+431001&output=embed",
     citiesServed: [
       "Chhatrapati Sambhajinagar",
       "Pune",
