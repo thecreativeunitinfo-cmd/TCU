@@ -6,7 +6,7 @@ All marketing pages are pre-rendered as static HTML (`○ Static` or `● SSG` v
 
 | Route | File | Purpose |
 | --- | --- | --- |
-| `/` | `page.tsx` | Home (Typography-led Hero with kinetic spectrum motion, Agency Showreel, Services, Sectors, Name Marquee, 2-card Selected Work spotlight, 5 Steps, compact Divisions, Collaborator band, CTA, legacy `#hash` redirects) |
+| `/` | `page.tsx` | Home (Typography-led Hero with kinetic spectrum motion, Agency Showreel, Services, Sectors, Name Marquee, 3-card Selected Work spotlight, 5 Steps, compact Divisions, Collaborator band, CTA, legacy `#hash` redirects) |
 | `/about` | `about/page.tsx` | Philosophy, 3 pillars, Chhatrapati Sambhajinagar studio visual, Founder profile |
 | `/services` | `services/page.tsx` | All 8 core services |
 | `/services/[slug]` | `services/[slug]/page.tsx` | Service detail, sub-services, delivery workflow, related cases, preset `/contact?service=` link |
