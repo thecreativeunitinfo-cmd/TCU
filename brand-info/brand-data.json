@@ -1,0 +1,210 @@
+{
+  "brand": {
+    "name": "The Creative Unit",
+    "shortName": "TCU",
+    "founded": "2026-01-01",
+    "positioning": "Creative | Brand Management | Digital Marketing | Production",
+    "tagline": "We don't just create content. We create brand experiences.",
+    "vision": "To be a strategic growth partner for local retail businesses, not just a reel-making agency.",
+    "founder": {
+      "name": "Shubham S. Toke",
+      "title": "Founder & Head of Operations",
+      "focusAreas": [
+        "Creative entrepreneurship",
+        "Digital marketing",
+        "Brand management",
+        "AI-powered creativity",
+        "Campaign development",
+        "Content production",
+        "Brand collaborations"
+      ]
+    },
+    "contact": {
+      "phone": "+91 77097 75505",
+      "whatsappNumber": "917709775505",
+      "email": "thecreativeunit.info@gmail.com",
+      "office": "Visit-ready office in Chhatrapati Sambhajinagar (Aurangabad), Maharashtra, India",
+      "areasServed": [
+        "Chhatrapati Sambhajinagar",
+        "Aurangabad",
+        "Pune",
+        "Mumbai",
+        "Nashik"
+      ],
+      "websites": ["https://thecreativeunit.in/", "https://thecreativeunit.net.in/"]
+    },
+    "socials": {
+      "instagramMain": "https://www.instagram.com/thecreativeunit.in/",
+      "instagramInside": "https://www.instagram.com/inside.tcu/",
+      "instagramUnfiltered": "https://www.instagram.com/unfiltered.tcu/",
+      "facebook": "https://www.facebook.com/profile.php?id=61593372303836",
+      "facebookPageId": "61593372303836",
+      "youtube": "https://www.youtube.com/@Thecreativeunit.In01"
+    },
+    "publicWebsiteRules": {
+      "clientsDisplay": "Text names only, never client logos",
+      "publicPricing": false,
+      "inventedTestimonials": false,
+      "aiImageryLabel": "AI visual by TCU",
+      "disallowedPhoneNumbers": ["+91 98505 11502"]
+    }
+  },
+  "team": [
+    {
+      "name": "Shubham S. Toke",
+      "role": "Founder & Head of Operations",
+      "responsibilities": "Leadership, strategy, client partnerships, AI experimentation, face of TCU Content Operating System."
+    },
+    {
+      "name": "Vaibhav",
+      "role": "Creative Head",
+      "responsibilities": "Writes scripts, works as anchor/model, handles client contact."
+    },
+    {
+      "name": "Naveen",
+      "role": "Head of Cinematography",
+      "responsibilities": "Runs all shoots and edits."
+    },
+    {
+      "name": "Raj Ingle",
+      "role": "Designer & Editor",
+      "responsibilities": "Designs and edits carousels and stories."
+    },
+    {
+      "name": "Tannu",
+      "role": "HR & Production Support",
+      "responsibilities": "HR plus extra help with filming and editing."
+    },
+    {
+      "name": "Yash",
+      "role": "Full Stack Developer & Event Head",
+      "responsibilities": "Full stack web/system development and event management."
+    }
+  ],
+  "visualSystems": {
+    "logoLedRedesign": {
+      "colors": {
+        "paper": "#FFFFFF",
+        "ink": "#000000",
+        "navy": "#002157",
+        "sheetMagenta": "#C600EE",
+        "sheetYellow": "#EAD51B",
+        "sheetTeal": "#7DCDCB",
+        "sheetRed": "#FF0000",
+        "sheetOrange": "#F06522",
+        "grey60": "#5C5C5C",
+        "mist": "#B8C2D9"
+      },
+      "typography": {
+        "latin": "Schibsted Grotesk (400-900) / Neue Haas Grotesk",
+        "devanagari": "Mukta",
+        "headlineConvention": "Lowercase ending with a full stop (.)"
+      },
+      "cornerRadius": "0px",
+      "stackOrderTopToBottom": ["#F06522", "#FF0000", "#7DCDCB", "#EAD51B", "#C600EE"]
+    },
+    "legacyCollateral": {
+      "fonts": ["Anton", "Montserrat"],
+      "colors": {
+        "lime": "#B0FB24",
+        "blue": "#0466D1",
+        "magenta": "#EE00AE",
+        "charcoal": "#262626"
+      },
+      "logo": "Circular badge / official TCU mark, always used without changes"
+    }
+  },
+  "retainerModel": {
+    "activeRetainerCountApprox": 20,
+    "previousRetainerCountApprox": 10,
+    "platforms": ["Instagram", "Facebook", "YouTube"],
+    "exampleMonthlyDeliverables": {
+      "reels": 8,
+      "carousels": 8,
+      "stories": 10,
+      "paidAds": ["Meta Ads", "Google Ads"]
+    },
+    "billingCloseDays": [1, 10, 15],
+    "salesCatalogue": {
+      "serviceCategories": 19,
+      "retainerTiers": 3
+    }
+  },
+  "services": [
+    "Digital Marketing",
+    "Performance Marketing",
+    "Creative & Graphic Design",
+    "Video & Content Production",
+    "AI-Powered Creativity",
+    "Influencer Marketing",
+    "Brand Management",
+    "Event & Wedding Content"
+  ],
+  "divisions": [
+    {
+      "name": "The Creative Unit",
+      "handle": "@thecreativeunit.in",
+      "url": "https://www.instagram.com/thecreativeunit.in/",
+      "focus": "Official brand campaigns and creative work."
+    },
+    {
+      "name": "Inside TCU",
+      "handle": "@inside.tcu",
+      "url": "https://www.instagram.com/inside.tcu/",
+      "focus": "Behind-the-scenes content from shoots and the team."
+    },
+    {
+      "name": "Unfiltered TCU",
+      "handle": "@unfiltered.tcu",
+      "url": "https://www.instagram.com/unfiltered.tcu/",
+      "focus": "Wedding and event content, influencer management, and city culture and lifestyle content."
+    },
+    {
+      "name": "TCU AI Productions",
+      "handle": "YouTube @Thecreativeunit.In01",
+      "url": "https://www.youtube.com/@Thecreativeunit.In01",
+      "focus": "AI film division; first showreel is a 45-second historical film about Sambhajinagar with Marathi narration made with Higgsfield."
+    }
+  ],
+  "operations": {
+    "contentTracker": "Agency Content Tracker (.xlsx) with dashboard",
+    "agencyOs": "Web dashboard in development with Supabase sync, tasks, calendar, invoicing, and client management",
+    "chatbot": "n8n chatbot with Google Sheets knowledge base for FAQs, contact info, and influencer enquiries",
+    "scheduler": "Publer for Instagram, Facebook, and YouTube",
+    "productionManual": "46-page cinematography guide with brand shooting playbooks and an 8-week skills program",
+    "founderContentRoadmap": "TCU Content Operating System (90-day roadmap with Shubham as the face)"
+  },
+  "currentProjectsNovDec2026": [
+    "Website rebuild (Next.js/React, Netlify, thecreativeunit.net.in / thecreativeunit.in)",
+    "Google Business Profile for Chhatrapati Sambhajinagar office",
+    "LinkedIn company page",
+    "MSME business loan application with Bank of Maharashtra (Bajrang Chowk branch)"
+  ],
+  "clients": [
+    { "name": "OMARA Furnishings", "sector": "Lifestyle & Retail", "handle": "omara_furnishings", "note": "Instagram strategy overhaul" },
+    { "name": "Tanwani's Kids Fun Zone", "sector": "Entertainment", "handle": "kidsfunzone22", "note": "3 locations (7 Hills, Osmanpura, Waluj)" },
+    { "name": "Kalasagar", "sector": "Entertainment", "handle": "kalasagar.official", "note": "Ultimate entertainment" },
+    { "name": "Nexora Homes", "sector": "Real Estate", "handle": "nex.orahomes", "note": "Homes" },
+    { "name": "Woodzone", "sector": "Lifestyle & Retail", "handle": "_wood_zone", "note": "Furniture and interiors" },
+    { "name": "Brain Booster", "sector": "Education", "handle": "rightbrainbooster", "note": "Build a strong foundation" },
+    { "name": "Sai Kids Wear", "sector": "Fashion & Apparel", "handle": "saikids.wear", "note": "Kids wear" },
+    { "name": "Rajwadi Fashion", "sector": "Fashion & Apparel", "handle": "rajwadi.fashion", "note": "Fashion retail" },
+    { "name": "Nisha Group", "sector": "Real Estate", "handle": "nisha.group.official", "note": "Real estate" },
+    { "name": "Jaingiri Travels", "sector": "Travel & Experiences", "handle": "jaingiritravels", "note": "Google Ads" },
+    { "name": "Dr. Gangwal's Homeocare", "sector": "Healthcare", "handle": "dr._gangwals_homeocare", "note": "Homeopathic care" },
+    { "name": "Rajwadi Fashion Mall", "sector": "Fashion & Apparel", "handle": "rajwadifashionmall", "note": "Fashion mall" },
+    { "name": "ToonToon Trampoline Park", "sector": "Entertainment", "handle": "toontoontrampoline_csn", "note": "Trampoline park" },
+    { "name": "Baba Textiles", "sector": "Fashion & Apparel", "handle": "babatextilesofficial", "note": "Textiles" },
+    { "name": "Nexora Renewables", "sector": "Renewable Energy", "handle": "nex.orarenewables", "note": "Renewable energy" },
+    { "name": "Sajan Sarita Millennium", "sector": "Fashion & Apparel", "handle": "sajansaritamillennium", "note": "Fashion showroom, API Corner" },
+    { "name": "Rajdarbar Menswear", "sector": "Fashion & Apparel", "handle": "rajdarbarmenswear", "note": "Menswear" },
+    { "name": "Rajdarbar Next Menswear", "sector": "Fashion & Apparel", "handle": "rajdarbarnextmenswear", "note": "Menswear" },
+    { "name": "Balle Balle Tandoori & Biryani", "sector": "Food & Hospitality", "handle": null, "note": "Launch strategy" }
+  ],
+  "pipeline": [
+    { "name": "Tulsi Gifts", "type": "Pitch" },
+    { "name": "Mahalaxmi Sarees", "type": "Pitch" },
+    { "name": "Nexora", "type": "Meta lead-generation ads" },
+    { "name": "Dr. Prachi's Workshop", "type": "Meta ads" }
+  ]
+}
