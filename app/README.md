@@ -6,7 +6,7 @@ All marketing pages are pre-rendered as static HTML (`○ Static` or `● SSG` v
 
 | Route | File | Purpose |
 | --- | --- | --- |
-| `/` | `page.tsx` | Home (Hero montage, Agency Showreel, Services, Sectors, Name Marquee, Selected Work, 5 Steps, Divisions, Collaborator band, CTA, legacy `#hash` redirects) |
+| `/` | `page.tsx` | Home (Typography-led Hero with kinetic spectrum motion, Agency Showreel, Services, Sectors, Name Marquee, 2-card Selected Work spotlight, 5 Steps, compact Divisions, Collaborator band, CTA, legacy `#hash` redirects) |
 | `/about` | `about/page.tsx` | Philosophy, 3 pillars, Chhatrapati Sambhajinagar studio visual, Founder profile |
 | `/services` | `services/page.tsx` | All 8 core services |
 | `/services/[slug]` | `services/[slug]/page.tsx` | Service detail, sub-services, delivery workflow, related cases, preset `/contact?service=` link |
@@ -20,8 +20,10 @@ All marketing pages are pre-rendered as static HTML (`○ Static` or `● SSG` v
 | `/privacy` | `privacy/page.tsx` | Data collection, n8n/Sheet usage, analytics, and deletion requests |
 | 404 | `not-found.tsx` | Styled not-found page |
 
-## Server Actions & SEO Files
+## Layout, Route Transitions & Server Actions
 
+- `layout.tsx` — Root shell wrapping the app in `MotionProvider` (`MotionConfig reducedMotion="user"`), Google Fonts (`Anton`, `Manrope`, `Instrument Serif`), `Nav`, `Footer`, `WhatsAppFab`, `FirstVisitLoader`, `JsonLd`, and `AnalyticsScripts`.
+- `template.tsx` — Subtle route-entry transition on navigation.
 - `actions/submit-enquiry.ts` — Validates lead form with Zod, traps honeypot, checks per-IP rate limit, posts `type: "lead"` to `N8N_WEBHOOK_URL`, returns prefilled WhatsApp URL.
 - `actions/submit-registration.ts` — Validates collaborator form with Zod, traps honeypot, checks per-IP rate limit, posts `type: "collaborator"` to `N8N_WEBHOOK_URL`, returns prefilled WhatsApp URL.
 - `sitemap.ts` & `robots.ts` — Dynamic XML sitemap and `robots.txt` built from `SITE_URL`.

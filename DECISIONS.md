@@ -5,8 +5,8 @@ This document records source conflicts, missing legacy files, and defaults chose
 ## 1. Source Conflicts & Resolutions
 
 ### Visual System (`PRD` vs `brand-info/02-visual-system.md`)
-- **Conflict:** `brand-info/02-visual-system.md` documents a light-mode `Schibsted Grotesk` "Logo-Led Redesign System" (`#FFFFFF` paper, `#000000` ink, `#002157` navy) alongside an older `Anton + Montserrat` collateral palette, whereas `doc/TCU Website Update PRD.md` mandates keeping the **dark editorial look** (`Anton`, `Manrope`, `Instrument Serif`) paired with the five logo-stack colours (`#F06522`, `#FF0000`, `#7DCDCB`, `#EAD51B`, `#C600EE`) and `#002157` navy accents.
-- **Resolution:** Followed the PRD conflict rule—implemented the dark editorial palette (`#070709` obsidian ground, `#0E1016` surface, `#002157` navy accents, `Anton` + `Manrope` + `Instrument Serif`) with the exact five stack colours verified from `tcu.png`.
+- **Conflict:** `brand-info/02-visual-system.md` documents a light-mode `Schibsted Grotesk` "Logo-Led Redesign System" alongside an older `Anton + Montserrat` collateral palette, whereas `doc/TCU Website Update PRD.md` mandates keeping the **dark editorial look** (`Anton`, `Manrope`, `Instrument Serif`) paired with the five logo-stack colours (`#F06522`, `#FF0000`, `#7DCDCB`, `#EAD51B`, `#C600EE`) and `#002157` navy accents.
+- **Resolution:** Followed the PRD palette and typography (`Anton`, `Manrope`, `Instrument Serif` on `#070709` / `#0E1016` / `#002157`), refined per iterative design review to use rounded-rectangle cards and pill buttons (`rounded-2xl` / `rounded-xl` / `rounded-full`), flat dark surfaces (zero blur glows or gradients), and a centered typography-led Hero without placeholder montage blocks.
 
 ### Missing Legacy `index.html`
 - **Observation:** The legacy 960-line `index.html` referenced in the PRD was not present in the workspace (`d:\Projects\TCU`).
@@ -21,14 +21,14 @@ This document records source conflicts, missing legacy files, and defaults chose
 2. **Office Street Address, Hours & Google Business Profile Link:** Marked `// TODO(decision)` in `content/site.ts`. Currently displays a Chhatrapati Sambhajinagar (Aurangabad), Maharashtra studio placeholder, `Monday – Saturday, 10:00 AM – 7:00 PM IST`, and a Chhatrapati Sambhajinagar Google Maps embed until exact street/GBP Place ID is supplied.
 3. **Service List:** Kept the 8 core services from the PRD (`Digital Marketing`, `Performance Marketing`, `Creative & Graphic Design`, `Video & Content Production`, `AI-Powered Creativity`, `Influencer Marketing`, `Brand Management`, `Event & Wedding Content`). The internal 19-category pricing structure remains strictly off the public site.
 4. **First 6 Full Case Pages:** Selected 6 brands spanning distinct sectors with verified details in `brand-info/05-clients-and-cases.md`:
-   - `omara-furnishings` (Lifestyle & Retail)
-   - `rajdarbar-menswear` (Fashion & Apparel)
+   - `omara-furnishings` (Lifestyle & Retail — featured on Home with generated editorial photo)
+   - `rajdarbar-menswear` (Fashion & Apparel — featured on Home with generated editorial photo)
    - `sajan-sarita-millennium` (Fashion & Apparel)
    - `jaingiri-travels` (Travel & Experiences)
    - `tanwanis-kids-fun-zone` (Entertainment)
    - `nexora-renewables` (Renewable Energy)
    *(Pending final client sign-off and real exported MP4/reel assets.)*
-5. **Showreels & Case Media Placeholders:** Generated bespoke dark-editorial PNG poster assets in `public/images/` and wired `ReelPlayer` slots for both the Agency Showreel (`/`) and the 45-second Marathi historical film on Chhatrapati Sambhajinagar (`/divisions/ai-productions`). Each slot accepts `videoSrc` (muted viewport MP4 loop) or `youtubeId` (lightweight facade embed) without code changes outside `content/`.
+5. **Showreels & Case Media Assets:** Added generated editorial `.jpg` posters for the Agency Showreel (`agency-showreel-poster.jpg`), `omara-furnishings.jpg`, and `rajdarbar-menswear.jpg`. Remaining case covers, per-reel posters, studio card, and `ai-productions-sambhajinagar.png` use flat dark-editorial PNG cards until final client/production media or additional generated imagery is supplied. Each `ReelPlayer` slot accepts `videoSrc` (muted viewport MP4 loop) or `youtubeId` (lightweight facade embed) via `content/`.
 6. **Team Section on `/about`:** Omitted individual team profiles per the PRD rule requiring explicit member consent, featuring `Shubham S. Toke, Founder & Head of Operations`.
 7. **Styling Choice:** Implemented Tailwind CSS v4 with centralized design tokens in `app/globals.css`.
 8. **n8n Webhook Header Name:** Server Actions post JSON payloads with the `x-webhook-secret` header when `N8N_WEBHOOK_SECRET` is configured.

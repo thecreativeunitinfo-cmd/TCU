@@ -12,9 +12,9 @@ Official Next.js (App Router), React 19, TypeScript, and Tailwind CSS v4 website
 
 - **Framework:** Next.js 16 (App Router, Turbopack, static & SSG pre-rendering)
 - **UI & Type Safety:** React 19 + TypeScript (strict)
-- **Styling:** Tailwind CSS v4 (`@tailwindcss/postcss`) with design tokens in [app/globals.css](./app/globals.css)
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/postcss`) with design tokens in [app/globals.css](./app/globals.css) — dark obsidian/navy editorial palette (`#070709`, `#0E1016`, `#002157`), rounded-rectangle cards (`rounded-2xl`), pill controls (`rounded-full`), and the 5 TCU stack accents (`#F06522`, `#FF0000`, `#7DCDCB`, `#EAD51B`, `#C600EE`)
 - **Fonts:** `Anton`, `Manrope`, and `Instrument Serif` via `next/font/google`
-- **Animation:** `motion` (scroll reveals with `prefers-reduced-motion` support) + CSS marquees
+- **Animation:** `motion` (`motion/react` via `MotionProvider` with `reducedMotion="user"`) for route transitions, scroll-progress spectrum bar, kinetic Hero framing, staggered card reveals, and hover micro-lifts + CSS marquees
 - **Forms & Validation:** React Hook Form + Zod (client + Server Action validation, honeypot, per-IP rate limiting)
 - **Analytics:** GA4 (`@next/third-parties/google`) + Meta Pixel
 - **Hosting:** Netlify (`netlify.toml` with `@netlify/plugin-nextjs`)
@@ -136,7 +136,7 @@ Dispatched centrally via [`lib/tracking.ts`](./lib/tracking.ts) and [`components
 1. **Phone & WhatsApp:** Use `+91 77097 75505` only. Never publish `+91 98505 11502`.
 2. **Clients:** Text names only — never add client logos.
 3. **No Public Pricing or Fabricated Proof:** Do not publish rate cards, packages, invented testimonials, statistics, or awards.
-4. **AI Visual Attribution:** Label AI-generated visuals with `"AI visual by TCU"`.
+4. **Visuals & Placeholders:** Generated editorial imagery lives in `public/images/` (JPGs for Hero/Showreel/Cases where generated; flat dark Swiss-editorial cards for remaining slots). Keep `AI visual by TCU` attribution on AI films and visuals.
 5. **Founder Attribution:** `Shubham S. Toke, Founder & Head of Operations`.
 
 ---
