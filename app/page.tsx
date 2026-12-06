@@ -38,7 +38,7 @@ export default function HomePage() {
       {/* Agency Showreel Section */}
       <section
         id="agency-showreel"
-        className="border-b border-white/12 bg-[#070709] py-16 sm:py-20 lg:py-24"
+        className="border-b border-white/12 bg-[#070709] py-12 sm:py-20 lg:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
@@ -71,7 +71,7 @@ export default function HomePage() {
       </section>
 
       {/* Services List */}
-      <section className="border-b border-white/12 bg-bg py-16 sm:py-20 lg:py-24">
+      <section className="border-b border-white/12 bg-bg py-12 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="flex flex-col justify-between gap-4 border-b border-white/15 pb-6 sm:flex-row sm:items-end">
@@ -102,7 +102,7 @@ export default function HomePage() {
       </section>
 
       {/* Sectors Served */}
-      <section className="border-b border-white/12 bg-[#090B10] py-16 sm:py-20 lg:py-24">
+      <section className="border-b border-white/12 bg-[#090B10] py-12 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -132,7 +132,7 @@ export default function HomePage() {
       <NameMarquee />
 
       {/* Selected Work */}
-      <section className="border-b border-white/12 bg-bg py-16 sm:py-20 lg:py-24">
+      <section className="border-b border-white/12 bg-bg py-12 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -163,7 +163,7 @@ export default function HomePage() {
       </section>
 
       {/* Five-Step Approach */}
-      <section className="border-b border-white/12 bg-[#090B10] py-16 sm:py-20 lg:py-24">
+      <section className="border-b border-white/12 bg-[#090B10] py-12 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="mb-10 space-y-2">
@@ -181,7 +181,7 @@ export default function HomePage() {
       </section>
 
       {/* Four Creative Divisions */}
-      <section className="border-b border-white/12 bg-bg py-16 sm:py-20 lg:py-24">
+      <section className="border-b border-white/12 bg-bg py-12 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -237,7 +237,7 @@ export default function HomePage() {
       </section>
 
       {/* Final CTA */}
-      <section className="bg-[#070709] py-16 sm:py-20 lg:py-24">
+      <section className="bg-[#070709] py-12 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="tcu-stack-subtle rounded-2xl border border-white/15 bg-surface p-6 sm:p-10 lg:p-14">

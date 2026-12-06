@@ -66,7 +66,11 @@ export function ReelPlayer({
   const aspectClass = ASPECT_CLASSES[aspect];
 
   return (
-    <figure className="overflow-hidden rounded-2xl border border-white/15 bg-surface">
+    <figure
+      className={`overflow-hidden rounded-2xl border border-white/15 bg-surface ${
+        aspect !== "16:9" ? "mx-auto w-full max-w-[340px] sm:max-w-none" : ""
+      }`}
+    >
       <div className={`relative w-full overflow-hidden bg-black ${aspectClass}`}>
         {videoSrc ? (
           <video
@@ -121,10 +125,10 @@ export function ReelPlayer({
       </div>
 
       {caption ? (
-        <figcaption className="border-t border-white/10 px-4 py-3 text-xs text-ink-muted">
-          <span className="font-semibold text-ink">{title}</span>
-          <span className="mx-2 text-white/30">·</span>
-          <span>{caption}</span>
+        <figcaption className="border-t border-white/10 px-4 py-3 text-xs leading-relaxed text-ink-muted">
+          <span className="block font-semibold text-ink sm:inline">{title}</span>
+          <span className="mx-2 hidden text-white/30 sm:inline">·</span>
+          <span className="mt-0.5 block sm:mt-0 sm:inline">{caption}</span>
         </figcaption>
       ) : null}
     </figure>

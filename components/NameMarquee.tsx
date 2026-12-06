@@ -14,7 +14,7 @@ export function NameMarquee() {
     >
       <div className="space-y-4">
         <div className="overflow-hidden">
-          <div className="animate-marquee-left items-center gap-5 sm:gap-8">
+          <div className="animate-marquee-left items-center gap-5 px-4 sm:gap-8 sm:px-0">
             {[...rowOne, ...rowOne].map((brand, idx) => (
               <span
                 key={`row1-${brand.slug}-${idx}`}
@@ -33,7 +33,7 @@ export function NameMarquee() {
         </div>
 
         <div className="overflow-hidden">
-          <div className="animate-marquee-right items-center gap-5 sm:gap-8">
+          <div className="animate-marquee-right items-center gap-5 px-4 sm:gap-8 sm:px-0">
             {[...rowTwo, ...rowTwo].map((brand, idx) => (
               <span
                 key={`row2-${brand.slug}-${idx}`}

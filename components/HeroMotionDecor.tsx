@@ -29,7 +29,7 @@ export function HeroMotionDecor() {
         ))}
       </motion.div>
 
-      {/* Bottom reverse kinetic spectrum pulse line */}
+      {/* Bottom reverse kinetic spectrum pulse line (desktop/tablet aligned above single-row footer bar) */}
       <motion.div
         initial={{ x: "130%" }}
         animate={{ x: "-30%" }}
@@ -38,7 +38,7 @@ export function HeroMotionDecor() {
           repeat: Infinity,
           ease: "linear",
         }}
-        className="absolute bottom-[54px] left-0 grid h-[2px] w-64 grid-cols-5 opacity-75 sm:bottom-[50px]"
+        className="absolute bottom-[50px] left-0 hidden h-[2px] w-64 grid-cols-5 opacity-75 sm:grid"
       >
         {SPECTRUM.map((color) => (
           <span key={`bot-${color}`} style={{ backgroundColor: color }} />

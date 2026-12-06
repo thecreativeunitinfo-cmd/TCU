@@ -63,11 +63,11 @@ export function WorkFilterGrid() {
           <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-mist">
             Filter by sector
           </p>
-          <div className="flex flex-wrap gap-2">
+          <div className="-mx-1 flex flex-nowrap gap-2 overflow-x-auto px-1 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
             <button
               type="button"
               onClick={() => setSelectedSector("all")}
-              className={`min-h-[40px] rounded-full border px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.1em] transition sm:px-4 sm:text-xs sm:tracking-[0.12em] ${
+              className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-full border px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.1em] transition sm:px-4 sm:text-xs sm:tracking-[0.12em] ${
                 selectedSector === "all"
                   ? "border-stack-orange bg-stack-orange text-black"
                   : "border-white/20 bg-bg text-ink-muted hover:border-white/45 hover:text-ink"
@@ -80,7 +80,7 @@ export function WorkFilterGrid() {
                 key={sector.slug}
                 type="button"
                 onClick={() => setSelectedSector(sector.slug)}
-                className={`min-h-[40px] rounded-full border px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.1em] transition sm:px-4 sm:text-xs sm:tracking-[0.12em] ${
+                className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-full border px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.1em] transition sm:px-4 sm:text-xs sm:tracking-[0.12em] ${
                   selectedSector === sector.slug
                     ? "border-stack-orange bg-stack-orange text-black"
                     : "border-white/20 bg-bg text-ink-muted hover:border-white/45 hover:text-ink"
@@ -96,11 +96,11 @@ export function WorkFilterGrid() {
           <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-mist">
             Filter by service
           </p>
-          <div className="flex flex-wrap gap-2">
+          <div className="-mx-1 flex flex-nowrap gap-2 overflow-x-auto px-1 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
             <button
               type="button"
               onClick={() => setSelectedService("all")}
-              className={`min-h-[38px] rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
+              className={`min-h-[38px] shrink-0 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
                 selectedService === "all"
                   ? "border-stack-teal bg-stack-teal text-black font-bold"
                   : "border-white/20 bg-bg text-ink-muted hover:border-white/45 hover:text-ink"
@@ -113,7 +113,7 @@ export function WorkFilterGrid() {
                 key={service.slug}
                 type="button"
                 onClick={() => setSelectedService(service.slug)}
-                className={`min-h-[38px] rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
+                className={`min-h-[38px] shrink-0 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
                   selectedService === service.slug
                     ? "border-stack-teal bg-stack-teal text-black font-bold"
                     : "border-white/20 bg-bg text-ink-muted hover:border-white/45 hover:text-ink"

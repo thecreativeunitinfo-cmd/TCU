@@ -11,17 +11,17 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function Hero() {
   return (
-    <section className="relative flex min-h-[calc(100svh-4.5rem)] flex-col justify-between overflow-hidden border-b border-white/12 bg-[#070709]">
+    <section className="relative flex min-h-[calc(100svh-4rem)] flex-col justify-between overflow-hidden border-b border-white/12 bg-[#070709] sm:min-h-[calc(100svh-4.5rem)]">
       <HeroMotionDecor />
 
-      <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 py-14 text-center sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-        <div className="mx-auto flex max-w-4xl flex-col items-center space-y-6 sm:space-y-8">
+      <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 py-10 text-center sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+        <div className="mx-auto flex max-w-4xl flex-col items-center space-y-5 sm:space-y-8">
           <h1 className="space-y-1.5">
             <motion.span
               initial={{ y: 20 }}
               animate={{ y: 0 }}
               transition={{ duration: 0.55, ease: EASE }}
-              className="block font-display text-[2.65rem] leading-[0.94] uppercase tracking-tight text-ink sm:text-6xl lg:text-7xl xl:text-[5.25rem]"
+              className="block font-display text-[2.35rem] leading-[0.95] uppercase tracking-tight text-ink sm:text-6xl lg:text-7xl xl:text-[5.25rem]"
             >
               {siteConfig.hero.headlineLine1}
             </motion.span>
@@ -29,7 +29,7 @@ export function Hero() {
               initial={{ y: 26 }}
               animate={{ y: 0 }}
               transition={{ duration: 0.6, delay: 0.08, ease: EASE }}
-              className="block font-editorial text-[2.65rem] leading-[1.02] italic text-stack-yellow sm:text-6xl lg:text-7xl xl:text-[5.25rem]"
+              className="block font-editorial text-[2.35rem] leading-[1.03] italic text-stack-yellow sm:text-6xl lg:text-7xl xl:text-[5.25rem]"
             >
               {siteConfig.hero.headlineAccent}
             </motion.span>
@@ -39,7 +39,7 @@ export function Hero() {
             initial={{ y: 16 }}
             animate={{ y: 0 }}
             transition={{ duration: 0.55, delay: 0.14, ease: EASE }}
-            className="mx-auto max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg lg:text-xl"
+            className="mx-auto max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-lg lg:text-xl"
           >
             {siteConfig.hero.intro}
           </motion.p>
