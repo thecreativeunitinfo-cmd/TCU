@@ -8,6 +8,7 @@ import { WhatsAppFab } from "@/components/WhatsAppFab";
 import { FirstVisitLoader } from "@/components/FirstVisitLoader";
 import { JsonLd } from "@/components/JsonLd";
 import { AnalyticsScripts } from "@/components/AnalyticsScripts";
+import { MotionProvider } from "@/components/MotionProvider";
 
 const anton = Anton({
   weight: "400",
@@ -50,22 +51,24 @@ export default function RootLayout({
       className={`${anton.variable} ${manrope.variable} ${instrumentSerif.variable}`}
     >
       <body className="min-h-screen bg-bg font-sans text-ink antialiased">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-stack-yellow focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:uppercase focus:text-black"
-        >
-          Skip to main content
-        </a>
+        <MotionProvider>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-stack-yellow focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:uppercase focus:text-black"
+          >
+            Skip to main content
+          </a>
 
-        <FirstVisitLoader />
-        <Nav />
+          <FirstVisitLoader />
+          <Nav />
 
-        <main id="main-content">{children}</main>
+          <main id="main-content">{children}</main>
 
-        <Footer />
-        <WhatsAppFab />
-        <JsonLd />
-        <AnalyticsScripts />
+          <Footer />
+          <WhatsAppFab />
+          <JsonLd />
+          <AnalyticsScripts />
+        </MotionProvider>
       </body>
     </html>
   );

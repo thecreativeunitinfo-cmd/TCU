@@ -2,9 +2,11 @@
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
+import { AnimatePresence, motion } from "motion/react";
 import { siteConfig } from "@/content/site";
 
 const STORAGE_KEY = "tcu_first_visit_seen";
+const SPECTRUM = ["#F06522", "#FF0000", "#7DCDCB", "#EAD51B", "#C600EE"] as const;
 
 export function FirstVisitLoader() {
   const [visible, setVisible] = useState(false);
@@ -20,7 +22,7 @@ export function FirstVisitLoader() {
       });
       const hideTimer = window.setTimeout(() => {
         setVisible(false);
-      }, 1150);
+      }, 1250);
 
       return () => {
         window.cancelAnimationFrame(showFrame);
@@ -31,33 +33,52 @@ export function FirstVisitLoader() {
     }
   }, []);
 
-  if (!visible) return null;
-
   return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#070709] px-6 transition-opacity duration-300"
-    >
-      <div className="space-y-5 text-center">
-        <Image
-          src={siteConfig.logoPath}
-          alt=""
-          width={220}
-          height={60}
-          className="mx-auto h-12 w-auto"
-          priority
-        />
-        <div className="mx-auto grid h-1.5 w-48 grid-cols-5">
-          <div className="bg-stack-orange" />
-          <div className="bg-stack-red" />
-          <div className="bg-stack-teal" />
-          <div className="bg-stack-yellow" />
-          <div className="bg-stack-magenta" />
-        </div>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-mist">
-          {siteConfig.positioning}
-        </p>
-      </div>
-    </div>
+    <AnimatePresence>
+      {visible ? (
+        <motion.div
+          key="tcu-first-visit-loader"
+          aria-hidden="true"
+          initial={{ opacity: 1 }}
+          exit={{ opacity: 0, y: -12 }}
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          className="pointer-events-none fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#070709] px-6"
+        >
+          <motion.div
+            initial={{ scale: 0.94, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="space-y-5 text-center"
+          >
+            <Image
+              src={siteConfig.logoPath}
+              alt=""
+              width={220}
+              height={60}
+              className="mx-auto h-12 w-auto"
+              priority
+            />
+            <div className="mx-auto grid h-1.5 w-52 grid-cols-5 overflow-hidden rounded-full">
+              {SPECTRUM.map((color, idx) => (
+                <motion.div
+                  key={color}
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{
+                    duration: 0.35,
+                    delay: 0.1 + idx * 0.07,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  style={{ backgroundColor: color, transformOrigin: "0% 50%" }}
+                />
+              ))}
+            </div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-mist">
+              {siteConfig.positioning}
+            </p>
+          </motion.div>
+        </motion.div>
+      ) : null}
+    </AnimatePresence>
   );
 }
