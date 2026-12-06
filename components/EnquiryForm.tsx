@@ -86,7 +86,7 @@ export function EnquiryForm({
     return (
       <div
         role="status"
-        className="space-y-6 border border-stack-teal/50 bg-surface p-6 sm:p-8"
+        className="space-y-6 rounded-2xl border border-stack-teal/50 bg-surface p-6 sm:p-8"
       >
         <div className="flex items-start gap-3">
           <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-stack-teal" />
@@ -110,7 +110,7 @@ export function EnquiryForm({
             target="_blank"
             rel="noopener noreferrer"
             eventParams={{ location: "enquiry_thank_you", service: submittedResult.service }}
-            className="inline-flex items-center gap-2 bg-stack-orange px-6 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-black transition hover:bg-stack-yellow"
+            className="inline-flex items-center gap-2 rounded-full bg-stack-orange px-6 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-black transition hover:bg-stack-yellow"
           >
             Continue on WhatsApp
             <ArrowUpRight className="h-4 w-4" />
@@ -122,7 +122,7 @@ export function EnquiryForm({
               setSubmittedResult(null);
               reset();
             }}
-            className="border border-white/25 px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-ink transition hover:border-white"
+            className="rounded-full border border-white/25 px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-ink transition hover:border-white"
           >
             Send another enquiry
           </button>
@@ -135,7 +135,7 @@ export function EnquiryForm({
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="space-y-5 border border-white/15 bg-surface p-5 sm:p-8"
+      className="space-y-5 rounded-2xl border border-white/15 bg-surface p-5 sm:p-8"
     >
       {/* Honeypot field hidden from human visitors */}
       <div className="hidden" aria-hidden="true">
@@ -165,7 +165,7 @@ export function EnquiryForm({
             autoComplete="name"
             placeholder="e.g. Aarav Deshmukh"
             {...register("name")}
-            className="min-h-[44px] w-full border border-white/20 bg-bg px-4 py-3 text-base text-ink placeholder:text-ink-muted/50 focus:border-stack-yellow sm:text-sm"
+            className="min-h-[44px] w-full rounded-xl border border-white/20 bg-bg px-4 py-3 text-base text-ink placeholder:text-ink-muted/50 focus:border-stack-yellow sm:text-sm"
           />
           {errors.name ? (
             <p className="mt-1.5 text-xs text-stack-red">{errors.name.message}</p>
@@ -185,7 +185,7 @@ export function EnquiryForm({
             autoComplete="tel"
             placeholder="+91 98XXX XXXXX"
             {...register("phone")}
-            className="min-h-[44px] w-full border border-white/20 bg-bg px-4 py-3 text-base text-ink placeholder:text-ink-muted/50 focus:border-stack-yellow sm:text-sm"
+            className="min-h-[44px] w-full rounded-xl border border-white/20 bg-bg px-4 py-3 text-base text-ink placeholder:text-ink-muted/50 focus:border-stack-yellow sm:text-sm"
           />
           {errors.phone ? (
             <p className="mt-1.5 text-xs text-stack-red">{errors.phone.message}</p>
@@ -207,7 +207,7 @@ export function EnquiryForm({
             autoComplete="email"
             placeholder="you@brand.com"
             {...register("email")}
-            className="min-h-[44px] w-full border border-white/20 bg-bg px-4 py-3 text-base text-ink placeholder:text-ink-muted/50 focus:border-stack-yellow sm:text-sm"
+            className="min-h-[44px] w-full rounded-xl border border-white/20 bg-bg px-4 py-3 text-base text-ink placeholder:text-ink-muted/50 focus:border-stack-yellow sm:text-sm"
           />
           {errors.email ? (
             <p className="mt-1.5 text-xs text-stack-red">{errors.email.message}</p>
@@ -224,7 +224,7 @@ export function EnquiryForm({
           <select
             id="enquiry-city"
             {...register("city")}
-            className="min-h-[44px] w-full border border-white/20 bg-bg px-4 py-3 text-base text-ink focus:border-stack-yellow sm:text-sm"
+            className="min-h-[44px] w-full rounded-xl border border-white/20 bg-bg px-4 py-3 text-base text-ink focus:border-stack-yellow sm:text-sm"
           >
             {cityOptions.map((city) => (
               <option key={city} value={city}>
@@ -248,7 +248,7 @@ export function EnquiryForm({
         <select
           id="enquiry-service"
           {...register("service")}
-          className="min-h-[44px] w-full border border-white/20 bg-bg px-4 py-3 text-base text-ink focus:border-stack-yellow sm:text-sm"
+          className="min-h-[44px] w-full rounded-xl border border-white/20 bg-bg px-4 py-3 text-base text-ink focus:border-stack-yellow sm:text-sm"
         >
           {serviceTitles.map((title) => (
             <option key={title} value={title}>
@@ -273,7 +273,7 @@ export function EnquiryForm({
           rows={4}
           placeholder="Share your brand name, current goals, and timeline..."
           {...register("message")}
-          className="min-h-[44px] w-full border border-white/20 bg-bg px-4 py-3 text-base text-ink placeholder:text-ink-muted/50 focus:border-stack-yellow sm:text-sm"
+          className="min-h-[44px] w-full rounded-xl border border-white/20 bg-bg px-4 py-3 text-base text-ink placeholder:text-ink-muted/50 focus:border-stack-yellow sm:text-sm"
         />
         {errors.message ? (
           <p className="mt-1.5 text-xs text-stack-red">{errors.message.message}</p>
@@ -283,7 +283,7 @@ export function EnquiryForm({
       {serverError ? (
         <div
           role="alert"
-          className="border border-stack-red/60 bg-stack-red/10 px-4 py-3 text-xs text-ink"
+          className="rounded-xl border border-stack-red/60 bg-stack-red/10 px-4 py-3 text-xs text-ink"
         >
           {serverError}
         </div>
@@ -293,7 +293,7 @@ export function EnquiryForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 bg-stack-orange px-7 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-black transition hover:bg-stack-yellow disabled:opacity-60 sm:w-auto"
+          className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-stack-orange px-7 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-black transition hover:bg-stack-yellow disabled:opacity-60 sm:w-auto"
         >
           {isSubmitting ? (
             <>

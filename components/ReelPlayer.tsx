@@ -66,7 +66,7 @@ export function ReelPlayer({
   const aspectClass = ASPECT_CLASSES[aspect];
 
   return (
-    <figure className="overflow-hidden border border-white/15 bg-surface">
+    <figure className="overflow-hidden rounded-2xl border border-white/15 bg-surface">
       <div className={`relative w-full overflow-hidden bg-black ${aspectClass}`}>
         {videoSrc ? (
           <video
@@ -105,7 +105,7 @@ export function ReelPlayer({
                 aria-label={`Play ${title}`}
                 className="absolute inset-0 flex items-center justify-center bg-black/35 transition hover:bg-black/20"
               >
-                <span className="inline-flex h-16 w-16 items-center justify-center bg-stack-orange text-black transition hover:scale-105 hover:bg-stack-yellow">
+                <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-stack-orange text-black transition hover:scale-105 hover:bg-stack-yellow">
                   <Play className="ml-1 h-7 w-7 fill-current" />
                 </span>
               </button>
@@ -114,7 +114,7 @@ export function ReelPlayer({
         )}
 
         {badge ? (
-          <span className="absolute top-3 left-3 border border-white/20 bg-black/85 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-stack-yellow">
+          <span className="absolute top-3 left-3 max-w-[calc(100%-1.5rem)] truncate rounded-full border border-white/20 bg-black/85 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-stack-yellow sm:tracking-[0.16em]">
             {badge}
           </span>
         ) : null}

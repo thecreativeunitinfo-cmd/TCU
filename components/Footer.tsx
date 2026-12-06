@@ -182,7 +182,7 @@ export function Footer() {
             © {new Date().getFullYear()} {siteConfig.name}.{" "}
             {siteConfig.founder.fullAttribution}.
           </p>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <Link href="/privacy" className="transition hover:text-ink">
               Privacy Policy
             </Link>

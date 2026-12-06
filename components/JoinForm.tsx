@@ -80,7 +80,7 @@ export function JoinForm({ defaultRole = "" }: JoinFormProps) {
     return (
       <div
         role="status"
-        className="space-y-6 border border-stack-yellow/60 bg-surface p-6 sm:p-8"
+        className="space-y-6 rounded-2xl border border-stack-yellow/60 bg-surface p-6 sm:p-8"
       >
         <div className="flex items-start gap-3">
           <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-stack-yellow" />
@@ -105,7 +105,7 @@ export function JoinForm({ defaultRole = "" }: JoinFormProps) {
             target="_blank"
             rel="noopener noreferrer"
             eventParams={{ location: "join_thank_you", role: submittedResult.role }}
-            className="inline-flex items-center gap-2 bg-stack-yellow px-6 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-black transition hover:bg-stack-orange"
+            className="inline-flex items-center gap-2 rounded-full bg-stack-yellow px-6 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-black transition hover:bg-stack-orange"
           >
             Continue on WhatsApp
             <ArrowUpRight className="h-4 w-4" />
@@ -117,7 +117,7 @@ export function JoinForm({ defaultRole = "" }: JoinFormProps) {
               setSubmittedResult(null);
               reset();
             }}
-            className="border border-white/25 px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-ink transition hover:border-white"
+            className="rounded-full border border-white/25 px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-ink transition hover:border-white"
           >
             Register another role
           </button>
@@ -130,7 +130,7 @@ export function JoinForm({ defaultRole = "" }: JoinFormProps) {
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="space-y-5 border border-white/15 bg-surface p-5 sm:p-8"
+      className="space-y-5 rounded-2xl border border-white/15 bg-surface p-5 sm:p-8"
     >
       <div className="hidden" aria-hidden="true">
         <label htmlFor="join-website">Website</label>
@@ -159,7 +159,7 @@ export function JoinForm({ defaultRole = "" }: JoinFormProps) {
             autoComplete="name"
             placeholder="Your full name"
             {...register("name")}
-            className="min-h-[44px] w-full border border-white/20 bg-bg px-4 py-3 text-base text-ink placeholder:text-ink-muted/50 focus:border-stack-yellow sm:text-sm"
+            className="min-h-[44px] w-full rounded-xl border border-white/20 bg-bg px-4 py-3 text-base text-ink placeholder:text-ink-muted/50 focus:border-stack-yellow sm:text-sm"
           />
           {errors.name ? (
             <p className="mt-1.5 text-xs text-stack-red">{errors.name.message}</p>
@@ -179,7 +179,7 @@ export function JoinForm({ defaultRole = "" }: JoinFormProps) {
             autoComplete="tel"
             placeholder="+91 98XXX XXXXX"
             {...register("phone")}
-            className="min-h-[44px] w-full border border-white/20 bg-bg px-4 py-3 text-base text-ink placeholder:text-ink-muted/50 focus:border-stack-yellow sm:text-sm"
+            className="min-h-[44px] w-full rounded-xl border border-white/20 bg-bg px-4 py-3 text-base text-ink placeholder:text-ink-muted/50 focus:border-stack-yellow sm:text-sm"
           />
           {errors.phone ? (
             <p className="mt-1.5 text-xs text-stack-red">{errors.phone.message}</p>
@@ -198,7 +198,7 @@ export function JoinForm({ defaultRole = "" }: JoinFormProps) {
           <select
             id="join-role"
             {...register("role")}
-            className="min-h-[44px] w-full border border-white/20 bg-bg px-4 py-3 text-base text-ink focus:border-stack-yellow sm:text-sm"
+            className="min-h-[44px] w-full rounded-xl border border-white/20 bg-bg px-4 py-3 text-base text-ink focus:border-stack-yellow sm:text-sm"
           >
             {roleTitles.map((role) => (
               <option key={role} value={role}>
@@ -221,7 +221,7 @@ export function JoinForm({ defaultRole = "" }: JoinFormProps) {
           <select
             id="join-city"
             {...register("city")}
-            className="min-h-[44px] w-full border border-white/20 bg-bg px-4 py-3 text-base text-ink focus:border-stack-yellow sm:text-sm"
+            className="min-h-[44px] w-full rounded-xl border border-white/20 bg-bg px-4 py-3 text-base text-ink focus:border-stack-yellow sm:text-sm"
           >
             {cityOptions.map((city) => (
               <option key={city} value={city}>
@@ -248,7 +248,7 @@ export function JoinForm({ defaultRole = "" }: JoinFormProps) {
             type="url"
             placeholder="https://instagram.com/yourhandle"
             {...register("portfolioUrl")}
-            className="min-h-[44px] w-full border border-white/20 bg-bg px-4 py-3 text-base text-ink placeholder:text-ink-muted/50 focus:border-stack-yellow sm:text-sm"
+            className="min-h-[44px] w-full rounded-xl border border-white/20 bg-bg px-4 py-3 text-base text-ink placeholder:text-ink-muted/50 focus:border-stack-yellow sm:text-sm"
           />
           {errors.portfolioUrl ? (
             <p className="mt-1.5 text-xs text-stack-red">
@@ -267,7 +267,7 @@ export function JoinForm({ defaultRole = "" }: JoinFormProps) {
           <select
             id="join-availability"
             {...register("availability")}
-            className="min-h-[44px] w-full border border-white/20 bg-bg px-4 py-3 text-base text-ink focus:border-stack-yellow sm:text-sm"
+            className="min-h-[44px] w-full rounded-xl border border-white/20 bg-bg px-4 py-3 text-base text-ink focus:border-stack-yellow sm:text-sm"
           >
             {availabilityOptions.map((opt) => (
               <option key={opt} value={opt}>
@@ -295,7 +295,7 @@ export function JoinForm({ defaultRole = "" }: JoinFormProps) {
           rows={3}
           placeholder="e.g. Sony FX3, Premiere Pro, Figma, or recent local brand campaigns..."
           {...register("notes")}
-          className="min-h-[44px] w-full border border-white/20 bg-bg px-4 py-3 text-base text-ink placeholder:text-ink-muted/50 focus:border-stack-yellow sm:text-sm"
+          className="min-h-[44px] w-full rounded-xl border border-white/20 bg-bg px-4 py-3 text-base text-ink placeholder:text-ink-muted/50 focus:border-stack-yellow sm:text-sm"
         />
         {errors.notes ? (
           <p className="mt-1.5 text-xs text-stack-red">{errors.notes.message}</p>
@@ -305,7 +305,7 @@ export function JoinForm({ defaultRole = "" }: JoinFormProps) {
       {serverError ? (
         <div
           role="alert"
-          className="border border-stack-red/60 bg-stack-red/10 px-4 py-3 text-xs text-ink"
+          className="rounded-xl border border-stack-red/60 bg-stack-red/10 px-4 py-3 text-xs text-ink"
         >
           {serverError}
         </div>
@@ -315,7 +315,7 @@ export function JoinForm({ defaultRole = "" }: JoinFormProps) {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 bg-stack-yellow px-7 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-black transition hover:bg-stack-orange disabled:opacity-60 sm:w-auto"
+          className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-stack-yellow px-7 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-black transition hover:bg-stack-orange disabled:opacity-60 sm:w-auto"
         >
           {isSubmitting ? (
             <>

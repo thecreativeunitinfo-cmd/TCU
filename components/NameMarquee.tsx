@@ -24,7 +24,7 @@ export function NameMarquee() {
                   {brand.name}
                 </span>
                 <span
-                  className="h-2 w-2 bg-stack-orange"
+                  className="h-2 w-2 rounded-full bg-stack-orange"
                   aria-hidden="true"
                 />
               </span>
@@ -43,7 +43,7 @@ export function NameMarquee() {
                   {brand.name}
                 </span>
                 <span
-                  className="h-2 w-2 bg-stack-teal"
+                  className="h-2 w-2 rounded-full bg-stack-teal"
                   aria-hidden="true"
                 />
               </span>

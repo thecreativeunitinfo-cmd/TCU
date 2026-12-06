@@ -58,7 +58,7 @@ export function WorkFilterGrid() {
   return (
     <div className="space-y-12">
       {/* Filter Controls derived strictly from brand & service data */}
-      <div className="space-y-5 border border-white/15 bg-surface p-4 sm:p-6">
+      <div className="space-y-5 rounded-2xl border border-white/15 bg-surface p-4 sm:p-6">
         <div className="space-y-2.5">
           <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-mist">
             Filter by sector
@@ -67,7 +67,7 @@ export function WorkFilterGrid() {
             <button
               type="button"
               onClick={() => setSelectedSector("all")}
-              className={`min-h-[40px] border px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.1em] transition sm:px-3.5 sm:text-xs sm:tracking-[0.12em] ${
+              className={`min-h-[40px] rounded-full border px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.1em] transition sm:px-4 sm:text-xs sm:tracking-[0.12em] ${
                 selectedSector === "all"
                   ? "border-stack-orange bg-stack-orange text-black"
                   : "border-white/20 bg-bg text-ink-muted hover:border-white/45 hover:text-ink"
@@ -80,7 +80,7 @@ export function WorkFilterGrid() {
                 key={sector.slug}
                 type="button"
                 onClick={() => setSelectedSector(sector.slug)}
-                className={`min-h-[40px] border px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.1em] transition sm:px-3.5 sm:text-xs sm:tracking-[0.12em] ${
+                className={`min-h-[40px] rounded-full border px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.1em] transition sm:px-4 sm:text-xs sm:tracking-[0.12em] ${
                   selectedSector === sector.slug
                     ? "border-stack-orange bg-stack-orange text-black"
                     : "border-white/20 bg-bg text-ink-muted hover:border-white/45 hover:text-ink"
@@ -100,7 +100,7 @@ export function WorkFilterGrid() {
             <button
               type="button"
               onClick={() => setSelectedService("all")}
-              className={`min-h-[38px] border px-3 py-1.5 text-xs font-medium transition ${
+              className={`min-h-[38px] rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
                 selectedService === "all"
                   ? "border-stack-teal bg-stack-teal text-black font-bold"
                   : "border-white/20 bg-bg text-ink-muted hover:border-white/45 hover:text-ink"
@@ -113,7 +113,7 @@ export function WorkFilterGrid() {
                 key={service.slug}
                 type="button"
                 onClick={() => setSelectedService(service.slug)}
-                className={`min-h-[38px] border px-3 py-1.5 text-xs font-medium transition ${
+                className={`min-h-[38px] rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
                   selectedService === service.slug
                     ? "border-stack-teal bg-stack-teal text-black font-bold"
                     : "border-white/20 bg-bg text-ink-muted hover:border-white/45 hover:text-ink"
@@ -127,7 +127,7 @@ export function WorkFilterGrid() {
       </div>
 
       {totalMatches === 0 ? (
-        <div className="border border-white/15 bg-surface p-10 text-center">
+        <div className="rounded-2xl border border-white/15 bg-surface p-10 text-center">
           <p className="font-display text-2xl uppercase text-ink">
             No matching brand collaborations for this combination.
           </p>
@@ -137,7 +137,7 @@ export function WorkFilterGrid() {
               setSelectedSector("all");
               setSelectedService("all");
             }}
-            className="mt-4 bg-stack-yellow px-5 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-black"
+            className="mt-4 rounded-full bg-stack-yellow px-6 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-black"
           >
             Reset filters
           </button>
@@ -175,7 +175,7 @@ export function WorkFilterGrid() {
               {filteredProfiles.length === 1 ? "brand" : "brands"}
             </span>
           </div>
-          <div className="divide-y divide-white/12 border border-white/14 bg-surface">
+          <div className="divide-y divide-white/12 overflow-hidden rounded-2xl border border-white/14 bg-surface">
             {filteredProfiles.map((brand) => (
               <div
                 key={brand.slug}
