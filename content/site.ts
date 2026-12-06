@@ -133,7 +133,7 @@ export const siteConfig = {
     montage: [
       {
         id: "hero-1",
-        src: "/images/hero/visual-01.png",
+        src: "/images/hero/visual-01.jpg",
         alt: "Editorial studio product lighting study — AI visual by TCU",
         caption: "AI visual by TCU",
         accentColor: "#F06522",
@@ -181,7 +181,7 @@ export const siteConfig = {
     description:
       "From on-location shoots in Chhatrapati Sambhajinagar and Pune to full-funnel Meta and Google campaigns, every frame is built around a commercial objective.",
     // TODO(decision): Replace placeholder poster/video URL once the compiled agency showreel MP4 or YouTube URL is finalized.
-    posterSrc: "/images/showreel/agency-showreel-poster.png",
+    posterSrc: "/images/showreel/agency-showreel-poster.jpg",
     posterAlt: "The Creative Unit agency showreel preview frame",
     videoSrc: null as string | null,
     youtubeId: null as string | null,
