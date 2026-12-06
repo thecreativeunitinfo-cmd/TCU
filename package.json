@@ -7,11 +7,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build && opennextjs-cloudflare build --skipNextBuild",
-    "build:next": "next build",
     "start": "next start",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "cf:build": "npm run build",
     "cf:preview": "npm run build && opennextjs-cloudflare preview",
     "cf:deploy": "npm run build && opennextjs-cloudflare deploy"
   },
