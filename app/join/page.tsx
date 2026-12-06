@@ -13,15 +13,15 @@ export const metadata = buildPageMetadata({
 
 export default function JoinPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
-      <header className="max-w-4xl space-y-5 border-b border-white/15 pb-12">
+    <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+      <header className="max-w-4xl space-y-5 border-b border-white/15 pb-10 sm:pb-12">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-stack-yellow">
           Collaborator Network
         </p>
         <h1 className="font-display text-4xl uppercase leading-[0.96] text-ink sm:text-5xl lg:text-6xl">
           Build Campaigns &amp; Productions With The Unit.
         </h1>
-        <p className="text-lg leading-relaxed text-ink-muted">
+        <p className="text-base leading-relaxed text-ink-muted sm:text-lg lg:text-xl">
           We collaborate with independent talent across{" "}
           {siteConfig.contact.citiesServed.join(", ")} (including Aurangabad). Submit your
           craft and portfolio once—every registration lands directly in our Collaborators
@@ -30,7 +30,7 @@ export default function JoinPage() {
       </header>
 
       {/* 8 Collaborator Roles */}
-      <section className="border-b border-white/15 py-14">
+      <section className="border-b border-white/15 py-12 sm:py-16">
         <div className="mb-8 space-y-2">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-stack-orange">
             Eight Disciplines
@@ -44,9 +44,13 @@ export default function JoinPage() {
           {collaboratorRoles.map((role) => (
             <article
               key={role.slug}
-              className="border border-white/14 bg-surface p-5"
-              style={{ borderTopWidth: "3px", borderTopColor: role.accentColor }}
+              className="rounded-2xl border border-white/14 bg-surface p-5"
             >
+              <span
+                className="mb-3 block h-1.5 w-10 rounded-full"
+                style={{ backgroundColor: role.accentColor }}
+                aria-hidden="true"
+              />
               <span className="font-mono text-xs font-bold text-mist">
                 {role.number}
               </span>
@@ -62,7 +66,7 @@ export default function JoinPage() {
       </section>
 
       {/* 3-Step Onboarding + Registration Form */}
-      <section className="grid gap-10 pt-12 sm:gap-12 sm:pt-14 lg:grid-cols-12">
+      <section className="grid gap-12 pt-12 sm:pt-16 lg:grid-cols-12">
         <div className="min-w-0 space-y-6 lg:col-span-5">
           <div className="space-y-2">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-stack-teal">
@@ -77,7 +81,7 @@ export default function JoinPage() {
             {collaboratorProcess.map((item) => (
               <div
                 key={item.step}
-                className="border border-white/14 bg-surface p-5"
+                className="rounded-2xl border border-white/14 bg-surface p-5"
               >
                 <span className="font-mono text-xs font-bold uppercase tracking-widest text-stack-yellow">
                   {item.step}
@@ -104,7 +108,7 @@ export default function JoinPage() {
           </div>
           <Suspense
             fallback={
-              <div className="border border-white/15 bg-surface p-8 text-sm text-mist">
+              <div className="rounded-2xl border border-white/15 bg-surface p-8 text-sm text-mist">
                 Loading registration form...
               </div>
             }

@@ -15,25 +15,25 @@ export const metadata = buildPageMetadata({
 
 export default function ContactPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
-      <header className="max-w-4xl space-y-5 border-b border-white/15 pb-12">
+    <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+      <header className="max-w-4xl space-y-5 border-b border-white/15 pb-10 sm:pb-12">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-stack-orange">
           Contact &amp; Project Brief
         </p>
         <h1 className="font-display text-4xl uppercase leading-[0.96] text-ink sm:text-5xl lg:text-6xl">
           Let&apos;s Build Something People Remember.
         </h1>
-        <p className="text-lg leading-relaxed text-ink-muted">
+        <p className="text-base leading-relaxed text-ink-muted sm:text-lg lg:text-xl">
           Based in {siteConfig.contact.officeCity} ({siteConfig.contact.officeLegacyCity}),
           working with brands across {siteConfig.contact.citiesServed.join(", ")}. Every
           form submission is logged for our team and hands off directly to WhatsApp.
         </p>
       </header>
 
-      <div className="mt-10 grid gap-10 lg:mt-12 lg:grid-cols-12 lg:gap-12">
+      <div className="mt-12 grid gap-10 lg:grid-cols-12 lg:gap-12">
         {/* Direct Studio Details + Map */}
         <div className="min-w-0 space-y-6 lg:col-span-5">
-          <div className="space-y-5 border border-white/15 bg-surface p-6">
+          <div className="space-y-5 rounded-2xl border border-white/15 bg-surface p-6">
             <h2 className="font-display text-2xl uppercase tracking-wide text-ink">
               Direct Studio Channels
             </h2>
@@ -97,7 +97,7 @@ export default function ContactPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 eventParams={{ location: "contact_page" }}
-                className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 bg-stack-orange px-4 py-2.5 text-xs font-extrabold uppercase tracking-[0.14em] text-black transition hover:bg-stack-yellow sm:w-auto"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full bg-stack-orange px-5 py-2.5 text-xs font-extrabold uppercase tracking-[0.14em] text-black transition hover:bg-stack-yellow sm:w-auto"
               >
                 Open WhatsApp
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -107,7 +107,7 @@ export default function ContactPage() {
                 href={siteConfig.contact.googleBusinessProfileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 border border-white/25 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-ink transition hover:border-stack-teal hover:text-stack-teal sm:w-auto"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full border border-white/25 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-ink transition hover:border-stack-teal hover:text-stack-teal sm:w-auto"
               >
                 Google Business Profile
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -115,7 +115,7 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="overflow-hidden border border-white/15 bg-surface">
+          <div className="overflow-hidden rounded-2xl border border-white/15 bg-surface">
             <iframe
               title="The Creative Unit Studio — Chhatrapati Sambhajinagar Map"
               src={siteConfig.contact.mapEmbedUrl}
@@ -138,7 +138,7 @@ export default function ContactPage() {
           </div>
           <Suspense
             fallback={
-              <div className="border border-white/15 bg-surface p-8 text-sm text-mist">
+              <div className="rounded-2xl border border-white/15 bg-surface p-8 text-sm text-mist">
                 Loading enquiry form...
               </div>
             }

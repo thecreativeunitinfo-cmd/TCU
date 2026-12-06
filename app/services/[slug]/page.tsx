@@ -46,7 +46,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
   const relatedCases = getCasesByService(service.slug);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+    <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
       <Link
         href="/services"
         className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-mist transition hover:text-ink"
@@ -55,7 +55,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
         All Services
       </Link>
 
-      <header className="mt-8 border-b border-white/15 pb-12">
+      <header className="mt-8 border-b border-white/15 pb-10 sm:pb-12">
         <div className="flex items-center gap-3">
           <span
             className="h-3 w-3"
@@ -71,21 +71,21 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
           {service.title}
         </h1>
 
-        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-ink-muted">
+        <p className="mt-5 max-w-3xl text-base leading-relaxed text-ink-muted sm:text-lg lg:text-xl">
           {service.summary}
         </p>
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
           <Link
             href={`/contact?service=${encodeURIComponent(service.title)}`}
-            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 bg-stack-orange px-6 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-black transition hover:bg-stack-yellow sm:w-auto"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-stack-orange px-6 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-black transition hover:bg-stack-yellow sm:w-auto"
           >
             Enquire about {service.title}
             <ArrowUpRight className="h-4 w-4" />
           </Link>
           <Link
             href="/work"
-            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 border border-white/25 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-ink transition hover:border-stack-teal hover:text-stack-teal sm:w-auto"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-ink transition hover:border-stack-teal hover:text-stack-teal sm:w-auto"
           >
             Browse client work
           </Link>
@@ -93,16 +93,16 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
       </header>
 
       {/* Sub-services & Delivery */}
-      <section className="grid gap-10 border-b border-white/15 py-14 lg:grid-cols-12">
-        <div className="space-y-5 lg:col-span-6">
-          <h2 className="font-display text-3xl uppercase text-ink">
+      <section className="grid gap-10 border-b border-white/15 py-12 sm:py-16 lg:grid-cols-12">
+        <div className="min-w-0 space-y-5 lg:col-span-6">
+          <h2 className="font-display text-2xl uppercase text-ink sm:text-3xl">
             What&apos;s Included
           </h2>
           <ul className="space-y-3">
             {service.subServices.map((item) => (
               <li
                 key={item}
-                className="flex items-start gap-3 border border-white/12 bg-surface p-4 text-sm text-ink"
+                className="flex items-start gap-3 rounded-xl border border-white/12 bg-surface p-4 text-sm text-ink"
               >
                 <Check className="mt-0.5 h-4 w-4 shrink-0 text-stack-teal" />
                 <span>{item}</span>
@@ -111,15 +111,15 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
           </ul>
         </div>
 
-        <div className="space-y-5 lg:col-span-6">
-          <h2 className="font-display text-3xl uppercase text-ink">
+        <div className="min-w-0 space-y-5 lg:col-span-6">
+          <h2 className="font-display text-2xl uppercase text-ink sm:text-3xl">
             How TCU Delivers It
           </h2>
           <ol className="space-y-3">
             {service.howWeDeliver.map((step, index) => (
               <li
                 key={step}
-                className="flex items-start gap-4 border border-white/12 bg-surface p-4 text-sm text-ink-muted"
+                className="flex items-start gap-4 rounded-xl border border-white/12 bg-surface p-4 text-sm text-ink-muted"
               >
                 <span className="font-mono text-xs font-bold text-stack-yellow">
                   0{index + 1}
@@ -129,7 +129,8 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
             ))}
           </ol>
 
-          <div className="border-l-4 border-stack-orange bg-surface p-5">
+          <div className="rounded-2xl border border-white/15 bg-surface p-5">
+            <span className="mb-2 block h-1.5 w-10 rounded-full bg-stack-orange" aria-hidden="true" />
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-mist">
               Best Fit For
             </p>
@@ -139,7 +140,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
       </section>
 
       {/* Related Cases */}
-      <section className="pt-14">
+      <section className="pt-12 sm:pt-16">
         <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-stack-yellow">
@@ -165,7 +166,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
             ))}
           </div>
         ) : (
-          <div className="border border-white/15 bg-surface p-8">
+          <div className="rounded-2xl border border-white/15 bg-surface p-8">
             <p className="text-sm text-ink-muted">
               See how we pair {service.title} with our full production workflow across
               our{" "}

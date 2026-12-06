@@ -15,7 +15,7 @@ export const metadata = buildPageMetadata({
 
 export default function AiProductionsPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+    <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
       <Link
         href="/divisions"
         className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-mist transition hover:text-ink"
@@ -24,9 +24,9 @@ export default function AiProductionsPage() {
         All Divisions
       </Link>
 
-      <header className="mt-8 max-w-4xl space-y-5 border-b border-white/15 pb-12">
-        <div className="inline-flex items-center gap-2 border border-stack-teal/40 bg-navy/40 px-3 py-1">
-          <span className="h-2 w-2 bg-stack-teal" />
+      <header className="mt-8 max-w-4xl space-y-5 border-b border-white/15 pb-10 sm:pb-12">
+        <div className="inline-flex items-center gap-2 rounded-full border border-stack-teal/40 bg-navy/40 px-3.5 py-1">
+          <span className="h-2 w-2 rounded-full bg-stack-teal" />
           <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-stack-teal">
             {aiProductionsDetail.eyebrow}
           </span>
@@ -36,14 +36,14 @@ export default function AiProductionsPage() {
           {aiProductionsDetail.headline}
         </h1>
 
-        <p className="text-lg leading-relaxed text-ink-muted">
+        <p className="text-base leading-relaxed text-ink-muted sm:text-lg lg:text-xl">
           {aiProductionsDetail.lead}
         </p>
 
         <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:gap-4">
           <Link
             href={`/contact?service=${encodeURIComponent("AI-Powered Creativity")}`}
-            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 bg-stack-teal px-6 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-black transition hover:bg-stack-yellow sm:w-auto"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-stack-teal px-6 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-black transition hover:bg-stack-yellow sm:w-auto"
           >
             Commission an AI Production
             <ArrowUpRight className="h-4 w-4" />
@@ -52,7 +52,7 @@ export default function AiProductionsPage() {
             href={siteConfig.socials.youtube.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 border border-white/25 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-ink transition hover:border-stack-red hover:text-stack-yellow sm:w-auto"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-ink transition hover:border-stack-red hover:text-stack-yellow sm:w-auto"
           >
             <Film className="h-4 w-4" />
             YouTube {siteConfig.socials.youtube.handle}
@@ -62,7 +62,7 @@ export default function AiProductionsPage() {
       </header>
 
       {/* Flagship 45-second Marathi Film Showreel */}
-      <section className="border-b border-white/15 py-14">
+      <section className="border-b border-white/15 py-12 sm:py-16">
         <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="space-y-2">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-stack-yellow">
@@ -75,7 +75,7 @@ export default function AiProductionsPage() {
               {aiProductionsDetail.showreel.subtitle}
             </p>
           </div>
-          <span className="border border-white/20 bg-surface px-3 py-1.5 font-mono text-xs text-mist">
+          <span className="rounded-full border border-white/20 bg-surface px-3.5 py-1.5 font-mono text-xs text-mist">
             {aiProductionsDetail.showreel.durationLabel}
           </span>
         </div>
@@ -93,7 +93,7 @@ export default function AiProductionsPage() {
       </section>
 
       {/* What TCU AI Productions Makes */}
-      <section className="pt-14">
+      <section className="pt-12 sm:pt-16">
         <div className="mb-8 space-y-2">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-stack-orange">
             Division Deliverables
@@ -107,9 +107,13 @@ export default function AiProductionsPage() {
           {aiProductionsDetail.capabilities.map((cap) => (
             <article
               key={cap.title}
-              className="border border-white/15 bg-surface p-6"
-              style={{ borderTopWidth: "4px", borderTopColor: cap.accentColor }}
+              className="rounded-2xl border border-white/15 bg-surface p-6"
             >
+              <span
+                className="mb-3 block h-1.5 w-10 rounded-full"
+                style={{ backgroundColor: cap.accentColor }}
+                aria-hidden="true"
+              />
               <h3 className="font-display text-2xl uppercase tracking-wide text-ink">
                 {cap.title}
               </h3>

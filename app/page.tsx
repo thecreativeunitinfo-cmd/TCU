@@ -26,7 +26,9 @@ export const metadata = buildPageMetadata({
 });
 
 export default function HomePage() {
-  const featuredCases = cases.filter((c) => c.featuredOnHome).slice(0, 3);
+  // Feature the cases with full editorial photography on Home; all 6 live at /work.
+  const featuredCases = cases
+    .filter((c) => c.slug === "omara-furnishings" || c.slug === "rajdarbar-menswear");
 
   return (
     <>
@@ -34,15 +36,18 @@ export default function HomePage() {
       <Hero />
 
       {/* Agency Showreel Section */}
-      <section className="border-b border-white/12 bg-[#070709] py-16 lg:py-24">
+      <section
+        id="agency-showreel"
+        className="border-b border-white/12 bg-[#070709] py-16 sm:py-20 lg:py-24"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="grid items-end gap-8 pb-10 lg:grid-cols-12">
+            <div className="grid items-end gap-6 pb-10 lg:grid-cols-12">
               <div className="space-y-3 lg:col-span-7">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-stack-orange">
                   {siteConfig.showreel.eyebrow}
                 </p>
-                <h2 className="font-display text-4xl uppercase leading-none text-ink sm:text-5xl">
+                <h2 className="font-display text-3xl uppercase leading-none text-ink sm:text-4xl lg:text-5xl">
                   {siteConfig.showreel.title}
                 </h2>
               </div>
@@ -66,7 +71,7 @@ export default function HomePage() {
       </section>
 
       {/* Services List */}
-      <section className="border-b border-white/12 bg-bg py-16 lg:py-24">
+      <section className="border-b border-white/12 bg-bg py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="flex flex-col justify-between gap-4 border-b border-white/15 pb-6 sm:flex-row sm:items-end">
@@ -74,7 +79,7 @@ export default function HomePage() {
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-stack-teal">
                   Capabilities
                 </p>
-                <h2 className="font-display text-4xl uppercase leading-none text-ink sm:text-5xl">
+                <h2 className="font-display text-3xl uppercase leading-none text-ink sm:text-4xl lg:text-5xl">
                   Eight Ways We Build Brands
                 </h2>
               </div>
@@ -97,7 +102,7 @@ export default function HomePage() {
       </section>
 
       {/* Sectors Served */}
-      <section className="border-b border-white/12 bg-[#090B10] py-16 lg:py-24">
+      <section className="border-b border-white/12 bg-[#090B10] py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -105,7 +110,7 @@ export default function HomePage() {
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-stack-magenta">
                   Industries
                 </p>
-                <h2 className="font-display text-4xl uppercase leading-none text-ink sm:text-5xl">
+                <h2 className="font-display text-3xl uppercase leading-none text-ink sm:text-4xl lg:text-5xl">
                   Sectors We Partner With
                 </h2>
               </div>
@@ -126,8 +131,8 @@ export default function HomePage() {
       {/* Dual Client Name Marquee (Text Names Only) */}
       <NameMarquee />
 
-      {/* Selected Work (3 Case Cards with Real Thumbnails) */}
-      <section className="border-b border-white/12 bg-bg py-16 lg:py-24">
+      {/* Selected Work */}
+      <section className="border-b border-white/12 bg-bg py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -135,20 +140,20 @@ export default function HomePage() {
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-stack-yellow">
                   Selected Work
                 </p>
-                <h2 className="font-display text-4xl uppercase leading-none text-ink sm:text-5xl">
+                <h2 className="font-display text-3xl uppercase leading-none text-ink sm:text-4xl lg:text-5xl">
                   Proof Across Categories
                 </h2>
               </div>
               <Link
                 href="/work"
-                className="inline-flex items-center gap-1.5 bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-[0.16em] text-black transition hover:bg-stack-orange"
+                className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-[0.16em] text-black transition hover:bg-stack-orange"
               >
                 View all cases &amp; brands
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
 
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-6 md:grid-cols-2">
               {featuredCases.map((item) => (
                 <CaseCard key={item.slug} item={item} />
               ))}
@@ -158,14 +163,14 @@ export default function HomePage() {
       </section>
 
       {/* Five-Step Approach */}
-      <section className="border-b border-white/12 bg-[#090B10] py-16 lg:py-24">
+      <section className="border-b border-white/12 bg-[#090B10] py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="mb-10 space-y-2">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-stack-red">
                 How We Work
               </p>
-              <h2 className="font-display text-4xl uppercase leading-none text-ink sm:text-5xl">
+              <h2 className="font-display text-3xl uppercase leading-none text-ink sm:text-4xl lg:text-5xl">
                 Five Steps From Brief To Retention
               </h2>
             </div>
@@ -176,7 +181,7 @@ export default function HomePage() {
       </section>
 
       {/* Four Creative Divisions */}
-      <section className="border-b border-white/12 bg-bg py-16 lg:py-24">
+      <section className="border-b border-white/12 bg-bg py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -184,7 +189,7 @@ export default function HomePage() {
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-stack-teal">
                   Creative Divisions
                 </p>
-                <h2 className="font-display text-4xl uppercase leading-none text-ink sm:text-5xl">
+                <h2 className="font-display text-3xl uppercase leading-none text-ink sm:text-4xl lg:text-5xl">
                   Four Lenses Inside One Unit
                 </h2>
               </div>
@@ -207,7 +212,7 @@ export default function HomePage() {
       </section>
 
       {/* Collaborator Band */}
-      <section className="border-b border-white/12 bg-navy/40 py-14 lg:py-18">
+      <section className="border-b border-white/12 bg-navy/40 py-14 sm:py-16 lg:py-20">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
           <div className="max-w-2xl space-y-3">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-stack-yellow">
@@ -216,14 +221,14 @@ export default function HomePage() {
             <h2 className="font-display text-3xl uppercase leading-tight text-ink sm:text-4xl">
               Creators, Cinematographers, Editors, Designers &amp; Developers — Join The Unit.
             </h2>
-            <p className="text-sm leading-relaxed text-mist">
+            <p className="text-sm leading-relaxed text-mist sm:text-base">
               Work with our crew on shoots and digital campaigns across{" "}
               {siteConfig.contact.citiesServed.join(", ")}.
             </p>
           </div>
           <Link
             href="/join"
-            className="inline-flex min-h-[44px] w-full shrink-0 items-center justify-center gap-2 bg-stack-yellow px-6 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-black transition hover:bg-stack-orange sm:w-auto"
+            className="inline-flex min-h-[46px] w-full shrink-0 items-center justify-center gap-2 rounded-full bg-stack-yellow px-7 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-black transition hover:bg-stack-orange sm:w-auto"
           >
             Register as a collaborator
             <ArrowUpRight className="h-4 w-4" />
@@ -232,10 +237,10 @@ export default function HomePage() {
       </section>
 
       {/* Final CTA */}
-      <section className="bg-[#070709] py-16 lg:py-24">
+      <section className="bg-[#070709] py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="tcu-stack-subtle border border-white/15 bg-surface p-5 sm:p-8 lg:p-12">
+            <div className="tcu-stack-subtle rounded-2xl border border-white/15 bg-surface p-6 sm:p-10 lg:p-14">
               <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
                 <div className="max-w-2xl space-y-4">
                   <p className="text-xs font-bold uppercase tracking-[0.2em] text-stack-orange">
@@ -252,7 +257,7 @@ export default function HomePage() {
                 <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4 lg:shrink-0">
                   <Link
                     href="/contact"
-                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 bg-stack-orange px-6 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-black transition hover:bg-stack-yellow sm:w-auto"
+                    className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-stack-orange px-7 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-black transition hover:bg-stack-yellow sm:w-auto"
                   >
                     Send a project brief
                     <ArrowUpRight className="h-4 w-4" />
@@ -264,7 +269,7 @@ export default function HomePage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     eventParams={{ location: "home_cta" }}
-                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 border border-white/25 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-ink transition hover:border-stack-teal hover:text-stack-teal sm:w-auto"
+                    className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border border-white/25 px-7 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-ink transition hover:border-stack-teal hover:text-stack-teal sm:w-auto"
                   >
                     WhatsApp Studio
                     <ArrowUpRight className="h-4 w-4" />
