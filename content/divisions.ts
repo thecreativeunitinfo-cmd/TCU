@@ -88,7 +88,7 @@ export const aiProductionsDetail = {
     title: "Chhatrapati Sambhajinagar — 45-Second Marathi Historical Film",
     subtitle:
       "Crafted with Higgsfield and Marathi voice narration by TCU AI Productions.",
-    posterSrc: "/images/showreel/ai-productions-sambhajinagar.png",
+    posterSrc: "/images/showreel/ai-productions-sambhajinagar.jpg",
     posterAlt:
       "45-second Marathi film on Chhatrapati Sambhajinagar — AI visual by TCU",
     // TODO(decision): Add final hosted MP4 path or YouTube video ID for the 45-second Marathi film.

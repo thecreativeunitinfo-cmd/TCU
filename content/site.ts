@@ -252,7 +252,7 @@ export const siteConfig = {
           "Traditional storytelling paired with TCU AI Productions for visual concepts, regional narration, and high-impact campaign hooks.",
       },
     ] satisfies Pillar[],
-    officeImageSrc: "/images/about/studio-chhatrapati-sambhajinagar.png",
+    officeImageSrc: "/images/about/studio-chhatrapati-sambhajinagar.jpg",
     officeImageAlt:
       "The Creative Unit studio presence in Chhatrapati Sambhajinagar (Aurangabad)",
     officeCaption:

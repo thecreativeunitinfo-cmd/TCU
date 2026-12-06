@@ -26,9 +26,7 @@ export const metadata = buildPageMetadata({
 });
 
 export default function HomePage() {
-  // Feature the cases with full editorial photography on Home; all 6 live at /work.
-  const featuredCases = cases
-    .filter((c) => c.slug === "omara-furnishings" || c.slug === "rajdarbar-menswear");
+  const featuredCases = cases.filter((c) => c.featuredOnHome).slice(0, 3);
 
   return (
     <>
@@ -153,7 +151,7 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {featuredCases.map((item) => (
                 <CaseCard key={item.slug} item={item} />
               ))}
@@ -202,7 +200,7 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="grid gap-6 md:grid-cols-2">
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {divisions.map((division) => (
                 <DivisionCard key={division.slug} division={division} compact />
               ))}
