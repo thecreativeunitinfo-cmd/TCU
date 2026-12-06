@@ -46,7 +46,7 @@ npm run dev
 ```bash
 npx tsc --noEmit
 npm run lint
-npm run build
+npm run build   # runs next build + opennextjs-cloudflare build --skipNextBuild
 ```
 
 ---
@@ -147,8 +147,8 @@ Dispatched centrally via [`lib/tracking.ts`](./lib/tracking.ts) and [`components
 
 Configured via [`wrangler.jsonc`](./wrangler.jsonc) and [`open-next.config.ts`](./open-next.config.ts) using `@opennextjs/cloudflare`:
 
-1. Build & preview locally: `npm run cf:build` / `npm run cf:preview`
-2. Deploy via Wrangler or Cloudflare Workers Git integration: `npm run cf:deploy`
+1. Cloudflare Workers Git integration automatically runs `npm run build` (`next build && opennextjs-cloudflare build --skipNextBuild`) followed by `npx wrangler deploy` (or run `npm run cf:deploy` locally).
+2. Local preview: `npm run cf:preview`
 3. Configure variables & secrets in Cloudflare:
    - Public vars (`NEXT_PUBLIC_SITE_URL=https://thecreativeunit.in`, `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_META_PIXEL_ID`)
    - Worker secrets (`npx wrangler secret put N8N_WEBHOOK_URL`, `npx wrangler secret put N8N_WEBHOOK_SECRET`)
@@ -156,4 +156,4 @@ Configured via [`wrangler.jsonc`](./wrangler.jsonc) and [`open-next.config.ts`](
 
 ### Netlify (Current Transition Host)
 
-`netlify.toml` remains configured with `npm run build`, `.next` publish directory, and `@netlify/plugin-nextjs` until DNS/traffic is transferred to Cloudflare.
+`netlify.toml` remains configured with `npm run build:next`, `.next` publish directory, and `@netlify/plugin-nextjs` until DNS/traffic is transferred to Cloudflare.
