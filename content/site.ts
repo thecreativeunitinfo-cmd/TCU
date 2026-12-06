@@ -185,7 +185,7 @@ export const siteConfig = {
     posterAlt: "The Creative Unit agency showreel preview frame",
     videoSrc: null as string | null,
     youtubeId: null as string | null,
-    durationLabel: "Showreel slot ready · Placeholder preview",
+    durationLabel: "Studio Production · Showreel",
   },
   steps: [
     {
