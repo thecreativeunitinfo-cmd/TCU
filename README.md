@@ -17,7 +17,7 @@ Official Next.js (App Router), React 19, TypeScript, and Tailwind CSS v4 website
 - **Animation:** `motion` (`motion/react` via `MotionProvider` with `reducedMotion="user"`) for route transitions, scroll-progress spectrum bar, kinetic Hero framing, staggered card reveals, and hover micro-lifts + CSS marquees
 - **Forms & Validation:** React Hook Form + Zod (client + Server Action validation, honeypot, per-IP rate limiting)
 - **Analytics:** GA4 (`@next/third-parties/google`) + Meta Pixel
-- **Hosting:** Cloudflare Workers (`@opennextjs/cloudflare` + `wrangler.jsonc`) with custom domain `thecreativeunit.in` (`netlify.toml` retained during transition)
+- **Hosting:** Cloudflare Workers (`@opennextjs/cloudflare` + `wrangler.jsonc`) for `thecreativeunit.in`
 
 ---
 
@@ -141,19 +141,13 @@ Dispatched centrally via [`lib/tracking.ts`](./lib/tracking.ts) and [`components
 
 ---
 
-## Deploying to Cloudflare Workers (and Netlify Transition)
-
-### Cloudflare (`thecreativeunit.in` — Target Production)
+## Deploying to Cloudflare Workers
 
 Configured via [`wrangler.jsonc`](./wrangler.jsonc) and [`open-next.config.ts`](./open-next.config.ts) using `@opennextjs/cloudflare`:
 
 1. Cloudflare Workers Git integration automatically runs `npm run build` (`next build && opennextjs-cloudflare build --skipNextBuild`) followed by `npx wrangler deploy` (or run `npm run cf:deploy` locally).
 2. Local preview: `npm run cf:preview`
-3. Configure variables & secrets in Cloudflare:
+3. Configure variables & secrets in Cloudflare Workers:
    - Public vars (`NEXT_PUBLIC_SITE_URL=https://thecreativeunit.in`, `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_META_PIXEL_ID`)
    - Worker secrets (`npx wrangler secret put N8N_WEBHOOK_URL`, `npx wrangler secret put N8N_WEBHOOK_SECRET`)
-4. Custom domains `thecreativeunit.in` and `www.thecreativeunit.in` are declared in `wrangler.jsonc`.
-
-### Netlify (Current Transition Host)
-
-`netlify.toml` remains configured with `npm run build:next`, `.next` publish directory, and `@netlify/plugin-nextjs` until DNS/traffic is transferred to Cloudflare.
+4. Attach `thecreativeunit.in` and `www.thecreativeunit.in` under **Workers & Pages → `tcu` → Settings → Domains & Routes** (delete any old external A/CNAME records for those hostnames in Cloudflare DNS first).

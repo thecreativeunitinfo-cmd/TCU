@@ -17,9 +17,9 @@ This document records source conflicts, missing legacy files, and defaults chose
 
 ## 2. Open Questions & Decisions
 
-1. **Primary Domain (`SITE_URL` — Resolved):** Set to `https://thecreativeunit.in` (already purchased) in `content/site.ts`, `.env.example`, and `wrangler.jsonc`. `thecreativeunit.net.in` (if used on Netlify during transition) can redirect to `https://thecreativeunit.in`.
+1. **Primary Domain (`SITE_URL` — Resolved):** Set to `https://thecreativeunit.in` in `content/site.ts`, `.env.example`, and production deployment docs.
 2. **Office Street Address & Map (Address Resolved; Hours/GBP Pending):** Updated `content/site.ts` and `JsonLd.tsx` to **The Creative Unit, 8th Floor Tridal Apartment, Naralibag, Chhatrapati Sambhajinagar, Maharashtra 431001**, with Google Maps embed & query pointing to Tridal Apartment, Naralibag. Studio opening hours and exact Google Business Profile short/share URL remain marked `// TODO(decision)` until GBP verification completes.
-3. **Hosting Platform (Cloudflare Migration):** Added Cloudflare Workers configuration (`@opennextjs/cloudflare`, `wrangler.jsonc`, `open-next.config.ts`) for migration from Netlify to Cloudflare while keeping `netlify.toml` intact during the transition.
+3. **Hosting Platform (Cloudflare Workers Only):** Configured exclusively for Cloudflare Workers (`@opennextjs/cloudflare`, `wrangler.jsonc` with Worker name `tcu`, `open-next.config.ts`). Custom domains (`thecreativeunit.in`, `www.thecreativeunit.in`) are bound via Cloudflare Dashboard after clearing legacy DNS records.
 3. **Service List:** Kept the 8 core services from the PRD (`Digital Marketing`, `Performance Marketing`, `Creative & Graphic Design`, `Video & Content Production`, `AI-Powered Creativity`, `Influencer Marketing`, `Brand Management`, `Event & Wedding Content`). The internal 19-category pricing structure remains strictly off the public site.
 4. **First 6 Full Case Pages:** Selected 6 brands spanning distinct sectors with verified details in `brand-info/05-clients-and-cases.md`:
    - `omara-furnishings` (Lifestyle & Retail — featured on Home with generated editorial photo)
