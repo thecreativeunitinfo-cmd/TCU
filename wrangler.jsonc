@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "the-creative-unit",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-06",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "routes": [
+    {
+      "pattern": "thecreativeunit.in",
+      "custom_domain": true
+    },
+    {
+      "pattern": "www.thecreativeunit.in",
+      "custom_domain": true
+    }
+  ]
+}

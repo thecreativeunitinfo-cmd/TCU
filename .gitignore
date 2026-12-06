@@ -32,9 +32,11 @@ yarn-error.log*
 .env*
 !.env.example
 
-# vercel / netlify
+# vercel / netlify / cloudflare
 .vercel
 .netlify
+.open-next
+.wrangler
 
 # typescript
 *.tsbuildinfo
