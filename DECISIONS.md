@@ -15,10 +15,11 @@ This document records source conflicts, missing legacy files, and defaults chose
 ### Unfiltered TCU Scope
 - **Resolution:** Combined both PRD and `brand-info/04-divisions-and-roles.md` descriptions so `@unfiltered.tcu` reflects city culture & lifestyle as well as wedding/event content and creator collaborations.
 
-## 2. Open Questions Defaulted (`// TODO(decision)` in `content/`)
+## 2. Open Questions & Decisions
 
-1. **Primary Domain (`SITE_URL`):** Defaulted `NEXT_PUBLIC_SITE_URL` in `content/site.ts` and `.env.example` to `https://thecreativeunit.net.in` (chosen for the Netlify rebuild). Pending decision whether `thecreativeunit.in` will redirect to `thecreativeunit.net.in` or vice versa.
-2. **Office Street Address, Hours & Google Business Profile Link:** Marked `// TODO(decision)` in `content/site.ts`. Currently displays a Chhatrapati Sambhajinagar (Aurangabad), Maharashtra studio placeholder, `Monday – Saturday, 10:00 AM – 7:00 PM IST`, and a Chhatrapati Sambhajinagar Google Maps embed until exact street/GBP Place ID is supplied.
+1. **Primary Domain (`SITE_URL` — Resolved):** Set to `https://thecreativeunit.in` (already purchased) in `content/site.ts`, `.env.example`, and `wrangler.jsonc`. `thecreativeunit.net.in` (if used on Netlify during transition) can redirect to `https://thecreativeunit.in`.
+2. **Office Street Address & Map (Address Resolved; Hours/GBP Pending):** Updated `content/site.ts` and `JsonLd.tsx` to **The Creative Unit, 8th Floor Tridal Apartment, Naralibag, Chhatrapati Sambhajinagar, Maharashtra 431001**, with Google Maps embed & query pointing to Tridal Apartment, Naralibag. Studio opening hours and exact Google Business Profile short/share URL remain marked `// TODO(decision)` until GBP verification completes.
+3. **Hosting Platform (Cloudflare Migration):** Added Cloudflare Workers configuration (`@opennextjs/cloudflare`, `wrangler.jsonc`, `open-next.config.ts`) for migration from Netlify to Cloudflare while keeping `netlify.toml` intact during the transition.
 3. **Service List:** Kept the 8 core services from the PRD (`Digital Marketing`, `Performance Marketing`, `Creative & Graphic Design`, `Video & Content Production`, `AI-Powered Creativity`, `Influencer Marketing`, `Brand Management`, `Event & Wedding Content`). The internal 19-category pricing structure remains strictly off the public site.
 4. **First 6 Full Case Pages:** Selected 6 brands spanning distinct sectors with verified details in `brand-info/05-clients-and-cases.md`:
    - `omara-furnishings` (Lifestyle & Retail — featured on Home with generated editorial photo)

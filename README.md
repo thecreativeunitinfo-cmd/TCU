@@ -1,6 +1,6 @@
 # The Creative Unit (TCU) Website
 
-Official Next.js (App Router), React 19, TypeScript, and Tailwind CSS v4 website for **The Creative Unit (TCU)** — a creative, brand management, digital marketing, and production agency based in Chhatrapati Sambhajinagar (Aurangabad), Maharashtra, serving Pune, Mumbai, and Nashik.
+Official Next.js (App Router), React 19, TypeScript, and Tailwind CSS v4 website for **The Creative Unit (TCU)** — a creative, brand management, digital marketing, and production agency based at 8th Floor Tridal Apartment, Naralibag, Chhatrapati Sambhajinagar (Aurangabad), Maharashtra 431001, serving Pune, Mumbai, and Nashik.
 
 - **Positioning:** `Creative | Brand Management | Digital Marketing | Production`
 - **Tagline:** `"We don't just create content. We create brand experiences."`
@@ -17,7 +17,7 @@ Official Next.js (App Router), React 19, TypeScript, and Tailwind CSS v4 website
 - **Animation:** `motion` (`motion/react` via `MotionProvider` with `reducedMotion="user"`) for route transitions, scroll-progress spectrum bar, kinetic Hero framing, staggered card reveals, and hover micro-lifts + CSS marquees
 - **Forms & Validation:** React Hook Form + Zod (client + Server Action validation, honeypot, per-IP rate limiting)
 - **Analytics:** GA4 (`@next/third-parties/google`) + Meta Pixel
-- **Hosting:** Netlify (`netlify.toml` with `@netlify/plugin-nextjs`)
+- **Hosting:** Cloudflare Workers (`@opennextjs/cloudflare` + `wrangler.jsonc`) with custom domain `thecreativeunit.in` (`netlify.toml` retained during transition)
 
 ---
 
@@ -55,7 +55,7 @@ npm run build
 
 | Variable | Required | Description |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Yes | Canonical base URL without trailing slash (defaults to `https://thecreativeunit.net.in` in `content/site.ts`). |
+| `NEXT_PUBLIC_SITE_URL` | Yes | Canonical base URL without trailing slash (defaults to `https://thecreativeunit.in` in `content/site.ts`). |
 | `N8N_WEBHOOK_URL` | For Sheet capture | n8n webhook URL receiving `lead` and `collaborator` submissions. |
 | `N8N_WEBHOOK_SECRET` | Recommended | Shared secret sent in the `x-webhook-secret` HTTP header. |
 | `NEXT_PUBLIC_GA_ID` | Optional | Google Analytics 4 measurement ID (`G-...`). |
@@ -141,10 +141,19 @@ Dispatched centrally via [`lib/tracking.ts`](./lib/tracking.ts) and [`components
 
 ---
 
-## Deploying to Netlify
+## Deploying to Cloudflare Workers (and Netlify Transition)
 
-`netlify.toml` is preconfigured with `npm run build`, `.next` publish directory, and `@netlify/plugin-nextjs`:
+### Cloudflare (`thecreativeunit.in` — Target Production)
 
-1. Connect `https://github.com/thecreativeunitinfo-cmd/TCU` to Netlify.
-2. Set environment variables from `.env.example` in **Site configuration → Environment variables**.
-3. Deploy `main` (and verify PR deploy previews).
+Configured via [`wrangler.jsonc`](./wrangler.jsonc) and [`open-next.config.ts`](./open-next.config.ts) using `@opennextjs/cloudflare`:
+
+1. Build & preview locally: `npm run cf:build` / `npm run cf:preview`
+2. Deploy via Wrangler or Cloudflare Workers Git integration: `npm run cf:deploy`
+3. Configure variables & secrets in Cloudflare:
+   - Public vars (`NEXT_PUBLIC_SITE_URL=https://thecreativeunit.in`, `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_META_PIXEL_ID`)
+   - Worker secrets (`npx wrangler secret put N8N_WEBHOOK_URL`, `npx wrangler secret put N8N_WEBHOOK_SECRET`)
+4. Custom domains `thecreativeunit.in` and `www.thecreativeunit.in` are declared in `wrangler.jsonc`.
+
+### Netlify (Current Transition Host)
+
+`netlify.toml` remains configured with `npm run build`, `.next` publish directory, and `@netlify/plugin-nextjs` until DNS/traffic is transferred to Cloudflare.
