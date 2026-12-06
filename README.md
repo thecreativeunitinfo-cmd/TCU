@@ -2,6 +2,25 @@
 
 Official Next.js (App Router), React 19, TypeScript, and Tailwind CSS v4 website for **The Creative Unit (TCU)** — a creative, brand management, digital marketing, and production agency based in Chhatrapati Sambhajinagar (Aurangabad), Maharashtra, serving Pune, Mumbai, and Nashik.
 
+- **Positioning:** `Creative | Brand Management | Digital Marketing | Production`
+- **Tagline:** `"We don't just create content. We create brand experiences."`
+- **Official Contact:** `+91 77097 75505` · `thecreativeunit.info@gmail.com`
+
+---
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router, Turbopack, static & SSG pre-rendering)
+- **UI & Type Safety:** React 19 + TypeScript (strict)
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/postcss`) with design tokens in [app/globals.css](./app/globals.css)
+- **Fonts:** `Anton`, `Manrope`, and `Instrument Serif` via `next/font/google`
+- **Animation:** `motion` (scroll reveals with `prefers-reduced-motion` support) + CSS marquees
+- **Forms & Validation:** React Hook Form + Zod (client + Server Action validation, honeypot, per-IP rate limiting)
+- **Analytics:** GA4 (`@next/third-parties/google`) + Meta Pixel
+- **Hosting:** Netlify (`netlify.toml` with `@netlify/plugin-nextjs`)
+
+---
+
 ## Local Setup
 
 1. Install dependencies:
@@ -10,19 +29,19 @@ Official Next.js (App Router), React 19, TypeScript, and Tailwind CSS v4 website
 npm install
 ```
 
-2. Copy `.env.example` to `.env.local` and configure values:
+2. Create `.env.local` from `.env.example`:
 
 ```bash
 cp .env.example .env.local
 ```
 
-3. Run the development server:
+3. Start the dev server:
 
 ```bash
 npm run dev
 ```
 
-4. Verification scripts:
+4. Run verification checks before pushing:
 
 ```bash
 npx tsc --noEmit
@@ -30,37 +49,102 @@ npm run lint
 npm run build
 ```
 
+---
+
 ## Environment Variables
 
-| Variable | Required | Purpose |
+| Variable | Required | Description |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Yes | Canonical base URL (defaults to `https://thecreativeunit.net.in` in `content/site.ts`). |
-| `N8N_WEBHOOK_URL` | For live Sheet capture | n8n webhook endpoint receiving project enquiries (`type: "lead"`) and collaborator registrations (`type: "collaborator"`). |
-| `N8N_WEBHOOK_SECRET` | Recommended | Sent as `x-webhook-secret` header on Server Action POSTs to n8n. |
+| `NEXT_PUBLIC_SITE_URL` | Yes | Canonical base URL without trailing slash (defaults to `https://thecreativeunit.net.in` in `content/site.ts`). |
+| `N8N_WEBHOOK_URL` | For Sheet capture | n8n webhook URL receiving `lead` and `collaborator` submissions. |
+| `N8N_WEBHOOK_SECRET` | Recommended | Shared secret sent in the `x-webhook-secret` HTTP header. |
 | `NEXT_PUBLIC_GA_ID` | Optional | Google Analytics 4 measurement ID (`G-...`). |
-| `NEXT_PUBLIC_META_PIXEL_ID` | Optional | Meta Pixel ID for `PageView`, `Lead`, and `CompleteRegistration` events. |
+| `NEXT_PUBLIC_META_PIXEL_ID` | Optional | Meta Pixel ID for `PageView`, `Lead`, and `CompleteRegistration`. |
 
-If `N8N_WEBHOOK_URL` is unset or unreachable, the Server Actions log the error on the server and still return the prefilled WhatsApp handoff (`https://wa.me/917709775505`) so no lead is lost.
+> **Fail-safe Lead Handoff:** If `N8N_WEBHOOK_URL` is unset or returns an error, Server Actions log the error on the server and still return the prefilled WhatsApp link (`https://wa.me/917709775505`) so no enquiry is lost.
 
-## Editing Content (`content/`)
+---
 
-All copy, client rosters, cases, services, divisions, and collaborator roles live in typed files inside `content/`:
+## n8n Webhook Payload Contracts
 
-- `content/site.ts` — Agency positioning, tagline, contact details (`+91 77097 75505`, `thecreativeunit.info@gmail.com`), office address & hours, socials, hero tiles, showreel slot, creative process steps, about page copy, and privacy policy.
-- `content/services.ts` — The 8 core service definitions (`/services/[slug]`).
-- `content/brands.ts` — Full client directory (text-only names, sectors, Instagram handles, services delivered). **Rule:** Never add client logo fields here.
-- `content/cases.ts` — Detailed case studies (`/work/[slug]`) with reel/visual slots.
-- `content/divisions.ts` — Four creative divisions + TCU AI Productions showcase details.
-- `content/roles.ts` — Eight collaborator roles, 3-step onboarding process, and availability options (`/join`).
+Both Server Actions send a `POST` request with `Content-Type: application/json` and optional `x-webhook-secret` header:
 
-Static assets live under `public/`:
-- Official TCU logo: `public/assets/logo/tcu.png`
-- Editorial visual placeholders, showreel posters, and case covers: `public/images/`
+### Project Enquiry (`type: "lead"`)
+
+```json
+{
+  "type": "lead",
+  "name": "Aarav Deshmukh",
+  "phone": "+91 98230 12345",
+  "email": "aarav@example.com",
+  "service": "Performance Marketing",
+  "city": "Chhatrapati Sambhajinagar",
+  "message": "Looking for monthly showroom reels and Meta lead generation.",
+  "timestamp": "2026-12-06T09:49:40.295Z",
+  "sourcePage": "/contact"
+}
+```
+
+### Collaborator Registration (`type: "collaborator"`)
+
+```json
+{
+  "type": "collaborator",
+  "name": "Rohan Patil",
+  "phone": "+91 98230 54321",
+  "role": "Videographers",
+  "city": "Pune",
+  "portfolioUrl": "https://instagram.com/rohanfilms",
+  "availability": "Project-based / Freelance",
+  "notes": "Sony FX3 + gimbal",
+  "timestamp": "2026-12-06T09:49:40.377Z",
+  "sourcePage": "/join"
+}
+```
+
+---
+
+## Tracking Events
+
+Dispatched centrally via [`lib/tracking.ts`](./lib/tracking.ts) and [`components/TrackedLink.tsx`](./components/TrackedLink.tsx):
+
+| Event | GA4 Event | Meta Pixel Event | Trigger |
+| --- | --- | --- | --- |
+| Enquiry submitted | `generate_lead` | `Lead` | Successful `EnquiryForm` submission |
+| Collaborator registered | `collaborator_signup` | `CompleteRegistration` | Successful `JoinForm` submission |
+| WhatsApp click | `whatsapp_click` | Custom `whatsapp_click` | Any `wa.me/` link via `<TrackedLink>` |
+| Phone click | `phone_click` | Custom `phone_click` | Any `tel:` link via `<TrackedLink>` |
+| Case study opened | `view_case` | Custom `view_case` | Visiting `/work/[slug]` |
+
+---
+
+## Repository Structure
+
+- [`app/`](./app/README.md) — App Router pages, Server Actions, `sitemap.ts`, `robots.ts`, and `opengraph-image.tsx` generators
+- [`components/`](./components/README.md) — Reusable editorial, media, navigation, and form UI components
+- [`content/`](./content/README.md) — Typed site copy, services, client directory, cases, divisions, and collaborator roles
+- [`lib/`](./lib/README.md) — Zod schemas, per-IP rate limiter, SEO/OG helpers, tracking, and WhatsApp URL builder
+- [`public/`](./public/README.md) — Official TCU logos and visual/reel poster assets
+- [`brand-info/`](./brand-info/README.md) — Brand identity, visual systems, services, divisions, clients, and operations pack
+- [`doc/`](./doc/README.md) — Product Requirements Document (`TCU Website Update PRD.md`)
+- [`DECISIONS.md`](./DECISIONS.md) — Documented source conflicts, defaulted open questions, and `// TODO(decision)` notes
+
+---
+
+## Brand & Content Rules
+
+1. **Phone & WhatsApp:** Use `+91 77097 75505` only. Never publish `+91 98505 11502`.
+2. **Clients:** Text names only — never add client logos.
+3. **No Public Pricing or Fabricated Proof:** Do not publish rate cards, packages, invented testimonials, statistics, or awards.
+4. **AI Visual Attribution:** Label AI-generated visuals with `"AI visual by TCU"`.
+5. **Founder Attribution:** `Shubham S. Toke, Founder & Head of Operations`.
+
+---
 
 ## Deploying to Netlify
 
-`netlify.toml` is preconfigured with `npm run build`, `.next` publish directory, and `@netlify/plugin-nextjs`.
+`netlify.toml` is preconfigured with `npm run build`, `.next` publish directory, and `@netlify/plugin-nextjs`:
 
-1. Connect the repository to Netlify.
-2. Add all environment variables from `.env.example` in **Site configuration → Environment variables**.
-3. Deploy from `main` (or preview branches for PRs).
+1. Connect `https://github.com/thecreativeunitinfo-cmd/TCU` to Netlify.
+2. Set environment variables from `.env.example` in **Site configuration → Environment variables**.
+3. Deploy `main` (and verify PR deploy previews).
