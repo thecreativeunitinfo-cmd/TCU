@@ -12,7 +12,7 @@ Official Next.js (App Router), React 19, TypeScript, and Tailwind CSS v4 website
 
 - **Framework:** Next.js 16 (App Router, Turbopack, static & SSG pre-rendering)
 - **UI & Type Safety:** React 19 + TypeScript (strict)
-- **Styling:** Tailwind CSS v4 (`@tailwindcss/postcss`) with Brand Kit tokens in [app/globals.css](./app/globals.css) — deep navy canvas (`#00112C`), charcoal (`#262626`), lime signature highlight (`#B0FB24`), blue (`#0466D1`), magenta (`#EE00AE`), `14px` card corners, pill controls (`rounded-full`), and the 6 TCU logo-stack accents (`#F06522`, `#FF0101`, `#7DCDCB`, `#EAD51B`, `#EE00AE`, `#C600EE`)
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/postcss`) with Brand Kit tokens in [app/globals.css](./app/globals.css) — light paper canvas (`#FFFFFF` / `#F4F7FB`), deep navy (`#00112C`), charcoal (`#262626`), blue light-ground accent (`#0466D1`), lime dark-band highlight (`#B0FB24`), magenta (`#EE00AE`), `14px` bordered cards (`1.5px`), pill controls (`rounded-full`), and the 6 TCU logo-stack accents (`#F06522`, `#FF0101`, `#7DCDCB`, `#EAD51B`, `#EE00AE`, `#C600EE`)
 - **Fonts:** `Anton` (Display) and `Montserrat` (Sans 400–800) via `next/font/google`
 - **Animation:** `motion` (`motion/react` via `MotionProvider` with `reducedMotion="user"`) for route transitions, scroll-progress spectrum bar, kinetic Hero framing, staggered card reveals, and hover micro-lifts + CSS marquees
 - **Forms & Validation:** React Hook Form + Zod (client + Server Action validation, honeypot, per-IP rate limiting)
