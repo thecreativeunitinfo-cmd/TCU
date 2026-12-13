@@ -11,9 +11,16 @@ import { getServiceBySlug } from "@/content/services";
 interface CaseCardProps {
   item: CaseStudy;
   index?: number;
+  featured?: boolean;
+  className?: string;
 }
 
-export function CaseCard({ item, index = 0 }: CaseCardProps) {
+export function CaseCard({
+  item,
+  index = 0,
+  featured = false,
+  className = "",
+}: CaseCardProps) {
   return (
     <motion.article
       layout
@@ -26,41 +33,49 @@ export function CaseCard({ item, index = 0 }: CaseCardProps) {
         delay: Math.min(index, 5) * 0.05,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className="group flex flex-col justify-between overflow-hidden rounded-[14px] border-[1.5px] border-navy/15 bg-white transition-colors hover:border-blue"
+      className={`group flex flex-col justify-between overflow-hidden rounded-[14px] border-[1.5px] bg-white transition-colors ${
+        featured
+          ? "tcu-offset-magenta border-navy"
+          : "border-navy/15 hover:border-blue"
+      } ${className}`}
     >
       <div>
         <Link
           href={`/work/${item.slug}`}
-          className="relative block aspect-[4/3] w-full overflow-hidden border-b border-navy/12 bg-paper"
+          className="relative block aspect-[4/5] w-full overflow-hidden border-b border-navy/12 bg-paper"
         >
           <Image
             src={item.coverImage}
             alt={item.coverAlt}
             fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            sizes="(max-width: 768px) 82vw, (max-width: 1200px) 50vw, 33vw"
             className="object-cover transition duration-500 ease-out group-hover:scale-[1.04]"
           />
         </Link>
 
-        <div className="space-y-2.5 p-4 sm:space-y-3 sm:p-5">
+        <div className="space-y-2.5 p-5 sm:space-y-3 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs">
             <span className="font-bold uppercase tracking-[0.14em] text-blue sm:tracking-[0.16em]">
               {item.sector}
             </span>
-            <span className="font-mono text-ink-muted break-all">{item.instagramHandle}</span>
+            <span className="font-mono text-ink-muted break-all">
+              {item.instagramHandle}
+            </span>
           </div>
 
           <Link href={`/work/${item.slug}`} className="block">
-            <h3 className="font-display text-2xl uppercase tracking-wide text-navy transition group-hover:text-blue">
+            <h3 className="font-display text-2xl uppercase tracking-wide text-navy transition group-hover:text-blue sm:text-[1.7rem]">
               {item.brandName}
             </h3>
           </Link>
 
-          <p className="text-sm leading-relaxed text-ink-muted">{item.headline}</p>
+          <p className="text-sm leading-relaxed text-ink-muted">
+            {item.headline}
+          </p>
         </div>
       </div>
 
-      <div className="space-y-4 border-t border-navy/10 p-4 pt-4 sm:p-5">
+      <div className="space-y-4 border-t border-navy/10 p-5 pt-4 sm:p-6 sm:pt-4">
         <div className="flex flex-wrap gap-1.5">
           {item.servicesDelivered.map((serviceSlug) => {
             const service = getServiceBySlug(serviceSlug);

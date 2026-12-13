@@ -4,10 +4,9 @@ import React, { useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "motion/react";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Play } from "lucide-react";
 import { siteConfig } from "@/content/site";
 import { HeroMotionDecor } from "@/components/HeroMotionDecor";
-import { SteppedStripes } from "@/components/SteppedStripes";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -18,44 +17,36 @@ export function Hero() {
     offset: ["start start", "end start"],
   });
 
-  const frameY = useTransform(scrollYProgress, [0, 1], [0, -26]);
+  const frameY = useTransform(scrollYProgress, [0, 1], [0, -24]);
   const imageScale = useTransform(scrollYProgress, [0, 1], [1, 1.05]);
 
   return (
     <section
       ref={sectionRef}
-      className="tcu-light-grid relative flex flex-col justify-between overflow-hidden border-b border-navy/12 bg-white"
+      className="tcu-light-grid relative overflow-hidden border-b border-navy/12 bg-white"
     >
       <HeroMotionDecor />
 
-      <div className="relative mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+      <div className="relative mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-18">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Editorial Column */}
-          <div className="space-y-6 lg:col-span-6">
-            <motion.div
+          <div className="space-y-6 lg:col-span-7">
+            <motion.p
               initial={{ y: 12 }}
               animate={{ y: 0 }}
               transition={{ duration: 0.45, ease: EASE }}
-              className="inline-flex items-center gap-2 rounded-full border border-blue/25 bg-paper px-4 py-1.5"
+              className="text-xs font-bold uppercase tracking-[0.2em] text-blue"
             >
-              <motion.span
-                animate={{ scale: [1, 1.35, 1] }}
-                transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
-                className="h-2 w-2 rounded-full bg-blue"
-                aria-hidden="true"
-              />
-              <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-blue">
-                {siteConfig.hero.badge}
-              </span>
-            </motion.div>
+              {siteConfig.hero.badge}
+            </motion.p>
 
-            <h1 className="space-y-1">
+            <h1 className="space-y-0.5">
               <span className="block overflow-hidden">
                 <motion.span
                   initial={{ y: "100%" }}
                   animate={{ y: "0%" }}
                   transition={{ duration: 0.6, ease: EASE }}
-                  className="block font-display text-5xl leading-[0.94] uppercase tracking-wide text-navy sm:text-6xl lg:text-7xl xl:text-[5rem]"
+                  className="block font-display text-5xl uppercase leading-[0.95] tracking-wide text-navy sm:text-6xl lg:text-7xl xl:text-[5.25rem]"
                 >
                   {siteConfig.hero.headlineLine1}
                 </motion.span>
@@ -65,7 +56,7 @@ export function Hero() {
                   initial={{ y: "100%" }}
                   animate={{ y: "0%" }}
                   transition={{ duration: 0.65, delay: 0.08, ease: EASE }}
-                  className="block font-display text-5xl leading-[0.94] uppercase tracking-wide text-blue sm:text-6xl lg:text-7xl xl:text-[5rem]"
+                  className="block font-display text-5xl uppercase leading-[0.95] tracking-wide text-navy sm:text-6xl lg:text-7xl xl:text-[5.25rem]"
                 >
                   {siteConfig.hero.headlineAccent}
                 </motion.span>
@@ -85,7 +76,7 @@ export function Hero() {
               initial={{ y: 12 }}
               animate={{ y: 0 }}
               transition={{ duration: 0.5, delay: 0.18, ease: EASE }}
-              className="text-[11px] font-bold uppercase tracking-[0.18em] text-charcoal"
+              className="text-[11px] font-bold uppercase tracking-[0.16em] text-charcoal sm:text-xs"
             >
               {siteConfig.positioning}
             </motion.p>
@@ -94,7 +85,7 @@ export function Hero() {
               initial={{ y: 14 }}
               animate={{ y: 0 }}
               transition={{ duration: 0.55, delay: 0.22, ease: EASE }}
-              className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:gap-4"
+              className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
             >
               <motion.div
                 whileHover={{ y: -2 }}
@@ -103,7 +94,7 @@ export function Hero() {
               >
                 <Link
                   href={siteConfig.hero.primaryCta.href}
-                  className="group inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-navy px-7 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-white transition hover:bg-blue sm:w-auto"
+                  className="group inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full bg-navy px-7 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-white transition hover:bg-blue sm:w-auto"
                 >
                   {siteConfig.hero.primaryCta.label}
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -117,75 +108,52 @@ export function Hero() {
               >
                 <Link
                   href={siteConfig.hero.secondaryCta.href}
-                  className="group inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-navy/25 bg-white px-7 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-navy transition hover:border-blue hover:text-blue sm:w-auto"
+                  className="group inline-flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-navy/25 bg-white px-7 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-navy transition hover:border-blue hover:text-blue sm:w-auto"
                 >
                   {siteConfig.hero.secondaryCta.label}
-                  <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
               </motion.div>
+
+              <a
+                href="#agency-showreel"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 px-2 py-2 text-xs font-extrabold uppercase tracking-[0.14em] text-blue transition hover:text-navy sm:justify-start"
+              >
+                <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                <span>Watch showreel</span>
+              </a>
             </motion.div>
+
+            <div className="border-t border-navy/12 pt-5">
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-charcoal/85 sm:text-xs sm:tracking-[0.18em]">
+                {siteConfig.hero.eyebrow}
+              </p>
+            </div>
           </div>
 
-          {/* Right Sunlit Studio Frame with Scroll Parallax & Offset Layers */}
+          {/* Right Vertical Portrait Studio Frame with Magenta Offset Shadow */}
           <motion.div
             style={{ y: frameY }}
             initial={{ y: 20, scale: 0.98 }}
             animate={{ y: 0, scale: 1 }}
             transition={{ duration: 0.65, delay: 0.12, ease: EASE }}
-            className="lg:col-span-6"
+            className="lg:col-span-5"
           >
-            <div className="tcu-offset-blue relative overflow-hidden rounded-[14px] border-[1.5px] border-navy bg-paper">
+            <div className="tcu-offset-magenta relative overflow-hidden rounded-[14px] border-[1.5px] border-navy bg-paper">
               <motion.div
                 style={{ scale: imageScale }}
-                className="relative aspect-[4/3] w-full overflow-hidden"
+                className="relative aspect-[4/5] w-full overflow-hidden"
               >
                 <Image
                   src={siteConfig.hero.heroImageSrc}
                   alt={siteConfig.hero.heroImageAlt}
                   fill
                   priority
-                  sizes="(max-width: 1024px) 100vw, 620px"
+                  sizes="(max-width: 1024px) 100vw, 480px"
                   className="object-cover"
                 />
               </motion.div>
-
-              <div className="relative flex flex-wrap items-center justify-between gap-2 border-t-[1.5px] border-navy bg-navy px-4 py-3 text-white sm:px-5">
-                <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-lime sm:text-[11px]">
-                  {siteConfig.hero.heroImageCaption}
-                </span>
-                <span className="font-mono text-[10px] text-white/80 sm:text-[11px]">
-                  {siteConfig.contact.officeCity}
-                </span>
-              </div>
             </div>
           </motion.div>
-        </div>
-      </div>
-
-      {/* Bottom Brand Kit Stepped Stripes & Cities Fold */}
-      <div className="relative">
-        <SteppedStripes align="left" className="w-72 sm:w-[460px]" />
-
-        <div className="border-t border-navy/12 bg-paper">
-          <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-4 text-center sm:flex-row sm:px-6 sm:text-left lg:px-8">
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-charcoal sm:text-xs sm:tracking-[0.2em]">
-              {siteConfig.hero.eyebrow}
-            </p>
-
-            <a
-              href="#agency-showreel"
-              className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-blue transition hover:text-navy"
-            >
-              <span>Watch Showreel</span>
-              <motion.span
-                animate={{ y: [0, 3, 0] }}
-                transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-                className="inline-flex"
-              >
-                <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
-              </motion.span>
-            </a>
-          </div>
         </div>
       </div>
     </section>

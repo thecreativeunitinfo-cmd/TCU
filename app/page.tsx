@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { buildPageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/content/site";
 import { services } from "@/content/services";
@@ -16,7 +16,6 @@ import { CaseCard } from "@/components/CaseCard";
 import { Steps } from "@/components/Steps";
 import { DivisionCard } from "@/components/DivisionCard";
 import { Reveal } from "@/components/Reveal";
-import { SteppedStripes } from "@/components/SteppedStripes";
 import { TrackedLink } from "@/components/TrackedLink";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -34,15 +33,15 @@ export default function HomePage() {
       <HashRedirect />
       <Hero />
 
-      {/* Agency Showreel Section */}
+      {/* 01 · Agency Showreel */}
       <section
         id="agency-showreel"
-        className="border-b border-navy/12 bg-paper py-12 sm:py-20 lg:py-24"
+        className="border-b border-navy/12 bg-paper py-12 sm:py-16 lg:py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="grid items-end gap-6 pb-10 lg:grid-cols-12">
-              <div className="space-y-3 lg:col-span-7">
+            <div className="grid items-end gap-6 pb-8 lg:grid-cols-12">
+              <div className="space-y-2.5 lg:col-span-7">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
                   01 · {siteConfig.showreel.eyebrow}
                 </p>
@@ -55,34 +54,31 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="tcu-offset-magenta rounded-[14px]">
-              <ReelPlayer
-                title="The Creative Unit Agency Showreel"
-                posterSrc={siteConfig.showreel.posterSrc}
-                posterAlt={siteConfig.showreel.posterAlt}
-                videoSrc={siteConfig.showreel.videoSrc}
-                youtubeId={siteConfig.showreel.youtubeId}
-                aspect="16:9"
-                badge={siteConfig.showreel.durationLabel}
-                caption="Compiled studio films, showroom reels & AI visual production"
-              />
-            </div>
+            <ReelPlayer
+              title="The Creative Unit Agency Showreel"
+              posterSrc={siteConfig.showreel.posterSrc}
+              posterAlt={siteConfig.showreel.posterAlt}
+              videoSrc={siteConfig.showreel.videoSrc}
+              youtubeId={siteConfig.showreel.youtubeId}
+              aspect="16:9"
+              badge={siteConfig.showreel.durationLabel}
+              caption="Studio films, showroom reels and AI visual production"
+            />
           </Reveal>
         </div>
       </section>
 
-      {/* Services 2026 Poster Grid */}
-      <section className="border-b border-navy/12 bg-white py-12 sm:py-20 lg:py-24">
+      {/* 02 · Services 2026 — 4-Column Cards + Custom Retainer Scope CTA */}
+      <section className="border-b border-navy/12 bg-white py-12 sm:py-18 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="flex flex-col justify-between gap-4 border-b border-navy/12 pb-7 sm:flex-row sm:items-end">
+            <div className="flex flex-col justify-between gap-5 pb-8 sm:flex-row sm:items-end">
               <div className="space-y-2.5">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
                   02 · Services 2026
                 </p>
                 <h2 className="font-display text-3xl uppercase leading-none text-navy sm:text-4xl lg:text-5xl">
-                  Everything Your Brand Needs.{" "}
-                  <span className="text-blue">One Unit.</span>
+                  Everything Your Brand Needs. One Unit.
                 </h2>
                 <p className="max-w-2xl text-sm leading-relaxed text-ink-muted">
                   The unit behind your brand: strategy, content, marketing and production, handled
@@ -91,14 +87,14 @@ export default function HomePage() {
               </div>
               <Link
                 href="/services"
-                className="inline-flex shrink-0 items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.16em] text-blue transition hover:text-navy"
+                className="inline-flex min-h-[44px] w-fit shrink-0 items-center justify-center gap-1.5 rounded-full border-[1.5px] border-navy/25 bg-white px-5 py-2.5 text-xs font-extrabold uppercase tracking-[0.14em] text-navy transition hover:border-blue hover:text-blue"
               >
                 Explore full scopes
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
 
-            <div className="mt-8 grid gap-4 md:grid-cols-2">
+            <div className="grid gap-3 md:grid-cols-2 md:gap-4 lg:grid-cols-4">
               {services.map((service, idx) => (
                 <ServiceRow
                   key={service.slug}
@@ -108,15 +104,38 @@ export default function HomePage() {
                 />
               ))}
             </div>
+
+            {/* Custom Retainer Scope Navy Callout */}
+            <div className="mt-6 flex flex-col items-start justify-between gap-6 rounded-[14px] bg-navy p-6 text-white sm:flex-row sm:items-center sm:p-8 lg:px-10">
+              <div className="space-y-1.5">
+                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-lime">
+                  Custom Retainer Scope
+                </p>
+                <h3 className="font-display text-2xl uppercase tracking-wide text-white sm:text-3xl">
+                  Looking for an ongoing monthly unit?
+                </h3>
+                <p className="max-w-xl text-sm leading-relaxed text-white/75">
+                  We tailor monthly deliverables to your shoot frequency, channels, and campaign
+                  goals across Chhatrapati Sambhajinagar, Pune, Mumbai, and Nashik.
+                </p>
+              </div>
+              <Link
+                href="/contact"
+                className="inline-flex min-h-[46px] w-full shrink-0 items-center justify-center gap-2 rounded-full bg-lime px-7 py-3 text-xs font-extrabold uppercase tracking-[0.16em] text-navy transition hover:bg-white sm:w-auto"
+              >
+                Plan a retainer
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </div>
           </Reveal>
         </div>
       </section>
 
-      {/* Sectors Served */}
-      <section className="border-b border-navy/12 bg-paper py-12 sm:py-20 lg:py-24">
+      {/* 03 · Industries + Full-Bleed Name Marquee */}
+      <section className="bg-white pt-12 pb-10 sm:pt-16 sm:pb-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div className="space-y-2">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
                   03 · Industries
@@ -127,26 +146,25 @@ export default function HomePage() {
               </div>
               <Link
                 href="/work"
-                className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.16em] text-blue transition hover:text-navy"
+                className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-blue transition hover:text-navy"
               >
                 Filter work by sector
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
 
-            <SectorGrid limit={6} />
+            <SectorGrid variant="pills" limit={6} />
           </Reveal>
         </div>
       </section>
 
-      {/* Dual Client Name Marquee Contrast Band */}
       <NameMarquee />
 
-      {/* Selected Work */}
-      <section className="border-b border-navy/12 bg-white py-12 sm:py-20 lg:py-24">
+      {/* 04 · Selected Work */}
+      <section className="border-b border-navy/12 bg-white py-12 sm:py-18 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div className="space-y-2">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
                   04 · Selected Work
@@ -157,27 +175,39 @@ export default function HomePage() {
               </div>
               <Link
                 href="/work"
-                className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full bg-navy px-5 py-2.5 text-xs font-extrabold uppercase tracking-[0.16em] text-white transition hover:bg-blue"
+                className="inline-flex min-h-[42px] w-fit items-center justify-center gap-1.5 rounded-full border-[1.5px] border-navy/25 bg-white px-5 py-2.5 text-xs font-extrabold uppercase tracking-[0.14em] text-navy transition hover:border-blue hover:text-blue"
               >
                 View all cases &amp; brands
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
 
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {/* Mobile horizontal swipe track, Desktop 3-column grid */}
+            <div className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:pb-0 lg:grid-cols-3">
               {featuredCases.map((item, idx) => (
-                <CaseCard key={item.slug} item={item} index={idx} />
+                <CaseCard
+                  key={item.slug}
+                  item={item}
+                  index={idx}
+                  featured={idx === 0}
+                  className="w-[82vw] shrink-0 snap-start sm:w-[68vw] md:w-auto md:shrink"
+                />
               ))}
             </div>
+
+            <p className="mt-3 flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-blue md:hidden">
+              <span>Swipe for {featuredCases[1]?.brandName ?? "more cases"}</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </p>
           </Reveal>
         </div>
       </section>
 
-      {/* Five-Step Approach */}
-      <section className="border-b border-navy/12 bg-paper py-12 sm:py-20 lg:py-24">
+      {/* 05 · How We Work */}
+      <section className="border-b border-navy/12 bg-paper py-12 sm:py-18 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="mb-10 space-y-2">
+            <div className="mb-8 space-y-2">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
                 05 · How We Work
               </p>
@@ -191,11 +221,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Four Creative Divisions */}
-      <section className="border-b border-navy/12 bg-white py-12 sm:py-20 lg:py-24">
+      {/* 06 · Creative Divisions — 4-Column Visual Grid */}
+      <section className="border-b border-navy/12 bg-white py-12 sm:py-18 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div className="space-y-2">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
                   06 · Creative Divisions
@@ -206,14 +236,14 @@ export default function HomePage() {
               </div>
               <Link
                 href="/divisions"
-                className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.16em] text-blue transition hover:text-navy"
+                className="inline-flex min-h-[42px] w-fit items-center justify-center gap-1.5 rounded-full border-[1.5px] border-navy/25 bg-white px-5 py-2.5 text-xs font-extrabold uppercase tracking-[0.14em] text-navy transition hover:border-blue hover:text-blue"
               >
                 Explore all divisions
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
 
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {divisions.map((division, idx) => (
                 <DivisionCard
                   key={division.slug}
@@ -227,10 +257,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Collaborator Band */}
-      <section className="border-b border-navy/12 bg-paper py-14 sm:py-16 lg:py-20">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
-          <div className="max-w-2xl space-y-3">
+      {/* Collaborator Network Band */}
+      <section className="bg-paper py-12 sm:py-16">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
+          <div className="max-w-2xl space-y-2.5">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
               Collaborator Network
             </p>
@@ -252,49 +282,53 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Final CTA — Brand Kit Navy Offset Panel carrying Lime Highlight */}
-      <section className="bg-white py-12 sm:py-20 lg:py-24">
+      {/* Six-Colour Horizontal Transition Rule */}
+      <div aria-hidden="true" className="grid h-1.5 w-full grid-cols-6">
+        <div className="bg-stack-orange" />
+        <div className="bg-stack-red" />
+        <div className="bg-stack-teal" />
+        <div className="bg-stack-yellow" />
+        <div className="bg-stack-magenta" />
+        <div className="bg-stack-purple" />
+      </div>
+
+      {/* Start a Conversation — Full-Bleed Navy Band with Lime Highlight */}
+      <section className="border-b border-white/10 bg-navy py-14 text-white sm:py-18 lg:py-22">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="tcu-offset-blue relative overflow-hidden rounded-[14px] border-[1.5px] border-navy bg-navy p-6 text-white sm:p-10 lg:p-14">
-              <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-                <div className="max-w-2xl space-y-4">
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-lime">
-                    {siteConfig.homeCta.eyebrow}
-                  </p>
-                  <h2 className="font-display text-3xl uppercase leading-[0.98] text-white sm:text-4xl lg:text-5xl">
-                    {siteConfig.homeCta.headline}
-                  </h2>
-                  <p className="text-sm leading-relaxed text-white/80 sm:text-base">
-                    {siteConfig.homeCta.description}
-                  </p>
-                </div>
-
-                <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4 lg:shrink-0">
-                  <Link
-                    href="/contact"
-                    className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-lime px-7 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-navy transition hover:bg-white sm:w-auto"
-                  >
-                    Send a project brief
-                    <ArrowUpRight className="h-4 w-4" />
-                  </Link>
-                  <TrackedLink
-                    href={buildWhatsAppUrl(
-                      "Hi The Creative Unit, let's discuss a brand campaign."
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    eventParams={{ location: "home_cta" }}
-                    className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-white/25 px-7 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-white transition hover:border-lime hover:text-lime sm:w-auto"
-                  >
-                    WhatsApp Studio
-                    <ArrowUpRight className="h-4 w-4" />
-                  </TrackedLink>
-                </div>
+            <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+              <div className="max-w-2xl space-y-3">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-lime">
+                  {siteConfig.homeCta.eyebrow}
+                </p>
+                <h2 className="font-display text-3xl uppercase leading-[0.98] text-white sm:text-4xl lg:text-5xl">
+                  {siteConfig.homeCta.headline}
+                </h2>
+                <p className="text-sm leading-relaxed text-white/80 sm:text-base">
+                  {siteConfig.homeCta.description}
+                </p>
               </div>
 
-              <div className="mt-8 flex justify-end">
-                <SteppedStripes align="right" className="w-56 sm:w-80" />
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4 lg:shrink-0">
+                <Link
+                  href="/contact"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-lime px-7 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-navy transition hover:bg-white sm:w-auto"
+                >
+                  Send a project brief
+                  <ArrowUpRight className="h-4 w-4" />
+                </Link>
+                <TrackedLink
+                  href={buildWhatsAppUrl(
+                    "Hi The Creative Unit, let's discuss a brand campaign."
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  eventParams={{ location: "home_cta" }}
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-white/30 px-7 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-white transition hover:border-lime hover:text-lime sm:w-auto"
+                >
+                  WhatsApp Studio
+                  <ArrowUpRight className="h-4 w-4" />
+                </TrackedLink>
               </div>
             </div>
           </Reveal>

@@ -17,11 +17,39 @@ const STACK_COLORS = [
 
 interface SectorGridProps {
   limit?: number;
+  variant?: "grid" | "pills";
 }
 
-export function SectorGrid({ limit }: SectorGridProps) {
+export function SectorGrid({ limit, variant = "grid" }: SectorGridProps) {
   const allSectors = getSectorsFromBrands();
   const visible = typeof limit === "number" ? allSectors.slice(0, limit) : allSectors;
+
+  if (variant === "pills") {
+    return (
+      <div className="flex flex-wrap items-center gap-3">
+        {visible.map((sector, idx) => (
+          <motion.div
+            key={sector.slug}
+            initial={{ y: 12 }}
+            whileInView={{ y: 0 }}
+            whileHover={{ y: -2 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.35, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Link
+              href={`/work?sector=${sector.slug}`}
+              className="group inline-flex min-h-[46px] items-center gap-3 rounded-full border-[1.5px] border-navy/15 bg-white px-5 py-2.5 text-sm font-bold text-navy transition hover:border-blue hover:bg-paper"
+            >
+              <span>{sector.name}</span>
+              <span className="inline-flex h-6 min-w-[24px] items-center justify-center rounded-full bg-paper px-2 font-mono text-xs font-bold text-blue transition group-hover:bg-blue group-hover:text-white">
+                {sector.count}
+              </span>
+            </Link>
+          </motion.div>
+        ))}
+      </div>
+    );
+  }
 
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -52,7 +80,7 @@ export function SectorGrid({ limit }: SectorGridProps) {
               </div>
 
               <div className="mt-8 flex items-end justify-between gap-4">
-                <h3 className="font-display text-2xl uppercase tracking-wide text-navy transition group-hover:text-blue sm:text-[1.7rem]">
+                <h3 className="font-sans text-xl font-extrabold text-navy transition group-hover:text-blue sm:text-[22px]">
                   {sector.name}
                 </h3>
                 <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-[1.5px] border-navy/20 text-navy transition group-hover:border-blue group-hover:bg-blue group-hover:text-white">

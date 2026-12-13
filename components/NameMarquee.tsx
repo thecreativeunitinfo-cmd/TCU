@@ -39,7 +39,7 @@ export function NameMarquee() {
                 key={`row2-${brand.slug}-${idx}`}
                 className="inline-flex shrink-0 items-center gap-5 sm:gap-8"
               >
-                <span className="font-sans text-lg font-bold uppercase tracking-[0.16em] text-white/80 sm:text-xl lg:text-2xl">
+                <span className="font-display text-xl uppercase tracking-wider text-white/90 sm:text-2xl lg:text-3xl">
                   {brand.name}
                 </span>
                 <span

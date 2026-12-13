@@ -4,8 +4,8 @@ import React from "react";
 import { motion, useScroll, useSpring } from "motion/react";
 
 /**
- * Precision 2px six-colour TCU logo-stack scroll progress indicator
- * pinned along the bottom edge of the sticky navigation bar.
+ * Six-colour TCU logo-stack bar pinned along the bottom edge of the sticky
+ * navigation bar, with an active scroll-progress sweep across the band.
  */
 export function ScrollSpectrumBar() {
   const { scrollYProgress } = useScroll();
@@ -16,21 +16,19 @@ export function ScrollSpectrumBar() {
   });
 
   return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none h-[2px] w-full overflow-hidden bg-navy/8"
-    >
-      <motion.div
-        style={{ scaleX, transformOrigin: "0% 50%" }}
-        className="grid h-full w-full grid-cols-6"
-      >
+    <div aria-hidden="true" className="pointer-events-none relative w-full">
+      <div className="grid h-[3px] w-full grid-cols-6">
         <div className="bg-stack-orange" />
         <div className="bg-stack-red" />
         <div className="bg-stack-teal" />
         <div className="bg-stack-yellow" />
         <div className="bg-stack-magenta" />
         <div className="bg-stack-purple" />
-      </motion.div>
+      </div>
+      <motion.div
+        style={{ scaleX, transformOrigin: "0% 50%" }}
+        className="absolute right-0 bottom-0 left-0 h-[1.5px] bg-navy/85"
+      />
     </div>
   );
 }
