@@ -8,15 +8,15 @@ All marketing pages are pre-rendered as static HTML (`○ Static` or `● SSG` v
 | --- | --- | --- |
 | `/` | `page.tsx` | Home (Asymmetric light-theme Hero with `3:4` portrait studio photo & `.tcu-offset-magenta`, Agency Showreel, `Services 2026` 4-col desktop / mobile numbered cards + Custom Retainer CTA, compact Sector pills, `#00112C` Name Marquee band, 3-card Selected Work spotlight with mobile swipe, 5 Steps, 4-col Creative Divisions, Collaborator band, 6-colour transition stripe, full-bleed navy CTA) |
 | `/about` | `about/page.tsx` | Philosophy, navy Vision card, 3 pillars, daylight Chhatrapati Sambhajinagar studio visual, Founder profile |
-| `/services` | `services/page.tsx` | All 13 `Services 2026` capabilities (`01`–`13`) |
+| `/services` | `services/page.tsx` | All 13 `Services 2026` capabilities with interactive category filters, deliverable checklists, 5-step cadence, and custom retainer CTA |
 | `/services/[slug]` | `services/[slug]/page.tsx` | Service detail, sub-services, delivery workflow, related cases (with `legacySlugs` static alias support) |
-| `/work` | `work/page.tsx` | Sector & service filterable showcase + compact brand retainer list |
+| `/work` | `work/page.tsx` | Portfolio KPI strip, Featured Case Studies grid (`.tcu-offset-magenta` lead card), and Brand Retainer Profiles directory |
 | `/work/[slug]` | `work/[slug]/page.tsx` | Case study detail (`view_case` tracking, services delivered, light reel slots, Instagram link) |
-| `/clients` | `clients/page.tsx` | Text-only client directory grouped by sector |
+| `/clients` | `clients/page.tsx` | Sector quick-jump bar, Featured Case Study strip, and alternating text-only client directory grouped by sector |
 | `/divisions` | `divisions/page.tsx` | 4 divisions (`The Creative Unit`, `Inside TCU`, `Unfiltered TCU`, `TCU AI Productions`) |
 | `/divisions/ai-productions` | `divisions/ai-productions/page.tsx` | 45-second Marathi historical film showreel slot + AI capabilities |
-| `/join` | `join/page.tsx` | 8 collaborator roles, 3-step onboarding, `JoinForm` |
-| `/contact` | `contact/page.tsx` | Studio channels, embedded Google Map, GBP link, `EnquiryForm` |
+| `/join` | `join/page.tsx` | Daylight studio crew visual split, 8 click-to-select collaborator discipline cards synced to `JoinForm`, and 3-step onboarding |
+| `/contact` | `contact/page.tsx` | Mobile-first EnquiryForm workspace with quick-pick city/service pills, click-to-copy studio channels, embedded Naralibag Map, GBP link |
 | `/privacy` | `privacy/page.tsx` | Data collection, n8n/Sheet usage, analytics, and deletion requests |
 | 404 | `not-found.tsx` | Light-paper 404 page with 6-layer Brand Kit spectrum rule |
 
