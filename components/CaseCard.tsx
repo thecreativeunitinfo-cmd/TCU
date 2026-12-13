@@ -20,7 +20,7 @@ export function CaseCard({ item }: CaseCardProps) {
       whileHover={{ y: -4 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-white/15 bg-surface transition-colors hover:border-white/40"
+      className="group flex flex-col justify-between overflow-hidden rounded-[14px] border border-white/15 bg-surface transition-colors hover:border-lime/55"
     >
       <div>
         <Link
@@ -45,7 +45,7 @@ export function CaseCard({ item }: CaseCardProps) {
           </div>
 
           <Link href={`/work/${item.slug}`} className="block">
-            <h3 className="font-display text-2xl uppercase tracking-wide text-ink transition group-hover:text-stack-yellow">
+            <h3 className="font-display text-2xl uppercase tracking-wide text-ink transition group-hover:text-lime">
               {item.brandName}
             </h3>
           </Link>
@@ -61,7 +61,7 @@ export function CaseCard({ item }: CaseCardProps) {
             return (
               <span
                 key={serviceSlug}
-                className="rounded-full border border-white/14 bg-bg px-3 py-1 text-[11px] font-medium text-mist"
+                className="rounded-full border border-white/15 bg-navy/85 px-3 py-1 text-[11px] font-medium text-mist"
               >
                 {service ? service.title : serviceSlug}
               </span>
@@ -71,7 +71,7 @@ export function CaseCard({ item }: CaseCardProps) {
 
         <Link
           href={`/work/${item.slug}`}
-          className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-stack-orange transition hover:text-stack-yellow"
+          className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-lime transition hover:text-white"
         >
           View case study
           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

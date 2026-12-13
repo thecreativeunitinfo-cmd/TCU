@@ -6,7 +6,14 @@ import { AnimatePresence, motion } from "motion/react";
 import { siteConfig } from "@/content/site";
 
 const STORAGE_KEY = "tcu_first_visit_seen";
-const SPECTRUM = ["#F06522", "#FF0000", "#7DCDCB", "#EAD51B", "#C600EE"] as const;
+const SPECTRUM = [
+  "#F06522",
+  "#FF0101",
+  "#7DCDCB",
+  "#EAD51B",
+  "#EE00AE",
+  "#C600EE",
+] as const;
 
 export function FirstVisitLoader() {
   const [visible, setVisible] = useState(false);
@@ -42,7 +49,7 @@ export function FirstVisitLoader() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, y: -12 }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="pointer-events-none fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#070709] px-6"
+          className="pointer-events-none fixed inset-0 z-50 flex flex-col items-center justify-center bg-navy px-6"
         >
           <motion.div
             initial={{ scale: 0.94, opacity: 0 }}
@@ -58,23 +65,23 @@ export function FirstVisitLoader() {
               className="mx-auto h-12 w-auto"
               priority
             />
-            <div className="mx-auto grid h-1.5 w-52 grid-cols-5 overflow-hidden rounded-full">
+            <div className="mx-auto grid h-1.5 w-56 grid-cols-6 overflow-hidden rounded-full">
               {SPECTRUM.map((color, idx) => (
                 <motion.div
                   key={color}
                   initial={{ scaleX: 0 }}
                   animate={{ scaleX: 1 }}
                   transition={{
-                    duration: 0.35,
-                    delay: 0.1 + idx * 0.07,
+                    duration: 0.32,
+                    delay: 0.08 + idx * 0.06,
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   style={{ backgroundColor: color, transformOrigin: "0% 50%" }}
                 />
               ))}
             </div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-mist">
-              {siteConfig.positioning}
+            <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-lime">
+              {siteConfig.tagline}
             </p>
           </motion.div>
         </motion.div>

@@ -16,7 +16,7 @@ export default function AboutPage() {
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
       {/* Header */}
       <header className="max-w-4xl space-y-5 border-b border-white/15 pb-10 sm:pb-12">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-stack-orange">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-lime">
           {siteConfig.about.eyebrow}
         </p>
         <h1 className="font-display text-4xl uppercase leading-[0.96] text-ink sm:text-5xl lg:text-6xl">
@@ -38,12 +38,17 @@ export default function AboutPage() {
               {para}
             </p>
           ))}
-          <blockquote className="border-l-4 border-stack-yellow pl-5 font-editorial text-2xl italic text-ink">
-            &ldquo;{siteConfig.tagline}&rdquo;
-          </blockquote>
+          <div className="tcu-offset-magenta rounded-[14px] border border-white/15 bg-surface p-6">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-lime">
+              Our Vision · {siteConfig.tagline}
+            </p>
+            <p className="mt-2 font-display text-2xl uppercase leading-tight text-ink sm:text-3xl">
+              {siteConfig.vision}
+            </p>
+          </div>
         </div>
 
-        <figure className="overflow-hidden rounded-2xl border border-white/15 bg-surface lg:col-span-6">
+        <figure className="overflow-hidden rounded-[14px] border border-white/15 bg-surface lg:col-span-6">
           <div className="relative aspect-[3/2] w-full overflow-hidden">
             <Image
               src={siteConfig.about.officeImageSrc}
@@ -74,9 +79,9 @@ export default function AboutPage() {
           {siteConfig.about.pillars.map((pillar) => (
             <article
               key={pillar.number}
-              className="rounded-2xl border border-white/15 bg-surface p-6"
+              className="rounded-[14px] border border-white/15 bg-surface p-6"
             >
-              <span className="font-mono text-xs font-bold text-stack-yellow">
+              <span className="font-display text-3xl text-lime">
                 {pillar.number}
               </span>
               <h3 className="mt-3 font-display text-2xl uppercase tracking-wide text-ink">
@@ -92,16 +97,16 @@ export default function AboutPage() {
 
       {/* Founder Profile */}
       <section className="pt-12 sm:pt-16">
-        <div className="tcu-stack-subtle rounded-2xl border border-white/15 bg-surface p-6 sm:p-8 lg:p-10">
+        <div className="tcu-stack-subtle rounded-[14px] border border-white/15 bg-surface p-6 sm:p-8 lg:p-10">
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="space-y-3 lg:col-span-5">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-stack-magenta">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-magenta">
                 Leadership
               </p>
               <h2 className="font-display text-4xl uppercase leading-none text-ink">
                 {siteConfig.founder.name}
               </h2>
-              <p className="font-editorial text-xl italic text-stack-yellow">
+              <p className="text-sm font-bold uppercase tracking-[0.14em] text-lime">
                 {siteConfig.founder.title}
               </p>
             </div>
@@ -118,7 +123,7 @@ export default function AboutPage() {
                   {siteConfig.founder.focusAreas.map((area) => (
                     <span
                       key={area}
-                      className="rounded-full border border-white/15 bg-bg px-3.5 py-1.5 text-xs font-medium text-ink"
+                      className="rounded-full border border-white/15 bg-navy px-3.5 py-1.5 text-xs font-medium text-ink"
                     >
                       {area}
                     </span>
@@ -128,7 +133,7 @@ export default function AboutPage() {
               <div className="pt-2">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 rounded-full bg-stack-orange px-6 py-3 text-xs font-extrabold uppercase tracking-[0.16em] text-black transition hover:bg-stack-yellow"
+                  className="inline-flex items-center gap-2 rounded-full bg-lime px-6 py-3 text-xs font-extrabold uppercase tracking-[0.16em] text-navy transition hover:bg-white"
                 >
                   Connect with our studio
                   <ArrowUpRight className="h-4 w-4" />

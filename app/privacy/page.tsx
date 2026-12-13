@@ -42,7 +42,7 @@ export default function PrivacyPage() {
         <div className="mt-8">
           <Link
             href="/contact"
-            className="inline-block rounded-full border border-white/25 px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-ink transition hover:border-stack-yellow hover:text-stack-yellow"
+            className="inline-block rounded-full border border-white/25 px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-ink transition hover:border-lime hover:text-lime"
           >
             Contact studio regarding your data
           </Link>

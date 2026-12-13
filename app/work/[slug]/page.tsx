@@ -80,7 +80,7 @@ export default async function CasePage({ params }: CasePageProps) {
             {item.brandName}
           </h1>
 
-          <p className="font-editorial text-2xl italic text-stack-yellow">
+          <p className="text-lg font-bold uppercase tracking-[0.06em] text-lime sm:text-xl">
             {item.headline}
           </p>
 
@@ -91,7 +91,7 @@ export default async function CasePage({ params }: CasePageProps) {
               href={item.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-white/25 bg-surface px-5 py-3 text-xs font-bold uppercase tracking-[0.16em] text-ink transition hover:border-stack-teal hover:text-stack-teal sm:w-auto"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-white/25 bg-surface px-5 py-3 text-xs font-bold uppercase tracking-[0.16em] text-ink transition hover:border-lime hover:text-lime sm:w-auto"
             >
               <ExternalLink className="h-4 w-4" />
               See the live work
@@ -104,7 +104,7 @@ export default async function CasePage({ params }: CasePageProps) {
                   ? `/contact?service=${encodeURIComponent(primaryService.title)}`
                   : "/contact"
               }
-              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-stack-orange px-6 py-3 text-xs font-extrabold uppercase tracking-[0.16em] text-black transition hover:bg-stack-yellow sm:w-auto"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-lime px-6 py-3 text-xs font-extrabold uppercase tracking-[0.16em] text-navy transition hover:bg-white sm:w-auto"
             >
               Start a similar project
               <ArrowUpRight className="h-4 w-4" />
@@ -136,8 +136,8 @@ export default async function CasePage({ params }: CasePageProps) {
               return (
                 <Link
                   key={serviceSlug}
-                  href={`/services/${serviceSlug}`}
-                  className="rounded-full border border-white/20 bg-surface px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-ink transition hover:border-stack-yellow hover:text-stack-yellow"
+                  href={`/services/${service ? service.slug : serviceSlug}`}
+                  className="rounded-full border border-white/20 bg-surface px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-ink transition hover:border-lime hover:text-lime"
                 >
                   {service ? service.title : serviceSlug}
                 </Link>
@@ -156,7 +156,7 @@ export default async function CasePage({ params }: CasePageProps) {
                 key={point}
                 className="flex items-start gap-4 rounded-xl border border-white/12 bg-surface p-4 text-sm text-ink-muted"
               >
-                <span className="font-mono text-xs font-bold text-stack-orange">
+                <span className="font-display text-lg font-normal text-lime">
                   0{index + 1}
                 </span>
                 <span>{point}</span>
@@ -181,7 +181,7 @@ export default async function CasePage({ params }: CasePageProps) {
             href={item.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 break-all text-xs font-bold uppercase tracking-[0.14em] text-stack-yellow hover:underline sm:shrink-0 sm:tracking-[0.16em]"
+            className="inline-flex items-center gap-1.5 break-all text-xs font-bold uppercase tracking-[0.14em] text-lime hover:underline sm:shrink-0 sm:tracking-[0.16em]"
           >
             View live feed {item.instagramHandle}
             <ArrowUpRight className="h-4 w-4 shrink-0" />

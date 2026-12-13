@@ -8,14 +8,15 @@ import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/15 bg-[#050608] text-ink">
-      {/* Five-sheet logo spectrum bar */}
-      <div className="grid h-1.5 w-full grid-cols-5" aria-hidden="true">
+    <footer className="border-t border-white/15 bg-navy-deep text-ink">
+      {/* Six-layer logo spectrum bar */}
+      <div className="grid h-1.5 w-full grid-cols-6" aria-hidden="true">
         <div className="bg-stack-orange" />
         <div className="bg-stack-red" />
         <div className="bg-stack-teal" />
         <div className="bg-stack-yellow" />
         <div className="bg-stack-magenta" />
+        <div className="bg-stack-purple" />
       </div>
 
       <div className="mx-auto max-w-7xl px-4 pt-14 pb-24 sm:px-6 sm:pb-20 lg:px-8 lg:py-16">
@@ -30,11 +31,11 @@ export function Footer() {
                 className="h-11 w-auto"
               />
             </Link>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-stack-teal">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-lime">
               {siteConfig.positioning}
             </p>
-            <p className="font-editorial text-2xl italic text-ink sm:text-3xl">
-              &ldquo;{siteConfig.tagline}&rdquo;
+            <p className="font-display text-2xl uppercase tracking-wide text-ink sm:text-3xl">
+              {siteConfig.tagline}
             </p>
             <p className="max-w-md text-sm leading-relaxed text-ink-muted">
               Serving brands across{" "}
@@ -141,9 +142,9 @@ export function Footer() {
                   <TrackedLink
                     href={siteConfig.contact.phoneHref}
                     eventParams={{ location: "footer" }}
-                    className="inline-flex items-center gap-2 font-medium text-ink transition hover:text-stack-yellow"
+                    className="inline-flex items-center gap-2 font-semibold text-lime transition hover:text-white"
                   >
-                    <Phone className="h-4 w-4 text-stack-orange" />
+                    <Phone className="h-4 w-4 text-lime" />
                     {siteConfig.contact.phoneDisplay}
                   </TrackedLink>
                 </li>
@@ -164,12 +165,12 @@ export function Footer() {
                     href={siteConfig.contact.emailHref}
                     className="inline-flex items-center gap-2 break-all transition hover:text-ink"
                   >
-                    <Mail className="h-4 w-4 shrink-0 text-stack-magenta" />
+                    <Mail className="h-4 w-4 shrink-0 text-magenta" />
                     {siteConfig.contact.email}
                   </a>
                 </li>
                 <li className="flex items-start gap-2 text-xs leading-relaxed">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-stack-yellow" />
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-lime" />
                   <span>{siteConfig.contact.officeAddress}</span>
                 </li>
               </ul>

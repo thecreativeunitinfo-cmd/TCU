@@ -17,7 +17,7 @@ export default function ClientsPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
       <header className="max-w-4xl space-y-5 border-b border-white/15 pb-10 sm:pb-12">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-stack-yellow">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-lime">
           Client Directory ({brands.length} Brands)
         </p>
         <h1 className="font-display text-4xl uppercase leading-[0.96] text-ink sm:text-5xl lg:text-6xl">
@@ -69,7 +69,7 @@ export default function ClientsPage() {
                         href={brand.instagramUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 break-all font-mono text-mist transition hover:text-stack-yellow"
+                        className="inline-flex items-center gap-1 break-all font-mono text-mist transition hover:text-lime"
                       >
                         {brand.instagramHandle}
                         <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
@@ -83,7 +83,7 @@ export default function ClientsPage() {
                     {brand.hasFullCase ? (
                       <Link
                         href={`/work/${brand.slug}`}
-                        className="font-bold uppercase tracking-[0.14em] text-stack-orange hover:text-stack-yellow"
+                        className="font-bold uppercase tracking-[0.14em] text-lime hover:text-white"
                       >
                         Case study →
                       </Link>

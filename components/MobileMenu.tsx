@@ -35,17 +35,17 @@ export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Site navigation"
-      className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-[#070709] px-5 py-5 text-ink sm:px-6 sm:py-6 lg:hidden"
+      className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-navy px-5 py-5 text-ink sm:px-6 sm:py-6 lg:hidden"
     >
       <div className="flex items-center justify-between border-b border-white/15 pb-4">
-        <span className="text-xs font-semibold uppercase tracking-[0.22em] text-mist">
+        <span className="text-xs font-bold uppercase tracking-[0.22em] text-lime">
           Menu
         </span>
         <button
           type="button"
           onClick={onClose}
           aria-label="Close navigation menu"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-ink transition hover:border-stack-yellow hover:text-stack-yellow"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-ink transition hover:border-lime hover:text-lime"
         >
           <X className="h-5 w-5" />
         </button>
@@ -56,7 +56,7 @@ export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
           href="/"
           onClick={onClose}
           className={`min-h-[44px] py-1 font-display text-3xl uppercase tracking-wide transition sm:text-4xl ${
-            pathname === "/" ? "text-stack-yellow" : "text-ink hover:text-stack-orange"
+            pathname === "/" ? "text-lime" : "text-ink hover:text-lime"
           }`}
         >
           Home
@@ -69,7 +69,7 @@ export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
               href={item.href}
               onClick={onClose}
               className={`min-h-[44px] py-1 font-display text-3xl uppercase tracking-wide transition sm:text-4xl ${
-                active ? "text-stack-yellow" : "text-ink hover:text-stack-orange"
+                active ? "text-lime" : "text-ink hover:text-lime"
               }`}
             >
               {item.label}
@@ -79,14 +79,14 @@ export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
       </nav>
 
       <div className="space-y-4 border-t border-white/15 pt-5">
-        <p className="text-[11px] uppercase tracking-[0.14em] text-ink-muted sm:text-xs sm:tracking-[0.18em]">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-mist sm:text-xs sm:tracking-[0.18em]">
           {siteConfig.positioning}
         </p>
         <div className="flex flex-col gap-3 sm:flex-row">
           <Link
             href="/contact"
             onClick={onClose}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold uppercase tracking-wider text-black transition hover:bg-stack-yellow sm:hidden"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold uppercase tracking-wider text-navy transition hover:bg-lime sm:hidden"
           >
             Start a project
             <ArrowUpRight className="h-4 w-4" />
@@ -96,7 +96,7 @@ export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
             target="_blank"
             rel="noopener noreferrer"
             eventParams={{ location: "mobile_menu" }}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-stack-orange px-5 py-3 text-sm font-bold uppercase tracking-wider text-black transition hover:bg-stack-yellow"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-lime px-5 py-3 text-sm font-extrabold uppercase tracking-wider text-navy transition hover:bg-white"
           >
             WhatsApp {siteConfig.contact.phoneDisplay}
             <ArrowUpRight className="h-4 w-4" />
@@ -104,7 +104,7 @@ export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
           <TrackedLink
             href={siteConfig.contact.phoneHref}
             eventParams={{ location: "mobile_menu" }}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-white/25 px-5 py-3 text-sm font-semibold text-ink transition hover:border-white"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-white/25 px-5 py-3 text-sm font-semibold text-ink transition hover:border-lime hover:text-lime"
           >
             Call Studio
           </TrackedLink>

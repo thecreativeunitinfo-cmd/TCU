@@ -13,7 +13,14 @@ interface ServiceDetailProps {
 }
 
 export async function generateStaticParams() {
-  return services.map((service) => ({ slug: service.slug }));
+  const params: { slug: string }[] = [];
+  for (const service of services) {
+    params.push({ slug: service.slug });
+    for (const legacy of service.legacySlugs ?? []) {
+      params.push({ slug: legacy });
+    }
+  }
+  return params;
 }
 
 export async function generateMetadata({
@@ -58,12 +65,15 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
       <header className="mt-8 border-b border-white/15 pb-10 sm:pb-12">
         <div className="flex items-center gap-3">
           <span
-            className="h-3 w-3"
+            className="h-3 w-3 rounded-[3px]"
             style={{ backgroundColor: service.accentColor }}
             aria-hidden="true"
           />
-          <span className="font-mono text-xs font-bold tracking-widest text-mist">
-            SERVICE {service.number}
+          <span className="font-display text-lg tracking-wider text-lime">
+            {service.number}
+          </span>
+          <span className="font-mono text-xs font-bold uppercase tracking-widest text-mist">
+            Service Capability
           </span>
         </div>
 
@@ -78,14 +88,14 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
           <Link
             href={`/contact?service=${encodeURIComponent(service.title)}`}
-            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-stack-orange px-6 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-black transition hover:bg-stack-yellow sm:w-auto"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-lime px-6 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-navy transition hover:bg-white sm:w-auto"
           >
             Enquire about {service.title}
             <ArrowUpRight className="h-4 w-4" />
           </Link>
           <Link
             href="/work"
-            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-ink transition hover:border-stack-teal hover:text-stack-teal sm:w-auto"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-ink transition hover:border-lime hover:text-lime sm:w-auto"
           >
             Browse client work
           </Link>
@@ -104,7 +114,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
                 key={item}
                 className="flex items-start gap-3 rounded-xl border border-white/12 bg-surface p-4 text-sm text-ink"
               >
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-stack-teal" />
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-lime" />
                 <span>{item}</span>
               </li>
             ))}
@@ -121,7 +131,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
                 key={step}
                 className="flex items-start gap-4 rounded-xl border border-white/12 bg-surface p-4 text-sm text-ink-muted"
               >
-                <span className="font-mono text-xs font-bold text-stack-yellow">
+                <span className="font-display text-lg font-normal text-lime">
                   0{index + 1}
                 </span>
                 <span>{step}</span>
@@ -129,8 +139,8 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
             ))}
           </ol>
 
-          <div className="rounded-2xl border border-white/15 bg-surface p-5">
-            <span className="mb-2 block h-1.5 w-10 rounded-full bg-stack-orange" aria-hidden="true" />
+          <div className="rounded-[14px] border border-white/15 bg-surface p-5">
+            <span className="mb-2 block h-1.5 w-10 rounded-full bg-lime" aria-hidden="true" />
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-mist">
               Best Fit For
             </p>
@@ -143,7 +153,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
       <section className="pt-12 sm:pt-16">
         <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-stack-yellow">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-lime">
               Related Work
             </p>
             <h2 className="mt-1 font-display text-3xl uppercase text-ink sm:text-4xl">
@@ -170,7 +180,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
             <p className="text-sm text-ink-muted">
               See how we pair {service.title} with our full production workflow across
               our{" "}
-              <Link href="/work" className="text-stack-yellow underline">
+              <Link href="/work" className="text-lime underline">
                 client showcase
               </Link>{" "}
               and{" "}

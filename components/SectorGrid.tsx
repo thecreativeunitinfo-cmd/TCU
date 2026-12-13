@@ -7,11 +7,12 @@ import { ArrowUpRight } from "lucide-react";
 import { getSectorsFromBrands } from "@/content/brands";
 
 const STACK_COLORS = [
-  "#F06522",
-  "#FF0000",
+  "#B0FB24",
   "#7DCDCB",
+  "#F06522",
+  "#EE00AE",
   "#EAD51B",
-  "#C600EE",
+  "#0466D1",
 ];
 
 interface SectorGridProps {
@@ -37,7 +38,7 @@ export function SectorGrid({ limit }: SectorGridProps) {
           >
             <Link
               href={`/work?sector=${sector.slug}`}
-              className="group flex min-h-[172px] flex-col justify-between rounded-2xl border border-white/14 bg-surface p-6 transition-colors hover:border-white/40 sm:p-7"
+              className="group flex min-h-[172px] flex-col justify-between rounded-[14px] border border-white/14 bg-surface p-6 transition-colors hover:border-lime/50 sm:p-7"
             >
               <div className="flex items-center justify-between">
                 <span
@@ -45,16 +46,16 @@ export function SectorGrid({ limit }: SectorGridProps) {
                   style={{ backgroundColor: accent }}
                   aria-hidden="true"
                 />
-                <span className="rounded-full border border-white/12 bg-bg px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-mist">
+                <span className="rounded-full border border-white/12 bg-navy px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-mist">
                   {sector.count} {sector.count === 1 ? "brand" : "brands"}
                 </span>
               </div>
 
               <div className="mt-8 flex items-end justify-between gap-4">
-                <h3 className="font-display text-2xl uppercase tracking-wide text-ink transition group-hover:text-stack-yellow sm:text-[1.7rem]">
+                <h3 className="font-display text-2xl uppercase tracking-wide text-ink transition group-hover:text-lime sm:text-[1.7rem]">
                   {sector.name}
                 </h3>
-                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 text-ink-muted transition group-hover:border-white/40 group-hover:text-ink">
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 text-ink-muted transition group-hover:border-lime group-hover:bg-lime group-hover:text-navy">
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                 </span>
               </div>

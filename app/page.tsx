@@ -16,12 +16,13 @@ import { CaseCard } from "@/components/CaseCard";
 import { Steps } from "@/components/Steps";
 import { DivisionCard } from "@/components/DivisionCard";
 import { Reveal } from "@/components/Reveal";
+import { SteppedStripes } from "@/components/SteppedStripes";
 import { TrackedLink } from "@/components/TrackedLink";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export const metadata = buildPageMetadata({
   title: siteConfig.name,
-  description: `${siteConfig.tagline} Creative, brand management, digital marketing, and video production agency in Chhatrapati Sambhajinagar (Aurangabad), Pune, Mumbai, and Nashik.`,
+  description: `${siteConfig.tagline} Creative, brand management, digital marketing, and production agency in Chhatrapati Sambhajinagar (Aurangabad), Pune, Mumbai, and Nashik.`,
   path: "/",
 });
 
@@ -36,13 +37,13 @@ export default function HomePage() {
       {/* Agency Showreel Section */}
       <section
         id="agency-showreel"
-        className="border-b border-white/12 bg-[#070709] py-12 sm:py-20 lg:py-24"
+        className="border-b border-white/12 bg-bg py-12 sm:py-20 lg:py-24"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="grid items-end gap-6 pb-10 lg:grid-cols-12">
               <div className="space-y-3 lg:col-span-7">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-stack-orange">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-lime">
                   {siteConfig.showreel.eyebrow}
                 </p>
                 <h2 className="font-display text-3xl uppercase leading-none text-ink sm:text-4xl lg:text-5xl">
@@ -54,45 +55,52 @@ export default function HomePage() {
               </p>
             </div>
 
-            <ReelPlayer
-              title="The Creative Unit Agency Showreel"
-              posterSrc={siteConfig.showreel.posterSrc}
-              posterAlt={siteConfig.showreel.posterAlt}
-              videoSrc={siteConfig.showreel.videoSrc}
-              youtubeId={siteConfig.showreel.youtubeId}
-              aspect="16:9"
-              badge={siteConfig.showreel.durationLabel}
-              caption="Compiled studio films, showroom reels & AI visual production"
-            />
+            <div className="tcu-stack-subtle rounded-[14px]">
+              <ReelPlayer
+                title="The Creative Unit Agency Showreel"
+                posterSrc={siteConfig.showreel.posterSrc}
+                posterAlt={siteConfig.showreel.posterAlt}
+                videoSrc={siteConfig.showreel.videoSrc}
+                youtubeId={siteConfig.showreel.youtubeId}
+                aspect="16:9"
+                badge={siteConfig.showreel.durationLabel}
+                caption="Compiled studio films, showroom reels & AI visual production"
+              />
+            </div>
           </Reveal>
         </div>
       </section>
 
-      {/* Services List */}
-      <section className="border-b border-white/12 bg-bg py-12 sm:py-20 lg:py-24">
+      {/* Services 2026 Poster Grid */}
+      <section className="border-b border-white/12 bg-navy-deep py-12 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="flex flex-col justify-between gap-4 border-b border-white/15 pb-6 sm:flex-row sm:items-end">
-              <div className="space-y-2">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-stack-teal">
-                  Capabilities
+            <div className="flex flex-col justify-between gap-4 border-b border-white/15 pb-7 sm:flex-row sm:items-end">
+              <div className="space-y-2.5">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-lime">
+                  Services 2026 · Capabilities
                 </p>
                 <h2 className="font-display text-3xl uppercase leading-none text-ink sm:text-4xl lg:text-5xl">
-                  Eight Ways We Build Brands
+                  Everything Your Brand Needs.{" "}
+                  <span className="text-lime">One Unit.</span>
                 </h2>
+                <p className="max-w-2xl text-sm leading-relaxed text-ink-muted">
+                  The unit behind your brand: strategy, content, marketing and production, handled
+                  by one team.
+                </p>
               </div>
               <Link
                 href="/services"
-                className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-stack-yellow transition hover:text-stack-orange"
+                className="inline-flex shrink-0 items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-lime transition hover:text-white"
               >
-                All services
+                Explore full scopes
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
 
-            <div className="mt-2">
+            <div className="mt-8 grid gap-4 md:grid-cols-2">
               {services.map((service) => (
-                <ServiceRow key={service.slug} service={service} />
+                <ServiceRow key={service.slug} service={service} variant="card" />
               ))}
             </div>
           </Reveal>
@@ -100,12 +108,12 @@ export default function HomePage() {
       </section>
 
       {/* Sectors Served */}
-      <section className="border-b border-white/12 bg-[#090B10] py-12 sm:py-20 lg:py-24">
+      <section className="border-b border-white/12 bg-bg py-12 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div className="space-y-2">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-stack-magenta">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-magenta">
                   Industries
                 </p>
                 <h2 className="font-display text-3xl uppercase leading-none text-ink sm:text-4xl lg:text-5xl">
@@ -114,7 +122,7 @@ export default function HomePage() {
               </div>
               <Link
                 href="/work"
-                className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-mist transition hover:text-ink"
+                className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-mist transition hover:text-lime"
               >
                 Filter work by sector
                 <ArrowUpRight className="h-4 w-4" />
@@ -135,7 +143,7 @@ export default function HomePage() {
           <Reveal>
             <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div className="space-y-2">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-stack-yellow">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-lime">
                   Selected Work
                 </p>
                 <h2 className="font-display text-3xl uppercase leading-none text-ink sm:text-4xl lg:text-5xl">
@@ -144,7 +152,7 @@ export default function HomePage() {
               </div>
               <Link
                 href="/work"
-                className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-[0.16em] text-black transition hover:bg-stack-orange"
+                className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-xs font-extrabold uppercase tracking-[0.16em] text-navy transition hover:bg-lime"
               >
                 View all cases &amp; brands
                 <ArrowUpRight className="h-4 w-4" />
@@ -161,11 +169,11 @@ export default function HomePage() {
       </section>
 
       {/* Five-Step Approach */}
-      <section className="border-b border-white/12 bg-[#090B10] py-12 sm:py-20 lg:py-24">
+      <section className="border-b border-white/12 bg-navy-deep py-12 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="mb-10 space-y-2">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-stack-red">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-lime">
                 How We Work
               </p>
               <h2 className="font-display text-3xl uppercase leading-none text-ink sm:text-4xl lg:text-5xl">
@@ -193,7 +201,7 @@ export default function HomePage() {
               </div>
               <Link
                 href="/divisions"
-                className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-stack-yellow transition hover:text-stack-orange"
+                className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-lime transition hover:text-white"
               >
                 Explore all divisions
                 <ArrowUpRight className="h-4 w-4" />
@@ -210,23 +218,23 @@ export default function HomePage() {
       </section>
 
       {/* Collaborator Band */}
-      <section className="border-b border-white/12 bg-navy/40 py-14 sm:py-16 lg:py-20">
+      <section className="border-b border-white/12 bg-surface py-14 sm:py-16 lg:py-20">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
           <div className="max-w-2xl space-y-3">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-stack-yellow">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-lime">
               Collaborator Network
             </p>
             <h2 className="font-display text-3xl uppercase leading-tight text-ink sm:text-4xl">
               Creators, Cinematographers, Editors, Designers &amp; Developers — Join The Unit.
             </h2>
-            <p className="text-sm leading-relaxed text-mist sm:text-base">
+            <p className="text-sm leading-relaxed text-ink-muted sm:text-base">
               Work with our crew on shoots and digital campaigns across{" "}
               {siteConfig.contact.citiesServed.join(", ")}.
             </p>
           </div>
           <Link
             href="/join"
-            className="inline-flex min-h-[46px] w-full shrink-0 items-center justify-center gap-2 rounded-full bg-stack-yellow px-7 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-black transition hover:bg-stack-orange sm:w-auto"
+            className="inline-flex min-h-[46px] w-full shrink-0 items-center justify-center gap-2 rounded-full bg-lime px-7 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-navy transition hover:bg-white sm:w-auto"
           >
             Register as a collaborator
             <ArrowUpRight className="h-4 w-4" />
@@ -235,13 +243,13 @@ export default function HomePage() {
       </section>
 
       {/* Final CTA */}
-      <section className="bg-[#070709] py-12 sm:py-20 lg:py-24">
+      <section className="bg-bg py-12 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="tcu-stack-subtle rounded-2xl border border-white/15 bg-surface p-6 sm:p-10 lg:p-14">
+            <div className="tcu-offset-magenta relative overflow-hidden rounded-[14px] border border-white/15 bg-surface p-6 sm:p-10 lg:p-14">
               <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
                 <div className="max-w-2xl space-y-4">
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-stack-orange">
+                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-lime">
                     {siteConfig.homeCta.eyebrow}
                   </p>
                   <h2 className="font-display text-3xl uppercase leading-[0.98] text-ink sm:text-4xl lg:text-5xl">
@@ -255,7 +263,7 @@ export default function HomePage() {
                 <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4 lg:shrink-0">
                   <Link
                     href="/contact"
-                    className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-stack-orange px-7 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-black transition hover:bg-stack-yellow sm:w-auto"
+                    className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-lime px-7 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-navy transition hover:bg-white sm:w-auto"
                   >
                     Send a project brief
                     <ArrowUpRight className="h-4 w-4" />
@@ -267,12 +275,16 @@ export default function HomePage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     eventParams={{ location: "home_cta" }}
-                    className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border border-white/25 px-7 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-ink transition hover:border-stack-teal hover:text-stack-teal sm:w-auto"
+                    className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border border-white/25 px-7 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-ink transition hover:border-lime hover:text-lime sm:w-auto"
                   >
                     WhatsApp Studio
                     <ArrowUpRight className="h-4 w-4" />
                   </TrackedLink>
                 </div>
+              </div>
+
+              <div className="mt-8 flex justify-end">
+                <SteppedStripes align="right" className="w-56 sm:w-80" />
               </div>
             </div>
           </Reveal>

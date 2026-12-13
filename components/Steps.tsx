@@ -15,7 +15,7 @@ export function Steps() {
           whileHover={{ y: -4 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.45, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
-          className="flex min-h-[220px] flex-col justify-between rounded-2xl border border-white/14 bg-surface p-6 transition-colors hover:border-white/35"
+          className="flex min-h-[220px] flex-col justify-between rounded-[14px] border border-white/14 bg-surface p-6 transition-colors hover:border-lime/45"
         >
           <div className="space-y-3">
             <motion.span

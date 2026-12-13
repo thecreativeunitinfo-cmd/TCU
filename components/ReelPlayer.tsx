@@ -109,7 +109,7 @@ export function ReelPlayer({
                 aria-label={`Play ${title}`}
                 className="absolute inset-0 flex items-center justify-center bg-black/35 transition hover:bg-black/20"
               >
-                <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-stack-orange text-black transition hover:scale-105 hover:bg-stack-yellow">
+                <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-lime text-navy transition hover:scale-105 hover:bg-white">
                   <Play className="ml-1 h-7 w-7 fill-current" />
                 </span>
               </button>
@@ -118,7 +118,7 @@ export function ReelPlayer({
         )}
 
         {badge ? (
-          <span className="absolute top-3 left-3 max-w-[calc(100%-1.5rem)] truncate rounded-full border border-white/20 bg-black/85 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-stack-yellow sm:tracking-[0.16em]">
+          <span className="absolute top-3 left-3 max-w-[calc(100%-1.5rem)] truncate rounded-full border border-lime/35 bg-navy/90 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-lime sm:tracking-[0.16em]">
             {badge}
           </span>
         ) : null}

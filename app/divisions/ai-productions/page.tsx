@@ -42,8 +42,8 @@ export default function AiProductionsPage() {
 
         <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:gap-4">
           <Link
-            href={`/contact?service=${encodeURIComponent("AI-Powered Creativity")}`}
-            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-stack-teal px-6 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-black transition hover:bg-stack-yellow sm:w-auto"
+            href={`/contact?service=${encodeURIComponent("AI Content & AI Films")}`}
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-lime px-6 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-navy transition hover:bg-white sm:w-auto"
           >
             Commission an AI Production
             <ArrowUpRight className="h-4 w-4" />
@@ -52,7 +52,7 @@ export default function AiProductionsPage() {
             href={siteConfig.socials.youtube.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-ink transition hover:border-stack-red hover:text-stack-yellow sm:w-auto"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-ink transition hover:border-lime hover:text-lime sm:w-auto"
           >
             <Film className="h-4 w-4" />
             YouTube {siteConfig.socials.youtube.handle}
@@ -65,7 +65,7 @@ export default function AiProductionsPage() {
       <section className="border-b border-white/15 py-12 sm:py-16">
         <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="space-y-2">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-stack-yellow">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-lime">
               Flagship Showreel · {aiProductionsDetail.badgeLabel}
             </p>
             <h2 className="font-display text-3xl uppercase text-ink sm:text-4xl">

@@ -15,7 +15,7 @@ export default function JoinPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
       <header className="max-w-4xl space-y-5 border-b border-white/15 pb-10 sm:pb-12">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-stack-yellow">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-lime">
           Collaborator Network
         </p>
         <h1 className="font-display text-4xl uppercase leading-[0.96] text-ink sm:text-5xl lg:text-6xl">
@@ -32,7 +32,7 @@ export default function JoinPage() {
       {/* 8 Collaborator Roles */}
       <section className="border-b border-white/15 py-12 sm:py-16">
         <div className="mb-8 space-y-2">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-stack-orange">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-lime">
             Eight Disciplines
           </p>
           <h2 className="font-display text-3xl uppercase text-ink sm:text-4xl">
@@ -83,7 +83,7 @@ export default function JoinPage() {
                 key={item.step}
                 className="rounded-2xl border border-white/14 bg-surface p-5"
               >
-                <span className="font-mono text-xs font-bold uppercase tracking-widest text-stack-yellow">
+                <span className="font-display text-lg text-lime uppercase tracking-wider">
                   {item.step}
                 </span>
                 <h3 className="mt-1 font-display text-xl uppercase text-ink">

@@ -6,40 +6,51 @@ import { useSearchParams } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { brands, getSectorsFromBrands } from "@/content/brands";
 import { cases } from "@/content/cases";
-import { services } from "@/content/services";
+import { getServiceBySlug, services } from "@/content/services";
 import { CaseCard } from "@/components/CaseCard";
 
 export function WorkFilterGrid() {
   const searchParams = useSearchParams();
   const initialSector = searchParams.get("sector") || "all";
-  const initialService = searchParams.get("service") || "all";
+  const initialServiceParam = searchParams.get("service") || "all";
+  const resolvedInitialService =
+    initialServiceParam === "all"
+      ? "all"
+      : getServiceBySlug(initialServiceParam)?.slug || "all";
   const sectors = useMemo(() => getSectorsFromBrands(), []);
   const [selectedSector, setSelectedSector] = useState(
     sectors.some((s) => s.slug === initialSector) ? initialSector : "all"
   );
-  const [selectedService, setSelectedService] = useState(
-    services.some((s) => s.slug === initialService) ? initialService : "all"
-  );
+  const [selectedService, setSelectedService] = useState(resolvedInitialService);
 
   // Only list service filters that actually appear in the brand/case data.
   const activeServices = useMemo(() => {
     const usedSlugs = new Set<string>();
     for (const b of brands) {
-      for (const s of b.servicesDelivered) usedSlugs.add(s);
+      for (const s of b.servicesDelivered) {
+        const canonical = getServiceBySlug(s)?.slug ?? s;
+        usedSlugs.add(canonical);
+      }
     }
     return services.filter((s) => usedSlugs.has(s.slug));
   }, []);
+
+  const selectedServiceSlugs = useMemo(() => {
+    if (selectedService === "all") return null;
+    const match = getServiceBySlug(selectedService);
+    return new Set([selectedService, ...(match?.legacySlugs ?? [])]);
+  }, [selectedService]);
 
   const filteredCases = useMemo(() => {
     return cases.filter((item) => {
       const sectorMatch =
         selectedSector === "all" || item.sectorSlug === selectedSector;
       const serviceMatch =
-        selectedService === "all" ||
-        item.servicesDelivered.includes(selectedService);
+        !selectedServiceSlugs ||
+        item.servicesDelivered.some((s) => selectedServiceSlugs.has(s));
       return sectorMatch && serviceMatch;
     });
-  }, [selectedSector, selectedService]);
+  }, [selectedSector, selectedServiceSlugs]);
 
   const filteredProfiles = useMemo(() => {
     return brands.filter((b) => {
@@ -47,11 +58,11 @@ export function WorkFilterGrid() {
       const sectorMatch =
         selectedSector === "all" || b.sectorSlug === selectedSector;
       const serviceMatch =
-        selectedService === "all" ||
-        b.servicesDelivered.includes(selectedService);
+        !selectedServiceSlugs ||
+        b.servicesDelivered.some((s) => selectedServiceSlugs.has(s));
       return sectorMatch && serviceMatch;
     });
-  }, [selectedSector, selectedService]);
+  }, [selectedSector, selectedServiceSlugs]);
 
   const totalMatches = filteredCases.length + filteredProfiles.length;
 
@@ -67,10 +78,10 @@ export function WorkFilterGrid() {
             <button
               type="button"
               onClick={() => setSelectedSector("all")}
-              className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-full border px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.1em] transition sm:px-4 sm:text-xs sm:tracking-[0.12em] ${
+              className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-full border px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.1em] transition sm:px-4 sm:text-xs sm:tracking-[0.12em] ${
                 selectedSector === "all"
-                  ? "border-stack-orange bg-stack-orange text-black"
-                  : "border-white/20 bg-bg text-ink-muted hover:border-white/45 hover:text-ink"
+                  ? "border-lime bg-lime text-navy"
+                  : "border-white/20 bg-navy text-ink-muted hover:border-lime/50 hover:text-ink"
               }`}
             >
               All Sectors ({brands.length})
@@ -80,10 +91,10 @@ export function WorkFilterGrid() {
                 key={sector.slug}
                 type="button"
                 onClick={() => setSelectedSector(sector.slug)}
-                className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-full border px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.1em] transition sm:px-4 sm:text-xs sm:tracking-[0.12em] ${
+                className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-full border px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.1em] transition sm:px-4 sm:text-xs sm:tracking-[0.12em] ${
                   selectedSector === sector.slug
-                    ? "border-stack-orange bg-stack-orange text-black"
-                    : "border-white/20 bg-bg text-ink-muted hover:border-white/45 hover:text-ink"
+                    ? "border-lime bg-lime text-navy"
+                    : "border-white/20 bg-navy text-ink-muted hover:border-lime/50 hover:text-ink"
                 }`}
               >
                 {sector.name} ({sector.count})
@@ -100,10 +111,10 @@ export function WorkFilterGrid() {
             <button
               type="button"
               onClick={() => setSelectedService("all")}
-              className={`min-h-[38px] shrink-0 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
+              className={`min-h-[38px] shrink-0 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
                 selectedService === "all"
-                  ? "border-stack-teal bg-stack-teal text-black font-bold"
-                  : "border-white/20 bg-bg text-ink-muted hover:border-white/45 hover:text-ink"
+                  ? "border-stack-teal bg-stack-teal text-navy font-bold"
+                  : "border-white/20 bg-navy text-ink-muted hover:border-white/45 hover:text-ink"
               }`}
             >
               All Services
@@ -113,10 +124,10 @@ export function WorkFilterGrid() {
                 key={service.slug}
                 type="button"
                 onClick={() => setSelectedService(service.slug)}
-                className={`min-h-[38px] shrink-0 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
+                className={`min-h-[38px] shrink-0 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
                   selectedService === service.slug
-                    ? "border-stack-teal bg-stack-teal text-black font-bold"
-                    : "border-white/20 bg-bg text-ink-muted hover:border-white/45 hover:text-ink"
+                    ? "border-stack-teal bg-stack-teal text-navy font-bold"
+                    : "border-white/20 bg-navy text-ink-muted hover:border-white/45 hover:text-ink"
                 }`}
               >
                 {service.title}
@@ -137,7 +148,7 @@ export function WorkFilterGrid() {
               setSelectedSector("all");
               setSelectedService("all");
             }}
-            className="mt-4 rounded-full bg-stack-yellow px-6 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-black"
+            className="mt-4 rounded-full bg-lime px-6 py-2.5 text-xs font-extrabold uppercase tracking-[0.14em] text-navy transition hover:bg-white"
           >
             Reset filters
           </button>
@@ -198,7 +209,7 @@ export function WorkFilterGrid() {
                       href={brand.instagramUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-stack-teal transition hover:text-stack-yellow"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-stack-teal transition hover:text-lime"
                     >
                       {brand.instagramHandle}
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -206,7 +217,7 @@ export function WorkFilterGrid() {
                   ) : (
                     <Link
                       href="/contact"
-                      className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-stack-orange transition hover:text-stack-yellow"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-lime transition hover:text-white"
                     >
                       Enquire
                       <ArrowUpRight className="h-3.5 w-3.5" />

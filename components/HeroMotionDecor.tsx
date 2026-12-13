@@ -3,12 +3,19 @@
 import React from "react";
 import { motion } from "motion/react";
 
-const SPECTRUM = ["#F06522", "#FF0000", "#7DCDCB", "#EAD51B", "#C600EE"] as const;
+const SPECTRUM = [
+  "#F06522",
+  "#FF0101",
+  "#7DCDCB",
+  "#EAD51B",
+  "#EE00AE",
+  "#C600EE",
+] as const;
 
 /**
  * Pure architectural motion graphics for the Hero:
- * - Animated L-corner viewfinder registration marks
- * - Kinetic horizontal 5-colour spectrum tracks gliding subtly across top & bottom hairlines
+ * - Animated viewfinder registration corners
+ * - Subtle 6-colour TCU spectrum hairline pulses along top & bottom edges
  */
 export function HeroMotionDecor() {
   return (
@@ -22,7 +29,7 @@ export function HeroMotionDecor() {
           repeat: Infinity,
           ease: "linear",
         }}
-        className="absolute top-0 left-0 grid h-[2px] w-72 grid-cols-5 opacity-85"
+        className="absolute top-0 left-0 grid h-[2px] w-72 grid-cols-6 opacity-90"
       >
         {SPECTRUM.map((color) => (
           <span key={`top-${color}`} style={{ backgroundColor: color }} />
@@ -38,7 +45,7 @@ export function HeroMotionDecor() {
           repeat: Infinity,
           ease: "linear",
         }}
-        className="absolute bottom-[50px] left-0 hidden h-[2px] w-64 grid-cols-5 opacity-75 sm:grid"
+        className="absolute bottom-[56px] left-0 hidden h-[2px] w-64 grid-cols-6 opacity-75 sm:grid"
       >
         {SPECTRUM.map((color) => (
           <span key={`bot-${color}`} style={{ backgroundColor: color }} />

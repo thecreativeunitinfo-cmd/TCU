@@ -110,7 +110,7 @@ export function EnquiryForm({
             target="_blank"
             rel="noopener noreferrer"
             eventParams={{ location: "enquiry_thank_you", service: submittedResult.service }}
-            className="inline-flex items-center gap-2 rounded-full bg-stack-orange px-6 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-black transition hover:bg-stack-yellow"
+            className="inline-flex items-center gap-2 rounded-full bg-lime px-6 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-navy transition hover:bg-white"
           >
             Continue on WhatsApp
             <ArrowUpRight className="h-4 w-4" />
@@ -165,10 +165,10 @@ export function EnquiryForm({
             autoComplete="name"
             placeholder="e.g. Aarav Deshmukh"
             {...register("name")}
-            className="min-h-[44px] w-full rounded-xl border border-white/20 bg-bg px-4 py-3 text-base text-ink placeholder:text-ink-muted/50 focus:border-stack-yellow sm:text-sm"
+            className="min-h-[44px] w-full rounded-xl border border-white/20 bg-navy px-4 py-3 text-base text-ink placeholder:text-ink-muted/50 focus:border-lime sm:text-sm"
           />
           {errors.name ? (
-            <p className="mt-1.5 text-xs text-stack-red">{errors.name.message}</p>
+            <p className="mt-1.5 text-xs text-rose-300">{errors.name.message}</p>
           ) : null}
         </div>
 
@@ -185,10 +185,10 @@ export function EnquiryForm({
             autoComplete="tel"
             placeholder="+91 98XXX XXXXX"
             {...register("phone")}
-            className="min-h-[44px] w-full rounded-xl border border-white/20 bg-bg px-4 py-3 text-base text-ink placeholder:text-ink-muted/50 focus:border-stack-yellow sm:text-sm"
+            className="min-h-[44px] w-full rounded-xl border border-white/20 bg-navy px-4 py-3 text-base text-ink placeholder:text-ink-muted/50 focus:border-lime sm:text-sm"
           />
           {errors.phone ? (
-            <p className="mt-1.5 text-xs text-stack-red">{errors.phone.message}</p>
+            <p className="mt-1.5 text-xs text-rose-300">{errors.phone.message}</p>
           ) : null}
         </div>
       </div>
@@ -207,10 +207,10 @@ export function EnquiryForm({
             autoComplete="email"
             placeholder="you@brand.com"
             {...register("email")}
-            className="min-h-[44px] w-full rounded-xl border border-white/20 bg-bg px-4 py-3 text-base text-ink placeholder:text-ink-muted/50 focus:border-stack-yellow sm:text-sm"
+            className="min-h-[44px] w-full rounded-xl border border-white/20 bg-navy px-4 py-3 text-base text-ink placeholder:text-ink-muted/50 focus:border-lime sm:text-sm"
           />
           {errors.email ? (
-            <p className="mt-1.5 text-xs text-stack-red">{errors.email.message}</p>
+            <p className="mt-1.5 text-xs text-rose-300">{errors.email.message}</p>
           ) : null}
         </div>
 
@@ -224,7 +224,7 @@ export function EnquiryForm({
           <select
             id="enquiry-city"
             {...register("city")}
-            className="min-h-[44px] w-full rounded-xl border border-white/20 bg-bg px-4 py-3 text-base text-ink focus:border-stack-yellow sm:text-sm"
+            className="min-h-[44px] w-full rounded-xl border border-white/20 bg-navy px-4 py-3 text-base text-ink focus:border-lime sm:text-sm"
           >
             {cityOptions.map((city) => (
               <option key={city} value={city}>
@@ -233,7 +233,7 @@ export function EnquiryForm({
             ))}
           </select>
           {errors.city ? (
-            <p className="mt-1.5 text-xs text-stack-red">{errors.city.message}</p>
+            <p className="mt-1.5 text-xs text-rose-300">{errors.city.message}</p>
           ) : null}
         </div>
       </div>
@@ -248,7 +248,7 @@ export function EnquiryForm({
         <select
           id="enquiry-service"
           {...register("service")}
-          className="min-h-[44px] w-full rounded-xl border border-white/20 bg-bg px-4 py-3 text-base text-ink focus:border-stack-yellow sm:text-sm"
+          className="min-h-[44px] w-full rounded-xl border border-white/20 bg-navy px-4 py-3 text-base text-ink focus:border-lime sm:text-sm"
         >
           {serviceTitles.map((title) => (
             <option key={title} value={title}>
@@ -257,7 +257,7 @@ export function EnquiryForm({
           ))}
         </select>
         {errors.service ? (
-          <p className="mt-1.5 text-xs text-stack-red">{errors.service.message}</p>
+          <p className="mt-1.5 text-xs text-rose-300">{errors.service.message}</p>
         ) : null}
       </div>
 
@@ -273,17 +273,17 @@ export function EnquiryForm({
           rows={4}
           placeholder="Share your brand name, current goals, and timeline..."
           {...register("message")}
-          className="min-h-[44px] w-full rounded-xl border border-white/20 bg-bg px-4 py-3 text-base text-ink placeholder:text-ink-muted/50 focus:border-stack-yellow sm:text-sm"
+          className="min-h-[44px] w-full rounded-xl border border-white/20 bg-navy px-4 py-3 text-base text-ink placeholder:text-ink-muted/50 focus:border-lime sm:text-sm"
         />
         {errors.message ? (
-          <p className="mt-1.5 text-xs text-stack-red">{errors.message.message}</p>
+          <p className="mt-1.5 text-xs text-rose-300">{errors.message.message}</p>
         ) : null}
       </div>
 
       {serverError ? (
         <div
           role="alert"
-          className="rounded-xl border border-stack-red/60 bg-stack-red/10 px-4 py-3 text-xs text-ink"
+          className="rounded-xl border border-rose-400/60 bg-rose-500/10 px-4 py-3 text-xs text-ink"
         >
           {serverError}
         </div>
@@ -293,7 +293,7 @@ export function EnquiryForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-stack-orange px-7 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-black transition hover:bg-stack-yellow disabled:opacity-60 sm:w-auto"
+          className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-lime px-7 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-navy transition hover:bg-white disabled:opacity-60 sm:w-auto"
         >
           {isSubmitting ? (
             <>
