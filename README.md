@@ -104,7 +104,7 @@ Both Server Actions send a `POST` request with `Content-Type: application/json` 
 
 ---
 
-## Tracking Events
+## Tracking & Per-Page SEO
 
 Dispatched centrally via [`lib/tracking.ts`](./lib/tracking.ts) and [`components/TrackedLink.tsx`](./components/TrackedLink.tsx):
 
@@ -115,6 +115,10 @@ Dispatched centrally via [`lib/tracking.ts`](./lib/tracking.ts) and [`components
 | WhatsApp click | `whatsapp_click` | Custom `whatsapp_click` | Any `wa.me/` link via `<TrackedLink>` |
 | Phone click | `phone_click` | Custom `phone_click` | Any `tel:` link via `<TrackedLink>` |
 | Case study opened | `view_case` | Custom `view_case` | Visiting `/work/[slug]` |
+
+Every App Router page uses [`buildPageMetadata()`](./lib/seo.ts) and [`<PageJsonLd />`](./components/PageJsonLd.tsx) to emit:
+- Route-specific titles, descriptions, deduplicated local-SEO keywords, `robots` directives (`noindex` on missing dynamic fallback), canonical URLs (`https://thecreativeunit.in/...`), OpenGraph `1200×630` PNG cards (including dynamic `/services/[slug]/opengraph-image` & `/work/[slug]/opengraph-image`), and Twitter `summary_large_image` cards.
+- Structured Schema.org JSON-LD (`LocalBusiness` + `WebSite` root graph in `JsonLd.tsx`, plus per-route `BreadcrumbList`, `Service`, `ItemList`, `CreativeWork`, `VideoObject`, `AboutPage`, `ContactPage`, `CollectionPage`).
 
 ---
 

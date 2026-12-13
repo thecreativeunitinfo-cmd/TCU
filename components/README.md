@@ -31,4 +31,5 @@ All copy and data are imported from `content/` rather than hardcoded inside comp
 - `TrackedLink.tsx` — Automatic `whatsapp_click` and `phone_click` dispatcher.
 - `CaseViewTracker.tsx` — Fires `view_case` on case study mount.
 - `AnalyticsScripts.tsx` — Loads GA4 (`GoogleAnalytics`) and Meta Pixel when configured.
-- `JsonLd.tsx` — Outputs `LocalBusiness` structured data.
+- `JsonLd.tsx` — Outputs root `@graph` (`LocalBusiness` with `Tridal Apartment` address + `WebSite`) structured data.
+- `PageJsonLd.tsx` — Clean per-route JSON-LD injector outputting `@graph` schemas (`BreadcrumbList`, `Service`, `CreativeWork`, `ItemList`, `AboutPage`, `ContactPage`, `CollectionPage`, `VideoObject`).
