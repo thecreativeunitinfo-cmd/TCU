@@ -4,25 +4,25 @@ All copy and data are imported from `content/` rather than hardcoded inside comp
 
 ## Layout, Motion & Chrome
 - `MotionProvider.tsx` — Root `<MotionConfig reducedMotion="user">` wrapper respecting system accessibility preferences.
-- `Nav.tsx` — Sticky crisp white glass `max-w-7xl` header with official `tcu-logo-dark.png`, desktop navigation, mobile menu toggle, and bottom `ScrollSpectrumBar`.
+- `Nav.tsx` — Sticky crisp white glass `max-w-7xl` header with official `tcu-logo-dark.png`, spring `layoutId` active underline, mobile menu toggle, and bottom `ScrollSpectrumBar`.
 - `ScrollSpectrumBar.tsx` — Precision 2px six-colour TCU logo-stack scroll-progress bar driven by `useScroll()` + `useSpring()`.
 - `SteppedStripes.tsx` — Animated 6-layer stepped horizontal bars (`orange`, `red`, `teal`, `yellow`, `magenta`, `purple`) derived from the `"unit."` stack motif.
-- `MobileMenu.tsx` — Light full-screen scrollable mobile drawer (`Escape` close, `44px` tap targets, Start-a-project / WhatsApp / Call CTAs).
+- `MobileMenu.tsx` — Animated (`AnimatePresence`) light full-screen scrollable mobile drawer with staggered link entrance (`Escape` close, `44px` tap targets, Start-a-project / WhatsApp / Call CTAs).
 - `Footer.tsx` — `#00112C` navy contrast band with 6-layer spectrum bar, `tcu-logo-light.png`, `#B0FB24` lime highlights, navigation, channel links, studio contact, and `/privacy` link.
 - `WhatsAppFab.tsx` — Floating `#00112C` + `#B0FB24` WhatsApp action wrapped in `TrackedLink`.
 - `FirstVisitLoader.tsx` — First-visit-only white splash screen (`tcu-logo-dark.png` + animated 6-colour bar reveal) gated by `sessionStorage` and `prefers-reduced-motion`.
 - `HashRedirect.tsx` — Redirects legacy `/#about`, `/#services`, `/#work`, `/#clients`, `/#divisions`, `/#join`, and `/#contact` URLs to their App Router routes.
 
 ## Sections, Motion Graphics & Media
-- `Hero.tsx` & `HeroMotionDecor.tsx` — Asymmetric light-theme split Hero featuring `"The unit behind your brand."`, Higgsfield daylight studio photography framed in `.tcu-offset-blue`, viewfinder corner marks, and bottom `SteppedStripes` fold bar.
-- `ServiceRow.tsx` — Numbered service item supporting both 2-column `Services 2026` grid cards (`variant="card"`) and full-width detail rows (`variant="row"`) in `#0466D1` blue + Anton.
+- `Hero.tsx` & `HeroMotionDecor.tsx` — Asymmetric light-theme split Hero featuring `"The unit behind your brand."`, clip-mask headline entrance, scroll-parallax Higgsfield daylight studio photography framed in `.tcu-offset-blue`, rotating viewfinder orbit & registration marks, and bottom `SteppedStripes` fold bar.
+- `ServiceRow.tsx` — Staggered animated numbered service item supporting both 2-column `Services 2026` grid cards (`variant="card"`) and full-width detail rows (`variant="row"`) in `#0466D1` blue + Anton.
 - `SectorGrid.tsx` — Industry tiles generated dynamically from `content/brands.ts` with staggered scroll entrance and hover lift.
 - `NameMarquee.tsx` — `#00112C` contrast band with dual CSS marquees displaying client names as text only (Anton + Montserrat; wrapped cleanly under `prefers-reduced-motion`).
-- `Steps.tsx` — Five-step creative process (`01 Discover` → `05 Evolve`) on light cards with sequential expanding accent bars.
-- `DivisionCard.tsx` — Division card with `compact` mode for Home and full highlights mode for `/divisions`.
-- `CaseCard.tsx` — Bordered case study preview card linking to `/work/[slug]`.
-- `WorkFilterGrid.tsx` — Interactive sector + service filter grid (including legacy service slug alias resolution) with scrollable filter pills on mobile.
-- `ReelPlayer.tsx` — Supports viewport-gated muted MP4 loops (`IntersectionObserver`), click-to-load YouTube facade embeds, poster images, and light-paper Brand Kit slot cards (`SteppedStripes`) when `posterSrc` is omitted.
+- `Steps.tsx` — Five-step creative process (`01 Discover` → `05 Evolve`) on light cards with a desktop 6-spectrum connector track reveal, animated step pulses, and hover lift.
+- `DivisionCard.tsx` — Staggered animated division card with animated stack wipe (`compact` mode for Home and full highlights mode for `/divisions`).
+- `CaseCard.tsx` — Bordered case study preview card with layout/stagger motion and smooth image scale linking to `/work/[slug]`.
+- `WorkFilterGrid.tsx` — Interactive sector + service filter grid with spring shared-element `layoutId` pills, animated grid layout, and legacy service slug alias resolution.
+- `ReelPlayer.tsx` — Scroll-settling (`useScroll` + `useTransform`) showcase frame supporting viewport-gated muted MP4 loops (`IntersectionObserver`), click-to-load YouTube facade embeds, poster images, and light-paper Brand Kit slot cards (`SteppedStripes`) when `posterSrc` is omitted.
 - `Reveal.tsx` — Scroll slide wrapper keeping SSR HTML visible when JavaScript is disabled.
 
 ## Forms, SEO & Tracking
