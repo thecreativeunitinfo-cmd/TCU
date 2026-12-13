@@ -1,24 +1,25 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Core TCU Brand Kit Tokens */
+  /* Core TCU Brand Kit Palette */
   --color-navy: #00112c;
-  --color-navy-deep: #000a1b;
+  --color-navy-deep: #000b1e;
   --color-charcoal: #262626;
   --color-lime: #b0fb24;
   --color-blue: #0466d1;
   --color-magenta: #ee00ae;
   --color-muted: #555555;
 
-  /* UI Surface Scale */
-  --color-bg: #00112c;
-  --color-surface: #071936;
-  --color-surface-elevated: #0c2247;
-  --color-ink: #ffffff;
-  --color-ink-muted: #b7c6df;
-  --color-mist: #8fa6cc;
+  /* Light Theme Surface & Ink Scale (Brand Kit White Ground) */
+  --color-bg: #ffffff;
+  --color-paper: #f4f7fb;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #eef3fa;
+  --color-ink: #262626;
+  --color-ink-muted: #555555;
+  --color-mist: #475569;
 
-  /* 6-Layer Logo Stack (decorative stripes & motifs only) */
+  /* 6-Layer Logo Stack (decorative stripes & offset layers only) */
   --color-stack-orange: #f06522;
   --color-stack-red: #ff0101;
   --color-stack-teal: #7dcdcb;
@@ -33,14 +34,14 @@
 
 @layer base {
   html {
-    background-color: #00112c;
-    color: #ffffff;
+    background-color: #ffffff;
+    color: #262626;
     scroll-behavior: smooth;
   }
 
   body {
-    background-color: #00112c;
-    color: #ffffff;
+    background-color: #ffffff;
+    color: #262626;
     font-family: var(--font-montserrat), system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -57,7 +58,7 @@
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid #b0fb24;
+    outline: 2px solid #0466d1;
     outline-offset: 2px;
   }
 }
@@ -67,17 +68,26 @@
   letter-spacing: 0.015em;
 }
 
-.tcu-studio-glow {
+.tcu-light-grid {
   background-image:
-    radial-gradient(ellipse 72% 55% at 50% 0%, rgba(4, 102, 209, 0.24), transparent 70%),
-    radial-gradient(ellipse 45% 40% at 85% 25%, rgba(238, 0, 174, 0.08), transparent 70%);
+    linear-gradient(to right, rgba(0, 17, 44, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 17, 44, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
 }
 
-.tcu-hairline {
-  border-color: rgba(255, 255, 255, 0.14);
+/* Signature Brand Kit Offset Layers (from Brand Guidelines p. 2, 7, 8) */
+.tcu-offset-blue {
+  box-shadow:
+    -6px 6px 0 0 #7dcdcb,
+    -12px 12px 0 0 #0466d1;
 }
 
-/* Signature Brand Kit offset layer shadows inspired by the "unit." stack */
+.tcu-offset-magenta {
+  box-shadow:
+    -6px 6px 0 0 #ee00ae,
+    -12px 12px 0 0 #c600ee;
+}
+
 .tcu-stack-edge {
   box-shadow:
     -4px 4px 0 0 #f06522,
@@ -88,23 +98,11 @@
     -24px 24px 0 0 #c600ee;
 }
 
-.tcu-stack-subtle {
-  box-shadow:
-    -5px 5px 0 0 #7dcdcb,
-    -10px 10px 0 0 #0466d1;
-}
-
-.tcu-offset-magenta {
-  box-shadow:
-    -6px 6px 0 0 #ee00ae,
-    -12px 12px 0 0 #c600ee;
-}
-
 @media (max-width: 639px) {
-  .tcu-stack-subtle {
+  .tcu-offset-blue {
     box-shadow:
-      -3px 3px 0 0 #7dcdcb,
-      -6px 6px 0 0 #0466d1;
+      -4px 4px 0 0 #7dcdcb,
+      -8px 8px 0 0 #0466d1;
   }
 
   .tcu-offset-magenta {

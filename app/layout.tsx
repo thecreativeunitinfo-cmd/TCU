@@ -47,7 +47,7 @@ export default function RootLayout({
         <MotionProvider>
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-stack-yellow focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:uppercase focus:text-black"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-navy focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:uppercase focus:text-lime"
           >
             Skip to main content
           </a>

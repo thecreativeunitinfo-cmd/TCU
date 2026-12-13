@@ -116,11 +116,16 @@ export const siteConfig = {
     { label: "Contact", href: "/contact" },
   ] satisfies NavItem[],
   hero: {
+    badge: "The Creative Unit · Est. 2026",
     eyebrow: "Chhatrapati Sambhajinagar · Pune · Mumbai · Nashik",
     headlineLine1: "The unit behind",
     headlineAccent: "your brand.",
     intro:
       "Strategy, content, marketing, and production handled by one team for retail and lifestyle brands across Maharashtra.",
+    heroImageSrc: "/images/hero/studio-hero.jpg",
+    heroImageAlt:
+      "The Creative Unit sunlit production studio with cinema camera rig and color swatch books",
+    heroImageCaption: "Strategy · Content · Marketing · Production",
     primaryCta: { label: "Start a project", href: "/contact" },
     secondaryCta: { label: "Explore our work", href: "/work" },
   },
