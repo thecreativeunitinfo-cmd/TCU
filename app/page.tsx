@@ -156,10 +156,10 @@ export default function HomePage() {
                 </h2>
               </div>
               <Link
-                href="/work"
+                href="/clients"
                 className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-blue transition hover:text-navy"
               >
-                Filter work by sector
+                Explore all client sectors
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>

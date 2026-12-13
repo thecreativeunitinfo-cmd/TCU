@@ -184,10 +184,10 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
             </h2>
           </div>
           <Link
-            href={`/work?service=${service.slug}`}
+            href="/work"
             className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.16em] text-blue hover:underline"
           >
-            Filter all {service.title} work
+            View all selected work
             <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>
