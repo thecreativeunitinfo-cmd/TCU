@@ -51,9 +51,10 @@ export function Steps() {
             initial={{ y: 22, scale: 0.98 }}
             whileInView={{ y: 0, scale: 1 }}
             whileHover={{ y: -5 }}
+            whileTap={{ scale: 0.985 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.45, delay: index * 0.06, ease: EASE }}
-            className="group flex min-h-[224px] flex-col justify-between overflow-hidden rounded-[14px] border-[1.5px] border-navy/15 bg-white transition-colors hover:border-blue"
+            className="group flex min-h-[224px] flex-col justify-between overflow-hidden rounded-[14px] border-[1.5px] border-navy/15 bg-white transition-all duration-200 hover:border-blue hover:shadow-[0_14px_30px_-14px_rgba(4,102,209,0.22)]"
           >
             <motion.span
               initial={{ scaleX: 0 }}

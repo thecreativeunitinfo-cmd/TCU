@@ -12,6 +12,16 @@ const SPECTRUM = [
   "#C600EE",
 ] as const;
 
+function FullWidthSpectrumHalf({ prefix }: { prefix: string }) {
+  return (
+    <div className="grid h-full w-1/2 shrink-0 grid-cols-6">
+      {SPECTRUM.map((color) => (
+        <span key={`${prefix}-${color}`} style={{ backgroundColor: color }} />
+      ))}
+    </div>
+  );
+}
+
 /**
  * Architectural motion lines, viewfinder registration marks, and ambient orbit accents
  * tailored to the bright Swiss-editorial light Hero canvas.
@@ -19,37 +29,37 @@ const SPECTRUM = [
 export function HeroMotionDecor() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      {/* Top gliding 6-colour spectrum pulse */}
-      <motion.div
-        initial={{ x: "-30%" }}
-        animate={{ x: "130%" }}
-        transition={{
-          duration: 8,
-          repeat: Infinity,
-          ease: "linear",
-        }}
-        className="absolute top-0 left-0 grid h-[2px] w-72 grid-cols-6 opacity-85"
-      >
-        {SPECTRUM.map((color) => (
-          <span key={`top-${color}`} style={{ backgroundColor: color }} />
-        ))}
-      </motion.div>
+      {/* Top full-bleed continuous 6-colour spectrum marquee */}
+      <div className="absolute top-0 right-0 left-0 h-[3px] overflow-hidden opacity-90">
+        <motion.div
+          animate={{ x: ["0%", "-50%"] }}
+          transition={{
+            duration: 14,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+          className="flex h-full w-[200%]"
+        >
+          <FullWidthSpectrumHalf prefix="top-a" />
+          <FullWidthSpectrumHalf prefix="top-b" />
+        </motion.div>
+      </div>
 
-      {/* Reverse lower fold hairline pulse */}
-      <motion.div
-        initial={{ x: "130%" }}
-        animate={{ x: "-30%" }}
-        transition={{
-          duration: 10.5,
-          repeat: Infinity,
-          ease: "linear",
-        }}
-        className="absolute bottom-[56px] left-0 hidden h-[2px] w-64 grid-cols-6 opacity-70 sm:grid"
-      >
-        {SPECTRUM.map((color) => (
-          <span key={`bot-${color}`} style={{ backgroundColor: color }} />
-        ))}
-      </motion.div>
+      {/* Bottom full-bleed reverse 6-colour spectrum marquee */}
+      <div className="absolute right-0 bottom-0 left-0 h-[3px] overflow-hidden opacity-85">
+        <motion.div
+          animate={{ x: ["-50%", "0%"] }}
+          transition={{
+            duration: 16,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+          className="flex h-full w-[200%]"
+        >
+          <FullWidthSpectrumHalf prefix="bot-a" />
+          <FullWidthSpectrumHalf prefix="bot-b" />
+        </motion.div>
+      </div>
 
       {/* Subtle architectural viewfinder orbit ring on wide screens */}
       <motion.div

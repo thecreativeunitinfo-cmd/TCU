@@ -33,11 +33,12 @@ export function SectorGrid({ limit, variant = "grid" }: SectorGridProps) {
             initial={{ y: 12 }}
             whileInView={{ y: 0 }}
             whileHover={{ y: -2 }}
+            whileTap={{ scale: 0.96 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.35, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
           >
             <Link
-              href={`/work?sector=${sector.slug}`}
+              href={`/clients#sector-${sector.slug}`}
               className="group inline-flex min-h-[46px] items-center gap-3 rounded-full border-[1.5px] border-navy/15 bg-white px-5 py-2.5 text-sm font-bold text-navy transition hover:border-blue hover:bg-paper"
             >
               <span>{sector.name}</span>
@@ -61,11 +62,12 @@ export function SectorGrid({ limit, variant = "grid" }: SectorGridProps) {
             initial={{ y: 20 }}
             whileInView={{ y: 0 }}
             whileHover={{ y: -4 }}
+            whileTap={{ scale: 0.98 }}
             viewport={{ once: true, amount: 0.12 }}
             transition={{ duration: 0.45, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
           >
             <Link
-              href={`/work?sector=${sector.slug}`}
+              href={`/clients#sector-${sector.slug}`}
               className="group flex min-h-[172px] flex-col justify-between rounded-[14px] border-[1.5px] border-navy/15 bg-white p-6 transition-colors hover:border-blue sm:p-7"
             >
               <div className="flex items-center justify-between">

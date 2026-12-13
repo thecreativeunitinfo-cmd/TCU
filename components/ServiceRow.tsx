@@ -27,7 +27,7 @@ export function ServiceRow({
         initial={{ y: 18, scale: 0.985 }}
         whileInView={{ y: 0, scale: 1 }}
         whileHover={{ y: -4 }}
-        whileTap={{ scale: 0.99 }}
+        whileTap={{ scale: 0.98 }}
         viewport={{ once: true, amount: 0.08 }}
         transition={{ duration: 0.4, delay: staggerDelay, ease: EASE }}
       >
@@ -81,6 +81,8 @@ export function ServiceRow({
     <motion.div
       initial={{ y: 14 }}
       whileInView={{ y: 0 }}
+      whileHover={{ x: 4 }}
+      whileTap={{ scale: 0.99 }}
       viewport={{ once: true, amount: 0.1 }}
       transition={{ duration: 0.4, delay: staggerDelay, ease: EASE }}
     >

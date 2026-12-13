@@ -4,7 +4,7 @@ import React, { useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "motion/react";
-import { ArrowUpRight, Play } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/content/site";
 import { HeroMotionDecor } from "@/components/HeroMotionDecor";
 
@@ -31,15 +31,6 @@ export function Hero() {
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Editorial Column */}
           <div className="space-y-6 lg:col-span-7">
-            <motion.p
-              initial={{ y: 12 }}
-              animate={{ y: 0 }}
-              transition={{ duration: 0.45, ease: EASE }}
-              className="text-xs font-bold uppercase tracking-[0.2em] text-blue"
-            >
-              {siteConfig.hero.badge}
-            </motion.p>
-
             <h1 className="space-y-0.5">
               <span className="block overflow-hidden">
                 <motion.span
@@ -113,14 +104,6 @@ export function Hero() {
                   {siteConfig.hero.secondaryCta.label}
                 </Link>
               </motion.div>
-
-              <a
-                href="#agency-showreel"
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 px-2 py-2 text-xs font-extrabold uppercase tracking-[0.14em] text-blue transition hover:text-navy sm:justify-start"
-              >
-                <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                <span>Watch showreel</span>
-              </a>
             </motion.div>
 
             <div className="border-t border-navy/12 pt-5">

@@ -27,13 +27,14 @@ export function CaseCard({
       initial={{ y: 20, scale: 0.985 }}
       whileInView={{ y: 0, scale: 1 }}
       whileHover={{ y: -5 }}
+      whileTap={{ scale: 0.985 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{
         duration: 0.45,
         delay: Math.min(index, 5) * 0.05,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className={`group flex flex-col justify-between overflow-hidden rounded-[14px] border-[1.5px] bg-white transition-colors ${
+      className={`group flex flex-col justify-between overflow-hidden rounded-[14px] border-[1.5px] bg-white transition-all duration-200 hover:shadow-[0_14px_30px_-14px_rgba(4,102,209,0.28)] ${
         featured
           ? "tcu-offset-magenta border-navy"
           : "border-navy/15 hover:border-blue"
