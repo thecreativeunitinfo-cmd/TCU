@@ -134,10 +134,9 @@ export const siteConfig = {
     title: "Production built for retention & recall.",
     description:
       "From on-location shoots in Chhatrapati Sambhajinagar and Pune to full-funnel Meta and Google campaigns, every frame is built around a commercial objective.",
-    // TODO(decision): Replace placeholder poster/video URL once the compiled agency showreel MP4 or YouTube URL is finalized.
     posterSrc: "/images/showreel/agency-showreel-poster.jpg",
-    posterAlt: "The Creative Unit agency showreel preview frame",
-    videoSrc: null as string | null,
+    posterAlt: "The Creative Unit sunlit studio production showreel",
+    videoSrc: "/videos/agency-showreel.mp4" as string | null,
     youtubeId: null as string | null,
     durationLabel: "Studio Production · Showreel",
   },

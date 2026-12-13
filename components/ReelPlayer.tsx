@@ -95,11 +95,12 @@ export function ReelPlayer({
             ref={videoRef}
             src={videoSrc}
             poster={posterSrc ?? undefined}
+            autoPlay
             muted
             loop
             playsInline
             controls
-            preload="metadata"
+            preload="auto"
             aria-label={title}
             className="h-full w-full object-cover"
           />
