@@ -3,7 +3,7 @@
 Official Next.js (App Router), React 19, TypeScript, and Tailwind CSS v4 website for **The Creative Unit (TCU)** — a creative, brand management, digital marketing, and production agency based at 8th Floor Tridal Apartment, Naralibag, Chhatrapati Sambhajinagar (Aurangabad), Maharashtra 431001, serving Pune, Mumbai, and Nashik.
 
 - **Positioning:** `Creative | Brand Management | Digital Marketing | Production`
-- **Tagline:** `"We don't just create content. We create brand experiences."`
+- **Tagline:** `"The unit behind your brand."`
 - **Official Contact:** `+91 77097 75505` · `thecreativeunit.info@gmail.com`
 
 ---
@@ -12,8 +12,8 @@ Official Next.js (App Router), React 19, TypeScript, and Tailwind CSS v4 website
 
 - **Framework:** Next.js 16 (App Router, Turbopack, static & SSG pre-rendering)
 - **UI & Type Safety:** React 19 + TypeScript (strict)
-- **Styling:** Tailwind CSS v4 (`@tailwindcss/postcss`) with design tokens in [app/globals.css](./app/globals.css) — dark obsidian/navy editorial palette (`#070709`, `#0E1016`, `#002157`), rounded-rectangle cards (`rounded-2xl`), pill controls (`rounded-full`), and the 5 TCU stack accents (`#F06522`, `#FF0000`, `#7DCDCB`, `#EAD51B`, `#C600EE`)
-- **Fonts:** `Anton`, `Manrope`, and `Instrument Serif` via `next/font/google`
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/postcss`) with Brand Kit tokens in [app/globals.css](./app/globals.css) — deep navy canvas (`#00112C`), charcoal (`#262626`), lime signature highlight (`#B0FB24`), blue (`#0466D1`), magenta (`#EE00AE`), `14px` card corners, pill controls (`rounded-full`), and the 6 TCU logo-stack accents (`#F06522`, `#FF0101`, `#7DCDCB`, `#EAD51B`, `#EE00AE`, `#C600EE`)
+- **Fonts:** `Anton` (Display) and `Montserrat` (Sans 400–800) via `next/font/google`
 - **Animation:** `motion` (`motion/react` via `MotionProvider` with `reducedMotion="user"`) for route transitions, scroll-progress spectrum bar, kinetic Hero framing, staggered card reveals, and hover micro-lifts + CSS marquees
 - **Forms & Validation:** React Hook Form + Zod (client + Server Action validation, honeypot, per-IP rate limiting)
 - **Analytics:** GA4 (`@next/third-parties/google`) + Meta Pixel
