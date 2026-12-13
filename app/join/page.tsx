@@ -1,13 +1,15 @@
-import React, { Suspense } from "react";
+import React from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { ArrowDown } from "lucide-react";
 import {
   buildBreadcrumbSchema,
   buildPageMetadata,
   buildWebPageSchema,
 } from "@/lib/seo";
-import { collaboratorProcess, collaboratorRoles } from "@/content/roles";
+import { collaboratorRoles } from "@/content/roles";
 import { siteConfig } from "@/content/site";
-import { JoinForm } from "@/components/JoinForm";
-import { Reveal } from "@/components/Reveal";
+import { JoinShowcase } from "@/components/JoinShowcase";
 import { PageJsonLd } from "@/components/PageJsonLd";
 
 export const metadata = buildPageMetadata({
@@ -21,7 +23,7 @@ export const metadata = buildPageMetadata({
 
 export default function JoinPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+    <>
       <PageJsonLd
         data={[
           buildBreadcrumbSchema([
@@ -36,113 +38,59 @@ export default function JoinPage() {
           }),
         ]}
       />
-      <header className="max-w-4xl space-y-5 border-b border-navy/12 pb-10 sm:pb-12">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
-          Collaborator Network
-        </p>
-        <h1 className="font-display text-4xl uppercase leading-[0.96] text-navy sm:text-5xl lg:text-6xl">
-          Build Campaigns &amp; Productions With The Unit.
-        </h1>
-        <p className="text-base leading-relaxed text-ink-muted sm:text-lg lg:text-xl">
-          We collaborate with independent talent across{" "}
-          {siteConfig.contact.citiesServed.join(", ")} (including Aurangabad). Submit your
-          craft and portfolio once—every registration lands directly in our Collaborators
-          sheet and opens WhatsApp for quick coordination.
-        </p>
-      </header>
 
-      {/* 8 Collaborator Roles */}
-      <Reveal>
-        <section className="border-b border-navy/12 py-12 sm:py-16">
-        <div className="mb-8 space-y-2">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
-            Eight Disciplines
-          </p>
-          <h2 className="font-display text-3xl uppercase text-navy sm:text-4xl">
-            Who We Collaborate With
-          </h2>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {collaboratorRoles.map((role) => (
-            <article
-              key={role.slug}
-              className="rounded-[14px] border-[1.5px] border-navy/15 bg-paper p-5"
-            >
-              <span
-                className="mb-3 block h-1.5 w-10 rounded-full"
-                style={{ backgroundColor: role.accentColor }}
-                aria-hidden="true"
-              />
-              <span className="font-display text-2xl text-blue">
-                {role.number}
-              </span>
-              <h3 className="mt-2 font-display text-2xl uppercase tracking-wide text-navy">
-                {role.title}
-              </h3>
-              <p className="mt-2 text-xs leading-relaxed text-ink-muted">
-                {role.description}
+      {/* Visual Split Header */}
+      <section className="tcu-light-grid border-b border-navy/12 bg-white py-12 sm:py-16 lg:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            <header className="space-y-5 lg:col-span-6">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
+                Collaborator Network · 8 Craft Disciplines
               </p>
-            </article>
-          ))}
-        </div>
-        </section>
-      </Reveal>
+              <h1 className="font-display text-4xl uppercase leading-[0.95] text-navy sm:text-5xl lg:text-6xl">
+                Build Campaigns &amp; Productions With The Unit.
+              </h1>
+              <p className="text-base leading-relaxed text-ink-muted sm:text-lg">
+                We collaborate with independent talent across{" "}
+                {siteConfig.contact.citiesServed.join(", ")} (including Aurangabad). Pick
+                your craft discipline below to pre-fill the application—every registration
+                lands directly in our Collaborators sheet and opens WhatsApp.
+              </p>
 
-      {/* 3-Step Onboarding + Registration Form */}
-      <Reveal>
-        <section className="grid gap-12 pt-12 sm:pt-16 lg:grid-cols-12">
-        <div className="min-w-0 space-y-6 lg:col-span-5">
-          <div className="space-y-2">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
-              3-Step Onboarding
-            </p>
-            <h2 className="font-display text-3xl uppercase text-navy sm:text-4xl">
-              How Collaborations Work
-            </h2>
-          </div>
-
-          <div className="space-y-4">
-            {collaboratorProcess.map((item) => (
-              <div
-                key={item.step}
-                className="rounded-[14px] border-[1.5px] border-navy/15 bg-paper p-5"
-              >
-                <span className="font-display text-lg uppercase tracking-wider text-blue">
-                  {item.step}
-                </span>
-                <h3 className="mt-1 font-display text-xl uppercase text-navy">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                  {item.description}
-                </p>
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <a
+                  href="#register-form"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-navy px-6 py-3 text-xs font-extrabold uppercase tracking-[0.16em] text-white transition hover:bg-blue"
+                >
+                  Apply to the roster
+                  <ArrowDown className="h-4 w-4" aria-hidden="true" />
+                </a>
+                <Link
+                  href="/divisions"
+                  className="inline-flex min-h-[46px] items-center justify-center rounded-full border-[1.5px] border-navy/25 bg-white px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-navy transition hover:border-blue hover:text-blue"
+                >
+                  Explore our 4 divisions
+                </Link>
               </div>
-            ))}
-          </div>
-        </div>
+            </header>
 
-        <div className="min-w-0 lg:col-span-7">
-          <div className="mb-5 space-y-1">
-            <h2 className="font-display text-3xl uppercase text-navy">
-              Collaborator Registration
-            </h2>
-            <p className="text-sm text-ink-muted">
-              Fill in your craft, base city, and a link to your best work.
-            </p>
-          </div>
-          <Suspense
-            fallback={
-              <div className="rounded-[14px] border-[1.5px] border-navy/15 bg-paper p-8 text-sm text-ink-muted">
-                Loading registration form...
+            <div className="lg:col-span-6">
+              <div className="tcu-offset-blue relative aspect-[16/10] w-full overflow-hidden rounded-[14px] border-[1.5px] border-navy bg-paper">
+                <Image
+                  src="/images/join/crew-collaboration.jpg"
+                  alt="The Creative Unit crew collaborating in natural studio daylight"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 600px"
+                  className="object-cover"
+                />
               </div>
-            }
-          >
-            <JoinForm />
-          </Suspense>
+            </div>
+          </div>
         </div>
-        </section>
-      </Reveal>
-    </div>
+      </section>
+
+      <JoinShowcase />
+    </>
   );
 }

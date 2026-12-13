@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowUpRight, CheckCircle2, Loader2 } from "lucide-react";
 import {
@@ -18,11 +18,17 @@ import { TrackedLink } from "@/components/TrackedLink";
 
 interface JoinFormProps {
   defaultRole?: string;
+  selectedRole?: string;
+  onRoleSelect?: (role: string) => void;
 }
 
-export function JoinForm({ defaultRole = "" }: JoinFormProps) {
+export function JoinForm({
+  defaultRole = "",
+  selectedRole = "",
+  onRoleSelect,
+}: JoinFormProps) {
   const searchParams = useSearchParams();
-  const queryRole = searchParams.get("role") || defaultRole;
+  const queryRole = selectedRole || searchParams.get("role") || defaultRole;
   const matchedRole = roleTitles.includes(queryRole) ? queryRole : roleTitles[0];
 
   const [serverError, setServerError] = useState<string | null>(null);
@@ -33,9 +39,11 @@ export function JoinForm({ defaultRole = "" }: JoinFormProps) {
   } | null>(null);
 
   const {
+    control,
     register,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<RegistrationFormValues>({
     resolver: zodResolver(registrationSchema),
@@ -51,6 +59,15 @@ export function JoinForm({ defaultRole = "" }: JoinFormProps) {
       sourcePage: "/join",
     },
   });
+
+  useEffect(() => {
+    if (selectedRole && roleTitles.includes(selectedRole)) {
+      setValue("role", selectedRole, { shouldValidate: true });
+    }
+  }, [selectedRole, setValue]);
+
+  const currentCity = useWatch({ control, name: "city" });
+  const roleField = register("role");
 
   const onSubmit = async (values: RegistrationFormValues) => {
     setServerError(null);
@@ -76,6 +93,9 @@ export function JoinForm({ defaultRole = "" }: JoinFormProps) {
     });
   };
 
+  const inputBaseClass =
+    "min-h-[46px] w-full rounded-[12px] border-[1.5px] bg-white px-4 py-3 text-base text-charcoal placeholder:text-ink-muted/60 focus:border-blue sm:text-sm";
+
   if (submittedResult) {
     return (
       <div
@@ -88,7 +108,7 @@ export function JoinForm({ defaultRole = "" }: JoinFormProps) {
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue">
               Registration logged
             </p>
-            <h3 className="font-display text-3xl uppercase tracking-wide text-navy">
+            <h3 className="font-sans text-2xl font-extrabold text-navy">
               Welcome to the roster, {submittedResult.name}.
             </h3>
             <p className="text-sm leading-relaxed text-ink-muted">
@@ -105,7 +125,7 @@ export function JoinForm({ defaultRole = "" }: JoinFormProps) {
             target="_blank"
             rel="noopener noreferrer"
             eventParams={{ location: "join_thank_you", role: submittedResult.role }}
-            className="inline-flex items-center gap-2 rounded-full bg-navy px-6 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-white transition hover:bg-blue"
+            className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-navy px-6 py-3 text-xs font-extrabold uppercase tracking-[0.16em] text-white transition hover:bg-blue"
           >
             Continue on WhatsApp
             <ArrowUpRight className="h-4 w-4" />
@@ -117,7 +137,7 @@ export function JoinForm({ defaultRole = "" }: JoinFormProps) {
               setSubmittedResult(null);
               reset();
             }}
-            className="rounded-full border-[1.5px] border-navy/25 bg-white px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-navy transition hover:border-blue hover:text-blue"
+            className="min-h-[46px] rounded-full border-[1.5px] border-navy/25 bg-white px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-navy transition hover:border-blue hover:text-blue"
           >
             Register another role
           </button>
@@ -157,9 +177,12 @@ export function JoinForm({ defaultRole = "" }: JoinFormProps) {
             id="join-name"
             type="text"
             autoComplete="name"
+            aria-invalid={Boolean(errors.name)}
             placeholder="Your full name"
             {...register("name")}
-            className="min-h-[44px] w-full rounded-[12px] border-[1.5px] border-navy/20 bg-white px-4 py-3 text-base text-charcoal placeholder:text-ink-muted/60 focus:border-blue sm:text-sm"
+            className={`${inputBaseClass} ${
+              errors.name ? "border-rose-500" : "border-navy/20"
+            }`}
           />
           {errors.name ? (
             <p className="mt-1.5 text-xs font-medium text-rose-600">{errors.name.message}</p>
@@ -177,9 +200,12 @@ export function JoinForm({ defaultRole = "" }: JoinFormProps) {
             id="join-phone"
             type="tel"
             autoComplete="tel"
+            aria-invalid={Boolean(errors.phone)}
             placeholder="+91 98XXX XXXXX"
             {...register("phone")}
-            className="min-h-[44px] w-full rounded-[12px] border-[1.5px] border-navy/20 bg-white px-4 py-3 text-base text-charcoal placeholder:text-ink-muted/60 focus:border-blue sm:text-sm"
+            className={`${inputBaseClass} ${
+              errors.phone ? "border-rose-500" : "border-navy/20"
+            }`}
           />
           {errors.phone ? (
             <p className="mt-1.5 text-xs font-medium text-rose-600">{errors.phone.message}</p>
@@ -197,8 +223,15 @@ export function JoinForm({ defaultRole = "" }: JoinFormProps) {
           </label>
           <select
             id="join-role"
-            {...register("role")}
-            className="min-h-[44px] w-full rounded-[12px] border-[1.5px] border-navy/20 bg-white px-4 py-3 text-base text-charcoal focus:border-blue sm:text-sm"
+            aria-invalid={Boolean(errors.role)}
+            {...roleField}
+            onChange={(e) => {
+              roleField.onChange(e);
+              onRoleSelect?.(e.target.value);
+            }}
+            className={`${inputBaseClass} ${
+              errors.role ? "border-rose-500" : "border-navy/20"
+            }`}
           >
             {roleTitles.map((role) => (
               <option key={role} value={role}>
@@ -213,52 +246,6 @@ export function JoinForm({ defaultRole = "" }: JoinFormProps) {
 
         <div>
           <label
-            htmlFor="join-city"
-            className="mb-2 block text-xs font-bold uppercase tracking-[0.16em] text-navy"
-          >
-            Base City *
-          </label>
-          <select
-            id="join-city"
-            {...register("city")}
-            className="min-h-[44px] w-full rounded-[12px] border-[1.5px] border-navy/20 bg-white px-4 py-3 text-base text-charcoal focus:border-blue sm:text-sm"
-          >
-            {cityOptions.map((city) => (
-              <option key={city} value={city}>
-                {city}
-              </option>
-            ))}
-          </select>
-          {errors.city ? (
-            <p className="mt-1.5 text-xs font-medium text-rose-600">{errors.city.message}</p>
-          ) : null}
-        </div>
-      </div>
-
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label
-            htmlFor="join-portfolio"
-            className="mb-2 block text-xs font-bold uppercase tracking-[0.16em] text-navy"
-          >
-            Portfolio / Reel / Instagram Link *
-          </label>
-          <input
-            id="join-portfolio"
-            type="url"
-            placeholder="https://instagram.com/yourhandle"
-            {...register("portfolioUrl")}
-            className="min-h-[44px] w-full rounded-[12px] border-[1.5px] border-navy/20 bg-white px-4 py-3 text-base text-charcoal placeholder:text-ink-muted/60 focus:border-blue sm:text-sm"
-          />
-          {errors.portfolioUrl ? (
-            <p className="mt-1.5 text-xs font-medium text-rose-600">
-              {errors.portfolioUrl.message}
-            </p>
-          ) : null}
-        </div>
-
-        <div>
-          <label
             htmlFor="join-availability"
             className="mb-2 block text-xs font-bold uppercase tracking-[0.16em] text-navy"
           >
@@ -266,8 +253,11 @@ export function JoinForm({ defaultRole = "" }: JoinFormProps) {
           </label>
           <select
             id="join-availability"
+            aria-invalid={Boolean(errors.availability)}
             {...register("availability")}
-            className="min-h-[44px] w-full rounded-[12px] border-[1.5px] border-navy/20 bg-white px-4 py-3 text-base text-charcoal focus:border-blue sm:text-sm"
+            className={`${inputBaseClass} ${
+              errors.availability ? "border-rose-500" : "border-navy/20"
+            }`}
           >
             {availabilityOptions.map((opt) => (
               <option key={opt} value={opt}>
@@ -283,6 +273,60 @@ export function JoinForm({ defaultRole = "" }: JoinFormProps) {
         </div>
       </div>
 
+      {/* Quick Base City Pills + Select Fallback */}
+      <div>
+        <span className="mb-2 block text-xs font-bold uppercase tracking-[0.16em] text-navy">
+          Base City *
+        </span>
+        <div className="flex flex-wrap gap-2">
+          {cityOptions.map((city) => {
+            const active = currentCity === city;
+            return (
+              <button
+                key={city}
+                type="button"
+                onClick={() => setValue("city", city, { shouldValidate: true })}
+                className={`min-h-[38px] rounded-full border-[1.5px] px-3.5 py-1.5 text-xs font-bold transition ${
+                  active
+                    ? "border-navy bg-navy text-white"
+                    : "border-navy/18 bg-white text-charcoal hover:border-blue hover:text-blue"
+                }`}
+              >
+                {city}
+              </button>
+            );
+          })}
+        </div>
+        <input type="hidden" {...register("city")} />
+        {errors.city ? (
+          <p className="mt-1.5 text-xs font-medium text-rose-600">{errors.city.message}</p>
+        ) : null}
+      </div>
+
+      <div>
+        <label
+          htmlFor="join-portfolio"
+          className="mb-2 block text-xs font-bold uppercase tracking-[0.16em] text-navy"
+        >
+          Portfolio / Reel / Instagram Link *
+        </label>
+        <input
+          id="join-portfolio"
+          type="url"
+          aria-invalid={Boolean(errors.portfolioUrl)}
+          placeholder="https://instagram.com/yourhandle"
+          {...register("portfolioUrl")}
+          className={`${inputBaseClass} ${
+            errors.portfolioUrl ? "border-rose-500" : "border-navy/20"
+          }`}
+        />
+        {errors.portfolioUrl ? (
+          <p className="mt-1.5 text-xs font-medium text-rose-600">
+            {errors.portfolioUrl.message}
+          </p>
+        ) : null}
+      </div>
+
       <div>
         <label
           htmlFor="join-notes"
@@ -295,7 +339,7 @@ export function JoinForm({ defaultRole = "" }: JoinFormProps) {
           rows={3}
           placeholder="e.g. Sony FX3, Premiere Pro, Figma, or recent local brand campaigns..."
           {...register("notes")}
-          className="min-h-[44px] w-full rounded-[12px] border-[1.5px] border-navy/20 bg-white px-4 py-3 text-base text-charcoal placeholder:text-ink-muted/60 focus:border-blue sm:text-sm"
+          className="min-h-[46px] w-full rounded-[12px] border-[1.5px] border-navy/20 bg-white px-4 py-3 text-base text-charcoal placeholder:text-ink-muted/60 focus:border-blue sm:text-sm"
         />
         {errors.notes ? (
           <p className="mt-1.5 text-xs font-medium text-rose-600">{errors.notes.message}</p>
@@ -311,11 +355,17 @@ export function JoinForm({ defaultRole = "" }: JoinFormProps) {
         </div>
       ) : null}
 
-      <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+      <div className="space-y-4 border-t border-navy/10 pt-4">
+        <ul className="grid gap-1.5 text-[11px] text-ink-muted sm:grid-cols-3">
+          <li>1. Logged directly in Collaborators sheet</li>
+          <li>2. Opens prefilled WhatsApp intro</li>
+          <li>3. Tagged for upcoming Maharashtra shoots</li>
+        </ul>
+
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-navy px-7 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-white transition hover:bg-blue disabled:opacity-60 sm:w-auto"
+          className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-navy px-7 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-white transition hover:bg-blue disabled:opacity-60 sm:w-auto"
         >
           {isSubmitting ? (
             <>
@@ -329,10 +379,6 @@ export function JoinForm({ defaultRole = "" }: JoinFormProps) {
             </>
           )}
         </button>
-
-        <p className="text-[11px] text-ink-muted">
-          Saved to our Collaborators sheet, then opens WhatsApp.
-        </p>
       </div>
     </form>
   );

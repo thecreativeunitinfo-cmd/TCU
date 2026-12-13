@@ -110,7 +110,7 @@ export default function AboutPage() {
           {siteConfig.about.pillars.map((pillar) => (
             <article
               key={pillar.number}
-              className="rounded-[14px] border-[1.5px] border-navy/15 bg-paper p-6"
+              className="rounded-[14px] border-[1.5px] border-navy/15 bg-paper p-6 transition duration-200 hover:-translate-y-1 hover:border-blue hover:shadow-[0_12px_28px_-14px_rgba(4,102,209,0.22)]"
             >
               <span className="font-display text-3xl text-blue">
                 {pillar.number}

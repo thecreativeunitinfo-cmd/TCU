@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowUpRight, CheckCircle2, Loader2 } from "lucide-react";
 import {
@@ -19,6 +19,8 @@ interface EnquiryFormProps {
   defaultService?: string;
   sourcePage?: string;
 }
+
+const FEATURED_SERVICES = serviceTitles.slice(0, 5);
 
 export function EnquiryForm({
   defaultService = "",
@@ -39,9 +41,11 @@ export function EnquiryForm({
   } | null>(null);
 
   const {
+    control,
     register,
     handleSubmit,
     reset,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<EnquiryFormValues>({
     resolver: zodResolver(enquirySchema),
@@ -56,6 +60,9 @@ export function EnquiryForm({
       sourcePage,
     },
   });
+
+  const currentService = useWatch({ control, name: "service" });
+  const currentCity = useWatch({ control, name: "city" });
 
   const onSubmit = async (values: EnquiryFormValues) => {
     setServerError(null);
@@ -82,11 +89,14 @@ export function EnquiryForm({
     });
   };
 
+  const inputBaseClass =
+    "min-h-[46px] w-full rounded-[12px] border-[1.5px] bg-white px-4 py-3 text-base text-charcoal placeholder:text-ink-muted/60 focus:border-blue sm:text-sm";
+
   if (submittedResult) {
     return (
       <div
         role="status"
-        className="space-y-6 rounded-[14px] border-[1.5px] border-blue bg-paper p-6 sm:p-8"
+        className="space-y-6 rounded-[14px] border-[1.5px] border-blue bg-white p-6 sm:p-8"
       >
         <div className="flex items-start gap-3">
           <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-blue" />
@@ -94,7 +104,7 @@ export function EnquiryForm({
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue">
               Enquiry received
             </p>
-            <h3 className="font-display text-3xl uppercase tracking-wide text-navy">
+            <h3 className="font-sans text-2xl font-extrabold text-navy">
               Thank you, {submittedResult.name}.
             </h3>
             <p className="text-sm leading-relaxed text-ink-muted">
@@ -110,7 +120,7 @@ export function EnquiryForm({
             target="_blank"
             rel="noopener noreferrer"
             eventParams={{ location: "enquiry_thank_you", service: submittedResult.service }}
-            className="inline-flex items-center gap-2 rounded-full bg-navy px-6 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-white transition hover:bg-blue"
+            className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-navy px-6 py-3 text-xs font-extrabold uppercase tracking-[0.16em] text-white transition hover:bg-blue"
           >
             Continue on WhatsApp
             <ArrowUpRight className="h-4 w-4" />
@@ -122,7 +132,7 @@ export function EnquiryForm({
               setSubmittedResult(null);
               reset();
             }}
-            className="rounded-full border-[1.5px] border-navy/25 bg-white px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-navy transition hover:border-blue hover:text-blue"
+            className="min-h-[46px] rounded-full border-[1.5px] border-navy/25 bg-paper px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-navy transition hover:border-blue hover:text-blue"
           >
             Send another enquiry
           </button>
@@ -135,7 +145,7 @@ export function EnquiryForm({
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="space-y-5 rounded-[14px] border-[1.5px] border-navy/15 bg-paper p-5 sm:p-8"
+      className="space-y-5 rounded-[14px] border-[1.5px] border-navy/15 bg-white p-5 sm:p-8"
     >
       {/* Honeypot field hidden from human visitors */}
       <div className="hidden" aria-hidden="true">
@@ -163,9 +173,12 @@ export function EnquiryForm({
             id="enquiry-name"
             type="text"
             autoComplete="name"
+            aria-invalid={Boolean(errors.name)}
             placeholder="e.g. Aarav Deshmukh"
             {...register("name")}
-            className="min-h-[44px] w-full rounded-[12px] border-[1.5px] border-navy/20 bg-white px-4 py-3 text-base text-charcoal placeholder:text-ink-muted/60 focus:border-blue sm:text-sm"
+            className={`${inputBaseClass} ${
+              errors.name ? "border-rose-500" : "border-navy/20"
+            }`}
           />
           {errors.name ? (
             <p className="mt-1.5 text-xs font-medium text-rose-600">{errors.name.message}</p>
@@ -183,9 +196,12 @@ export function EnquiryForm({
             id="enquiry-phone"
             type="tel"
             autoComplete="tel"
+            aria-invalid={Boolean(errors.phone)}
             placeholder="+91 98XXX XXXXX"
             {...register("phone")}
-            className="min-h-[44px] w-full rounded-[12px] border-[1.5px] border-navy/20 bg-white px-4 py-3 text-base text-charcoal placeholder:text-ink-muted/60 focus:border-blue sm:text-sm"
+            className={`${inputBaseClass} ${
+              errors.phone ? "border-rose-500" : "border-navy/20"
+            }`}
           />
           {errors.phone ? (
             <p className="mt-1.5 text-xs font-medium text-rose-600">{errors.phone.message}</p>
@@ -193,62 +209,93 @@ export function EnquiryForm({
         </div>
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div>
-          <label
-            htmlFor="enquiry-email"
-            className="mb-2 block text-xs font-bold uppercase tracking-[0.16em] text-navy"
-          >
-            Email (Optional)
-          </label>
-          <input
-            id="enquiry-email"
-            type="email"
-            autoComplete="email"
-            placeholder="you@brand.com"
-            {...register("email")}
-            className="min-h-[44px] w-full rounded-[12px] border-[1.5px] border-navy/20 bg-white px-4 py-3 text-base text-charcoal placeholder:text-ink-muted/60 focus:border-blue sm:text-sm"
-          />
-          {errors.email ? (
-            <p className="mt-1.5 text-xs font-medium text-rose-600">{errors.email.message}</p>
-          ) : null}
-        </div>
-
-        <div>
-          <label
-            htmlFor="enquiry-city"
-            className="mb-2 block text-xs font-bold uppercase tracking-[0.16em] text-navy"
-          >
-            City *
-          </label>
-          <select
-            id="enquiry-city"
-            {...register("city")}
-            className="min-h-[44px] w-full rounded-[12px] border-[1.5px] border-navy/20 bg-white px-4 py-3 text-base text-charcoal focus:border-blue sm:text-sm"
-          >
-            {cityOptions.map((city) => (
-              <option key={city} value={city}>
-                {city}
-              </option>
-            ))}
-          </select>
-          {errors.city ? (
-            <p className="mt-1.5 text-xs font-medium text-rose-600">{errors.city.message}</p>
-          ) : null}
-        </div>
-      </div>
-
       <div>
         <label
-          htmlFor="enquiry-service"
+          htmlFor="enquiry-email"
           className="mb-2 block text-xs font-bold uppercase tracking-[0.16em] text-navy"
+        >
+          Email (Optional)
+        </label>
+        <input
+          id="enquiry-email"
+          type="email"
+          autoComplete="email"
+          aria-invalid={Boolean(errors.email)}
+          placeholder="you@brand.com"
+          {...register("email")}
+          className={`${inputBaseClass} ${
+            errors.email ? "border-rose-500" : "border-navy/20"
+          }`}
+        />
+        {errors.email ? (
+          <p className="mt-1.5 text-xs font-medium text-rose-600">{errors.email.message}</p>
+        ) : null}
+      </div>
+
+      {/* City Quick-Pick Pills */}
+      <div>
+        <span className="mb-2 block text-xs font-bold uppercase tracking-[0.16em] text-navy">
+          City *
+        </span>
+        <div className="flex flex-wrap gap-2">
+          {cityOptions.map((city) => {
+            const active = currentCity === city;
+            return (
+              <button
+                key={city}
+                type="button"
+                onClick={() => setValue("city", city, { shouldValidate: true })}
+                className={`min-h-[38px] rounded-full border-[1.5px] px-3.5 py-1.5 text-xs font-bold transition ${
+                  active
+                    ? "border-navy bg-navy text-white"
+                    : "border-navy/18 bg-paper text-charcoal hover:border-blue hover:text-blue"
+                }`}
+              >
+                {city}
+              </button>
+            );
+          })}
+        </div>
+        <input type="hidden" {...register("city")} />
+        {errors.city ? (
+          <p className="mt-1.5 text-xs font-medium text-rose-600">{errors.city.message}</p>
+        ) : null}
+      </div>
+
+      {/* Service Quick-Pick Chips + Full Dropdown */}
+      <div className="space-y-2.5">
+        <label
+          htmlFor="enquiry-service"
+          className="block text-xs font-bold uppercase tracking-[0.16em] text-navy"
         >
           Service Needed *
         </label>
+        <div className="flex flex-wrap gap-1.5">
+          {FEATURED_SERVICES.map((title) => {
+            const active = currentService === title;
+            return (
+              <button
+                key={title}
+                type="button"
+                onClick={() => setValue("service", title, { shouldValidate: true })}
+                className={`min-h-[34px] rounded-full border px-3 py-1 text-[11px] font-bold transition ${
+                  active
+                    ? "border-blue bg-blue text-white"
+                    : "border-navy/15 bg-paper text-charcoal hover:border-blue hover:text-blue"
+                }`}
+              >
+                {title}
+              </button>
+            );
+          })}
+        </div>
         <select
           id="enquiry-service"
+          aria-invalid={Boolean(errors.service)}
           {...register("service")}
-          className="min-h-[44px] w-full rounded-[12px] border-[1.5px] border-navy/20 bg-white px-4 py-3 text-base text-charcoal focus:border-blue sm:text-sm"
+          className={`${inputBaseClass} ${
+            errors.service ? "border-rose-500" : "border-navy/20"
+          }`}
         >
           {serviceTitles.map((title) => (
             <option key={title} value={title}>
@@ -271,9 +318,12 @@ export function EnquiryForm({
         <textarea
           id="enquiry-message"
           rows={4}
+          aria-invalid={Boolean(errors.message)}
           placeholder="Share your brand name, current goals, and timeline..."
           {...register("message")}
-          className="min-h-[44px] w-full rounded-[12px] border-[1.5px] border-navy/20 bg-white px-4 py-3 text-base text-charcoal placeholder:text-ink-muted/60 focus:border-blue sm:text-sm"
+          className={`min-h-[46px] w-full rounded-[12px] border-[1.5px] bg-white px-4 py-3 text-base text-charcoal placeholder:text-ink-muted/60 focus:border-blue sm:text-sm ${
+            errors.message ? "border-rose-500" : "border-navy/20"
+          }`}
         />
         {errors.message ? (
           <p className="mt-1.5 text-xs font-medium text-rose-600">{errors.message.message}</p>
@@ -289,11 +339,17 @@ export function EnquiryForm({
         </div>
       ) : null}
 
-      <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+      <div className="space-y-4 border-t border-navy/10 pt-4">
+        <ul className="grid gap-1.5 text-[11px] text-ink-muted sm:grid-cols-3">
+          <li>1. Saved directly for TCU team</li>
+          <li>2. Opens prefilled WhatsApp brief</li>
+          <li>3. Direct reply from studio ops</li>
+        </ul>
+
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-navy px-7 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-white transition hover:bg-blue disabled:opacity-60 sm:w-auto"
+          className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-navy px-7 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-white transition hover:bg-blue disabled:opacity-60 sm:w-auto"
         >
           {isSubmitting ? (
             <>
@@ -307,10 +363,6 @@ export function EnquiryForm({
             </>
           )}
         </button>
-
-        <p className="text-[11px] text-ink-muted">
-          Saved directly for our team, then opens WhatsApp.
-        </p>
       </div>
     </form>
   );
