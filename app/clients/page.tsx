@@ -1,14 +1,25 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { buildPageMetadata } from "@/lib/seo";
+import {
+  buildBreadcrumbSchema,
+  buildPageMetadata,
+  buildWebPageSchema,
+} from "@/lib/seo";
 import { brands, getBrandsGroupedBySector } from "@/content/brands";
+import { PageJsonLd } from "@/components/PageJsonLd";
 
 export const metadata = buildPageMetadata({
-  title: "Clients",
+  title: `Clients & Sectors (${brands.length} Brands)`,
   description:
     "Explore the brands partnered with The Creative Unit across Fashion & Apparel, Lifestyle & Retail, Entertainment, Real Estate, Travel, Renewable Energy, Education, Healthcare, and Food & Hospitality.",
   path: "/clients",
+  keywords: [
+    ...brands.map((b) => b.name),
+    "Maharashtra brand clients",
+    "retail retainer clients Aurangabad",
+  ],
+  ogImagePath: "/clients/opengraph-image",
 });
 
 export default function ClientsPage() {
@@ -16,6 +27,21 @@ export default function ClientsPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+      <PageJsonLd
+        data={[
+          buildBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Clients", path: "/clients" },
+          ]),
+          buildWebPageSchema({
+            name: `Client Directory — The Creative Unit (${brands.length} Brands)`,
+            description:
+              "Brand partners across Fashion, Lifestyle Retail, Entertainment, Real Estate, Travel, and Renewable Energy.",
+            path: "/clients",
+            pageType: "CollectionPage",
+          }),
+        ]}
+      />
       <header className="max-w-4xl space-y-5 border-b border-navy/12 pb-10 sm:pb-12">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
           Client Directory ({brands.length} Brands)

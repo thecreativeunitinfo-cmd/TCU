@@ -1,21 +1,43 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { buildPageMetadata } from "@/lib/seo";
+import {
+  buildBreadcrumbSchema,
+  buildPageMetadata,
+  buildServicesItemListSchema,
+} from "@/lib/seo";
 import { services } from "@/content/services";
 import { ServiceRow } from "@/components/ServiceRow";
 import { Reveal } from "@/components/Reveal";
+import { PageJsonLd } from "@/components/PageJsonLd";
 
 export const metadata = buildPageMetadata({
-  title: "Services",
+  title: "Services 2026 — 13 Brand, Content & Performance Capabilities",
   description:
     "Explore all 13 capabilities by The Creative Unit: Social Media Management, Brand Growth Consultancy, Performance Marketing, SEO & Meta SEO Boosting, Ad Commercials, Content Production, AI Films, Graphic Design, UI Design, Web Development, Wedding Photography, Influencer & Event Management.",
   path: "/services",
+  keywords: services.map((s) => s.title),
+  ogImagePath: "/services/opengraph-image",
 });
 
 export default function ServicesPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+      <PageJsonLd
+        data={[
+          buildBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Services", path: "/services" },
+          ]),
+          buildServicesItemListSchema(
+            services.map((s, idx) => ({
+              name: s.title,
+              slug: s.slug,
+              position: idx + 1,
+            }))
+          ),
+        ]}
+      />
       <header className="max-w-4xl space-y-5 border-b border-navy/12 pb-10 sm:pb-12">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
           Services 2026 · 13 Capabilities

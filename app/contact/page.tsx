@@ -1,21 +1,48 @@
 import React, { Suspense } from "react";
 import { ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react";
-import { buildPageMetadata } from "@/lib/seo";
+import {
+  buildBreadcrumbSchema,
+  buildPageMetadata,
+  buildWebPageSchema,
+} from "@/lib/seo";
 import { siteConfig } from "@/content/site";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { TrackedLink } from "@/components/TrackedLink";
+import { PageJsonLd } from "@/components/PageJsonLd";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export const metadata = buildPageMetadata({
-  title: "Contact",
+  title: "Contact Studio — Chhatrapati Sambhajinagar, Pune & Mumbai",
   description:
-    "Contact The Creative Unit in Chhatrapati Sambhajinagar (Aurangabad) at +91 77097 75505 or thecreativeunit.info@gmail.com for branding, reels, digital marketing, and ads across Pune, Mumbai, and Nashik.",
+    "Contact The Creative Unit at 8th Floor Tridal Apartment, Naralibag, Chhatrapati Sambhajinagar (+91 77097 75505) for branding, reels, digital marketing, and ads across Pune, Mumbai, and Nashik.",
   path: "/contact",
+  keywords: [
+    "contact The Creative Unit",
+    "Tridal Apartment Naralibag creative agency",
+    "branding enquiry Chhatrapati Sambhajinagar",
+    "WhatsApp +91 77097 75505",
+  ],
+  ogImagePath: "/contact/opengraph-image",
 });
 
 export default function ContactPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+      <PageJsonLd
+        data={[
+          buildBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Contact", path: "/contact" },
+          ]),
+          buildWebPageSchema({
+            name: "Contact The Creative Unit Studio",
+            description:
+              "Start a monthly brand retainer, video production shoot, or performance ads campaign with our studio.",
+            path: "/contact",
+            pageType: "ContactPage",
+          }),
+        ]}
+      />
       <header className="max-w-4xl space-y-5 border-b border-navy/12 pb-10 sm:pb-12">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
           Contact &amp; Project Brief

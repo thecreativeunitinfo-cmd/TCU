@@ -1,20 +1,41 @@
 import React, { Suspense } from "react";
-import { buildPageMetadata } from "@/lib/seo";
+import {
+  buildBreadcrumbSchema,
+  buildPageMetadata,
+  buildWebPageSchema,
+} from "@/lib/seo";
 import { collaboratorProcess, collaboratorRoles } from "@/content/roles";
 import { siteConfig } from "@/content/site";
 import { JoinForm } from "@/components/JoinForm";
 import { Reveal } from "@/components/Reveal";
+import { PageJsonLd } from "@/components/PageJsonLd";
 
 export const metadata = buildPageMetadata({
-  title: "Join The Unit",
+  title: "Join The Unit — Freelance & Production Collaborator Network",
   description:
     "Register as a freelance creator, influencer, photographer, videographer, video editor, graphic designer, or web developer with The Creative Unit across Chhatrapati Sambhajinagar (Aurangabad), Pune, Mumbai, and Nashik.",
   path: "/join",
+  keywords: collaboratorRoles.map((r) => `${r.title} jobs Chhatrapati Sambhajinagar`),
+  ogImagePath: "/join/opengraph-image",
 });
 
 export default function JoinPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+      <PageJsonLd
+        data={[
+          buildBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Join", path: "/join" },
+          ]),
+          buildWebPageSchema({
+            name: "Collaborator Network — Join The Creative Unit",
+            description:
+              "Apply to collaborate on shoots, content production, design, and web projects across Maharashtra.",
+            path: "/join",
+          }),
+        ]}
+      />
       <header className="max-w-4xl space-y-5 border-b border-navy/12 pb-10 sm:pb-12">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
           Collaborator Network

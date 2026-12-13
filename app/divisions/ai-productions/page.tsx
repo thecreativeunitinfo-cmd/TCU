@@ -1,21 +1,61 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Film } from "lucide-react";
-import { buildPageMetadata } from "@/lib/seo";
+import {
+  SITE_URL,
+  siteConfig,
+} from "@/content/site";
+import {
+  buildBreadcrumbSchema,
+  buildPageMetadata,
+  canonicalForPath,
+} from "@/lib/seo";
 import { aiProductionsDetail } from "@/content/divisions";
-import { siteConfig } from "@/content/site";
 import { ReelPlayer } from "@/components/ReelPlayer";
+import { PageJsonLd } from "@/components/PageJsonLd";
 
 export const metadata = buildPageMetadata({
-  title: "TCU AI Productions",
+  title: "TCU AI Productions — AI Brand Films & Speculative Ad Studio",
   description:
-    "TCU AI Productions builds AI brand films, commercial ad concepts, and bespoke AI visuals—featuring our 45-second Marathi historical film on Chhatrapati Sambhajinagar.",
+    "TCU AI Productions builds AI brand films, commercial ad concepts, and bespoke AI visuals—featuring our 45-second Marathi historical film on Chhatrapati Sambhajinagar crafted with Higgsfield.",
   path: "/divisions/ai-productions",
+  keywords: [
+    "TCU AI Productions",
+    "AI brand film India",
+    "Marathi AI historical film Chhatrapati Sambhajinagar",
+    "Higgsfield AI commercial production",
+    "AI visual by TCU",
+  ],
+  ogImagePath: "/divisions/ai-productions/opengraph-image",
 });
 
 export default function AiProductionsPage() {
+  const aiFilmSchema = {
+    "@type": "VideoObject",
+    name: aiProductionsDetail.showreel.title,
+    description: aiProductionsDetail.showreel.subtitle,
+    thumbnailUrl: `${SITE_URL}${aiProductionsDetail.showreel.posterSrc}`,
+    duration: "PT45S",
+    inLanguage: "mr",
+    creator: { "@id": `${SITE_URL}/#organization` },
+    url: canonicalForPath("/divisions/ai-productions"),
+  };
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+      <PageJsonLd
+        data={[
+          buildBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Divisions", path: "/divisions" },
+            {
+              name: "TCU AI Productions",
+              path: "/divisions/ai-productions",
+            },
+          ]),
+          aiFilmSchema,
+        ]}
+      />
       <Link
         href="/divisions"
         className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-blue transition hover:text-navy"

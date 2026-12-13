@@ -4,11 +4,16 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, ExternalLink } from "lucide-react";
 import type { Metadata } from "next";
-import { buildPageMetadata } from "@/lib/seo";
+import {
+  buildBreadcrumbSchema,
+  buildCaseStudySchema,
+  buildPageMetadata,
+} from "@/lib/seo";
 import { cases, getCaseBySlug } from "@/content/cases";
 import { getServiceBySlug } from "@/content/services";
 import { ReelPlayer } from "@/components/ReelPlayer";
 import { CaseViewTracker } from "@/components/CaseViewTracker";
+import { PageJsonLd } from "@/components/PageJsonLd";
 
 interface CasePageProps {
   params: Promise<{ slug: string }>;
@@ -28,12 +33,20 @@ export async function generateMetadata({
       title: "Case Not Found",
       description: "Requested case study could not be found.",
       path: `/work/${slug}`,
+      noIndex: true,
     });
   }
   return buildPageMetadata({
-    title: `${item.brandName} — ${item.sector}`,
+    title: `${item.brandName} — ${item.sector} Case Study`,
     description: item.summary,
     path: `/work/${item.slug}`,
+    type: "article",
+    keywords: [
+      item.brandName,
+      item.sector,
+      ...item.servicesDelivered.map((s) => getServiceBySlug(s)?.title ?? s),
+    ],
+    ogImagePath: `/work/${item.slug}/opengraph-image`,
   });
 }
 
@@ -46,9 +59,29 @@ export default async function CasePage({ params }: CasePageProps) {
   }
 
   const primaryService = getServiceBySlug(item.servicesDelivered[0] || "");
+  const resolvedServices = item.servicesDelivered.map(
+    (s) => getServiceBySlug(s)?.title ?? s
+  );
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+      <PageJsonLd
+        data={[
+          buildBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Work", path: "/work" },
+            { name: item.brandName, path: `/work/${item.slug}` },
+          ]),
+          buildCaseStudySchema({
+            name: `${item.brandName} — ${item.headline}`,
+            description: item.summary,
+            slug: item.slug,
+            sector: item.sector,
+            imagePath: item.coverImage,
+            servicesUsed: resolvedServices,
+          }),
+        ]}
+      />
       <CaseViewTracker
         slug={item.slug}
         brandName={item.brandName}

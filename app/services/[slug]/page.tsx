@@ -3,10 +3,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
 import type { Metadata } from "next";
-import { buildPageMetadata } from "@/lib/seo";
+import {
+  buildBreadcrumbSchema,
+  buildPageMetadata,
+  buildServiceSchema,
+} from "@/lib/seo";
 import { getServiceBySlug, services } from "@/content/services";
 import { getCasesByService } from "@/content/cases";
 import { CaseCard } from "@/components/CaseCard";
+import { PageJsonLd } from "@/components/PageJsonLd";
 
 interface ServiceDetailProps {
   params: Promise<{ slug: string }>;
@@ -33,12 +38,15 @@ export async function generateMetadata({
       title: "Service Not Found",
       description: "Requested service could not be found.",
       path: `/services/${slug}`,
+      noIndex: true,
     });
   }
   return buildPageMetadata({
-    title: service.title,
+    title: `${service.title} — Services 2026`,
     description: `${service.shortDescription} Offered by The Creative Unit in Chhatrapati Sambhajinagar (Aurangabad), Pune, Mumbai, and Nashik.`,
     path: `/services/${service.slug}`,
+    keywords: [service.title, ...service.subServices],
+    ogImagePath: `/services/${service.slug}/opengraph-image`,
   });
 }
 
@@ -54,6 +62,21 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+      <PageJsonLd
+        data={[
+          buildBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Services", path: "/services" },
+            { name: service.title, path: `/services/${service.slug}` },
+          ]),
+          buildServiceSchema({
+            name: service.title,
+            description: service.summary,
+            slug: service.slug,
+            subServices: service.subServices,
+          }),
+        ]}
+      />
       <Link
         href="/services"
         className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-blue transition hover:text-navy"

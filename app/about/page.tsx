@@ -2,19 +2,45 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { buildPageMetadata } from "@/lib/seo";
+import {
+  buildBreadcrumbSchema,
+  buildPageMetadata,
+  buildWebPageSchema,
+} from "@/lib/seo";
 import { siteConfig } from "@/content/site";
 import { Reveal } from "@/components/Reveal";
+import { PageJsonLd } from "@/components/PageJsonLd";
 
 export const metadata = buildPageMetadata({
-  title: "About",
-  description: `Learn about ${siteConfig.name}, led by ${siteConfig.founder.fullAttribution} in Chhatrapati Sambhajinagar (Aurangabad), serving Pune, Mumbai, and Nashik.`,
+  title: "About Us — Creative Studio in Chhatrapati Sambhajinagar",
+  description: `Learn about ${siteConfig.name}, founded in 2026 and led by ${siteConfig.founder.fullAttribution} at Tridal Apartment, Naralibag, Chhatrapati Sambhajinagar, serving Pune, Mumbai, and Nashik.`,
   path: "/about",
+  keywords: [
+    "Shubham S. Toke",
+    "Tridal Apartment Naralibag",
+    "creative unit Chhatrapati Sambhajinagar",
+    "retail brand growth partner Maharashtra",
+  ],
+  ogImagePath: "/about/opengraph-image",
 });
 
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+      <PageJsonLd
+        data={[
+          buildBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "About", path: "/about" },
+          ]),
+          buildWebPageSchema({
+            name: `About ${siteConfig.name}`,
+            description: siteConfig.about.lead,
+            path: "/about",
+            pageType: "AboutPage",
+          }),
+        ]}
+      />
       {/* Header */}
       <header className="max-w-4xl space-y-5 border-b border-navy/12 pb-10 sm:pb-12">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">

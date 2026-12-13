@@ -2,47 +2,62 @@ import React from "react";
 import { SITE_URL, siteConfig } from "@/content/site";
 
 export function JsonLd() {
-  const schema = {
+  const graph = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: siteConfig.name,
-    alternateName: siteConfig.shortName,
-    description: `${siteConfig.positioning}. ${siteConfig.tagline}`,
-    url: SITE_URL,
-    logo: `${SITE_URL}${siteConfig.logoPath}`,
-    image: `${SITE_URL}${siteConfig.logoPath}`,
-    telephone: siteConfig.contact.phoneDisplay,
-    email: siteConfig.contact.email,
-    founder: {
-      "@type": "Person",
-      name: siteConfig.founder.name,
-      jobTitle: siteConfig.founder.title,
-    },
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: siteConfig.contact.officeAddress,
-      addressLocality: siteConfig.contact.officeCity,
-      addressRegion: siteConfig.contact.officeRegion,
-      postalCode: siteConfig.contact.officePostalCode,
-      addressCountry: "IN",
-    },
-    areaServed: siteConfig.contact.localSeoAreas.map((city) => ({
-      "@type": "City",
-      name: city,
-    })),
-    sameAs: [
-      siteConfig.socials.instagramMain.url,
-      siteConfig.socials.instagramInside.url,
-      siteConfig.socials.instagramUnfiltered.url,
-      siteConfig.socials.facebook.url,
-      siteConfig.socials.youtube.url,
+    "@graph": [
+      {
+        "@type": "LocalBusiness",
+        "@id": `${SITE_URL}/#organization`,
+        name: siteConfig.name,
+        alternateName: siteConfig.shortName,
+        description: `${siteConfig.positioning}. ${siteConfig.tagline}`,
+        url: SITE_URL,
+        foundingDate: siteConfig.founded,
+        logo: `${SITE_URL}${siteConfig.logoPath}`,
+        image: `${SITE_URL}${siteConfig.hero.heroImageSrc}`,
+        telephone: siteConfig.contact.phoneDisplay,
+        email: siteConfig.contact.email,
+        founder: {
+          "@type": "Person",
+          name: siteConfig.founder.name,
+          jobTitle: siteConfig.founder.title,
+        },
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: siteConfig.contact.officeAddress,
+          addressLocality: siteConfig.contact.officeCity,
+          addressRegion: siteConfig.contact.officeRegion,
+          postalCode: siteConfig.contact.officePostalCode,
+          addressCountry: "IN",
+        },
+        areaServed: siteConfig.contact.localSeoAreas.map((city) => ({
+          "@type": "City",
+          name: city,
+        })),
+        knowsAbout: siteConfig.founder.focusAreas,
+        sameAs: [
+          siteConfig.socials.instagramMain.url,
+          siteConfig.socials.instagramInside.url,
+          siteConfig.socials.instagramUnfiltered.url,
+          siteConfig.socials.facebook.url,
+          siteConfig.socials.youtube.url,
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        name: siteConfig.name,
+        url: SITE_URL,
+        publisher: { "@id": `${SITE_URL}/#organization` },
+        inLanguage: "en-IN",
+      },
     ],
   };
 
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }}
     />
   );
 }

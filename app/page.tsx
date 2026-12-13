@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/content/site";
 import { services } from "@/content/services";
 import { cases } from "@/content/cases";
@@ -17,12 +17,20 @@ import { Steps } from "@/components/Steps";
 import { DivisionCard } from "@/components/DivisionCard";
 import { Reveal } from "@/components/Reveal";
 import { TrackedLink } from "@/components/TrackedLink";
+import { PageJsonLd } from "@/components/PageJsonLd";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export const metadata = buildPageMetadata({
   title: siteConfig.name,
   description: `${siteConfig.tagline} Creative, brand management, digital marketing, and production agency in Chhatrapati Sambhajinagar (Aurangabad), Pune, Mumbai, and Nashik.`,
   path: "/",
+  keywords: [
+    "The unit behind your brand",
+    "retail brand management agency",
+    "Meta and Google Ads agency Aurangabad",
+    "AI film production Chhatrapati Sambhajinagar",
+  ],
+  ogImagePath: "/opengraph-image",
 });
 
 export default function HomePage() {
@@ -30,6 +38,9 @@ export default function HomePage() {
 
   return (
     <>
+      <PageJsonLd
+        data={buildBreadcrumbSchema([{ name: "Home", path: "/" }])}
+      />
       <HashRedirect />
       <Hero />
 

@@ -1,18 +1,39 @@
 import React from "react";
 import Link from "next/link";
-import { buildPageMetadata } from "@/lib/seo";
+import {
+  buildBreadcrumbSchema,
+  buildPageMetadata,
+  buildWebPageSchema,
+} from "@/lib/seo";
 import { siteConfig } from "@/content/site";
+import { PageJsonLd } from "@/components/PageJsonLd";
 
 export const metadata = buildPageMetadata({
   title: "Privacy Policy",
   description:
-    "How The Creative Unit collects, stores, and handles project enquiries and collaborator registrations submitted through this website.",
+    "How The Creative Unit collects, stores, and handles project enquiries and collaborator registrations submitted through thecreativeunit.in.",
   path: "/privacy",
+  keywords: ["privacy policy", "data retention", "The Creative Unit legal"],
+  ogImagePath: "/opengraph-image",
 });
 
 export default function PrivacyPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+      <PageJsonLd
+        data={[
+          buildBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Privacy Policy", path: "/privacy" },
+          ]),
+          buildWebPageSchema({
+            name: "Privacy Policy — The Creative Unit",
+            description:
+              "Information collection, n8n/Google Sheets lead handling, analytics, and data deletion requests.",
+            path: "/privacy",
+          }),
+        ]}
+      />
       <div className="max-w-3xl">
         <header className="space-y-4 border-b border-navy/12 pb-8 sm:pb-10">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
