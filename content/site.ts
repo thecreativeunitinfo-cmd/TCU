@@ -122,9 +122,9 @@ export const siteConfig = {
     headlineAccent: "your brand.",
     intro:
       "Strategy, content, marketing, and production handled by one team for retail and lifestyle brands across Maharashtra.",
-    heroImageSrc: "/images/hero/studio-hero.jpg",
+    heroImageSrc: "/images/hero/studio-hero-portrait.jpg",
     heroImageAlt:
-      "The Creative Unit sunlit production studio with cinema camera rig and color swatch books",
+      "The Creative Unit sunlit portrait studio overlooking the city with cinema camera rig",
     heroImageCaption: "Strategy · Content · Marketing · Production",
     primaryCta: { label: "Start a project", href: "/contact" },
     secondaryCta: { label: "Explore our work", href: "/work" },
@@ -145,7 +145,7 @@ export const siteConfig = {
     {
       number: "01",
       title: "Discover",
-      color: "#C600EE",
+      color: "#EE00AE",
       description:
         "Audit the brand, showroom experience, customer journey, and commercial objectives before writing a single script.",
     },
@@ -166,7 +166,7 @@ export const siteConfig = {
     {
       number: "04",
       title: "Amplify",
-      color: "#EE00AE",
+      color: "#FF0101",
       description:
         "Publish across Instagram, Facebook, and YouTube while running Meta and Google Ads plus local creator collaborations.",
     },
