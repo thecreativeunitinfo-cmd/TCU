@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { buildPageMetadata } from "@/lib/seo";
 import { services } from "@/content/services";
 import { ServiceRow } from "@/components/ServiceRow";
+import { Reveal } from "@/components/Reveal";
 
 export const metadata = buildPageMetadata({
   title: "Services",
@@ -31,12 +32,13 @@ export default function ServicesPage() {
       </header>
 
       <section className="mt-4">
-        {services.map((service) => (
-          <ServiceRow key={service.slug} service={service} />
+        {services.map((service, idx) => (
+          <ServiceRow key={service.slug} service={service} index={idx} />
         ))}
       </section>
 
-      <section className="tcu-offset-blue mt-14 rounded-[14px] border-[1.5px] border-navy bg-navy p-7 text-white sm:p-10 lg:p-12">
+      <Reveal>
+        <section className="tcu-offset-blue mt-14 rounded-[14px] border-[1.5px] border-navy bg-navy p-7 text-white sm:p-10 lg:p-12">
         <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
           <div className="max-w-2xl space-y-2">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-lime">
@@ -59,7 +61,8 @@ export default function ServicesPage() {
             <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>
-      </section>
+        </section>
+      </Reveal>
     </div>
   );
 }

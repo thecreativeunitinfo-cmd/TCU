@@ -7,9 +7,15 @@ interface RevealProps {
   children: React.ReactNode;
   className?: string;
   delay?: number;
+  yOffset?: number;
 }
 
-export function Reveal({ children, className, delay = 0 }: RevealProps) {
+export function Reveal({
+  children,
+  className,
+  delay = 0,
+  yOffset = 22,
+}: RevealProps) {
   const shouldReduceMotion = useReducedMotion();
 
   if (shouldReduceMotion) {
@@ -18,10 +24,10 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
 
   return (
     <motion.div
-      initial={{ y: 20 }}
-      whileInView={{ y: 0 }}
+      initial={{ y: yOffset, scale: 0.99 }}
+      whileInView={{ y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
       className={className}
     >
       {children}

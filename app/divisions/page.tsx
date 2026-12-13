@@ -27,8 +27,8 @@ export default function DivisionsPage() {
       </header>
 
       <section className="mt-12 grid gap-6 md:grid-cols-2">
-        {divisions.map((division) => (
-          <DivisionCard key={division.slug} division={division} />
+        {divisions.map((division, idx) => (
+          <DivisionCard key={division.slug} division={division} index={idx} />
         ))}
       </section>
     </div>

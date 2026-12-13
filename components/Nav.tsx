@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { motion } from "motion/react";
 import { Menu, ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/content/site";
 import { MobileMenu } from "@/components/MobileMenu";
@@ -20,7 +21,7 @@ export function Nav() {
           <Link
             href="/"
             aria-label="The Creative Unit Home"
-            className="flex shrink-0 items-center py-1"
+            className="flex shrink-0 items-center py-1 transition-transform duration-200 hover:scale-[1.02]"
           >
             <Image
               src={siteConfig.logoDarkPath}
@@ -49,7 +50,9 @@ export function Nav() {
                 >
                   {item.label}
                   {active ? (
-                    <span
+                    <motion.span
+                      layoutId="nav-active-underline"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
                       aria-hidden="true"
                       className="absolute right-0 -bottom-0.5 left-0 h-[2px] rounded-full bg-blue"
                     />
@@ -60,13 +63,15 @@ export function Nav() {
           </nav>
 
           <div className="flex shrink-0 items-center gap-3">
-            <Link
-              href="/contact"
-              className="hidden min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-full bg-navy px-5 py-2 text-xs font-bold uppercase tracking-[0.14em] text-white transition hover:bg-blue sm:inline-flex"
-            >
-              Start a project
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
+            <motion.div whileHover={{ y: -1 }} whileTap={{ scale: 0.97 }}>
+              <Link
+                href="/contact"
+                className="group hidden min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded-full bg-navy px-5 py-2 text-xs font-bold uppercase tracking-[0.14em] text-white transition hover:bg-blue sm:inline-flex"
+              >
+                Start a project
+                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
+            </motion.div>
 
             <button
               type="button"

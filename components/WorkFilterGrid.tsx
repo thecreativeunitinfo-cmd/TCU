@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { brands, getSectorsFromBrands } from "@/content/brands";
 import { cases } from "@/content/cases";
@@ -78,28 +79,49 @@ export function WorkFilterGrid() {
             <button
               type="button"
               onClick={() => setSelectedSector("all")}
-              className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-full border-[1.5px] px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.1em] transition sm:px-4 sm:text-xs sm:tracking-[0.12em] ${
+              className={`relative min-h-[40px] shrink-0 whitespace-nowrap rounded-full border-[1.5px] px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.1em] transition sm:px-4 sm:text-xs sm:tracking-[0.12em] ${
                 selectedSector === "all"
-                  ? "border-navy bg-navy text-white"
+                  ? "border-navy text-white"
                   : "border-navy/18 bg-white text-charcoal hover:border-blue hover:text-blue"
               }`}
             >
-              All Sectors ({brands.length})
+              {selectedSector === "all" ? (
+                <motion.span
+                  layoutId="sector-filter-pill"
+                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  aria-hidden="true"
+                  className="absolute inset-0 rounded-full bg-navy"
+                />
+              ) : null}
+              <span className="relative z-10">All Sectors ({brands.length})</span>
             </button>
-            {sectors.map((sector) => (
-              <button
-                key={sector.slug}
-                type="button"
-                onClick={() => setSelectedSector(sector.slug)}
-                className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-full border-[1.5px] px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.1em] transition sm:px-4 sm:text-xs sm:tracking-[0.12em] ${
-                  selectedSector === sector.slug
-                    ? "border-navy bg-navy text-white"
-                    : "border-navy/18 bg-white text-charcoal hover:border-blue hover:text-blue"
-                }`}
-              >
-                {sector.name} ({sector.count})
-              </button>
-            ))}
+            {sectors.map((sector) => {
+              const active = selectedSector === sector.slug;
+              return (
+                <button
+                  key={sector.slug}
+                  type="button"
+                  onClick={() => setSelectedSector(sector.slug)}
+                  className={`relative min-h-[40px] shrink-0 whitespace-nowrap rounded-full border-[1.5px] px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.1em] transition sm:px-4 sm:text-xs sm:tracking-[0.12em] ${
+                    active
+                      ? "border-navy text-white"
+                      : "border-navy/18 bg-white text-charcoal hover:border-blue hover:text-blue"
+                  }`}
+                >
+                  {active ? (
+                    <motion.span
+                      layoutId="sector-filter-pill"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      aria-hidden="true"
+                      className="absolute inset-0 rounded-full bg-navy"
+                    />
+                  ) : null}
+                  <span className="relative z-10">
+                    {sector.name} ({sector.count})
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
@@ -111,28 +133,47 @@ export function WorkFilterGrid() {
             <button
               type="button"
               onClick={() => setSelectedService("all")}
-              className={`min-h-[38px] shrink-0 whitespace-nowrap rounded-full border-[1.5px] px-3.5 py-1.5 text-xs font-bold transition ${
+              className={`relative min-h-[38px] shrink-0 whitespace-nowrap rounded-full border-[1.5px] px-3.5 py-1.5 text-xs font-bold transition ${
                 selectedService === "all"
-                  ? "border-blue bg-blue text-white"
+                  ? "border-blue text-white"
                   : "border-navy/18 bg-white text-charcoal hover:border-blue hover:text-blue"
               }`}
             >
-              All Services
+              {selectedService === "all" ? (
+                <motion.span
+                  layoutId="service-filter-pill"
+                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  aria-hidden="true"
+                  className="absolute inset-0 rounded-full bg-blue"
+                />
+              ) : null}
+              <span className="relative z-10">All Services</span>
             </button>
-            {activeServices.map((service) => (
-              <button
-                key={service.slug}
-                type="button"
-                onClick={() => setSelectedService(service.slug)}
-                className={`min-h-[38px] shrink-0 whitespace-nowrap rounded-full border-[1.5px] px-3.5 py-1.5 text-xs font-bold transition ${
-                  selectedService === service.slug
-                    ? "border-blue bg-blue text-white"
-                    : "border-navy/18 bg-white text-charcoal hover:border-blue hover:text-blue"
-                }`}
-              >
-                {service.title}
-              </button>
-            ))}
+            {activeServices.map((service) => {
+              const active = selectedService === service.slug;
+              return (
+                <button
+                  key={service.slug}
+                  type="button"
+                  onClick={() => setSelectedService(service.slug)}
+                  className={`relative min-h-[38px] shrink-0 whitespace-nowrap rounded-full border-[1.5px] px-3.5 py-1.5 text-xs font-bold transition ${
+                    active
+                      ? "border-blue text-white"
+                      : "border-navy/18 bg-white text-charcoal hover:border-blue hover:text-blue"
+                  }`}
+                >
+                  {active ? (
+                    <motion.span
+                      layoutId="service-filter-pill"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      aria-hidden="true"
+                      className="absolute inset-0 rounded-full bg-blue"
+                    />
+                  ) : null}
+                  <span className="relative z-10">{service.title}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>
@@ -166,11 +207,11 @@ export function WorkFilterGrid() {
               {filteredCases.length} {filteredCases.length === 1 ? "case" : "cases"}
             </span>
           </div>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {filteredCases.map((item) => (
-              <CaseCard key={item.slug} item={item} />
+          <motion.div layout className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {filteredCases.map((item, idx) => (
+              <CaseCard key={item.slug} item={item} index={idx} />
             ))}
-          </div>
+          </motion.div>
         </section>
       ) : null}
 
@@ -190,7 +231,7 @@ export function WorkFilterGrid() {
             {filteredProfiles.map((brand) => (
               <div
                 key={brand.slug}
-                className="grid items-center gap-3 p-4 sm:grid-cols-12 sm:gap-4 sm:px-5"
+                className="grid items-center gap-3 p-4 transition-colors hover:bg-paper/70 sm:grid-cols-12 sm:gap-4 sm:px-5"
               >
                 <div className="min-w-0 sm:col-span-4">
                   <h3 className="font-display text-xl uppercase tracking-wide text-navy sm:text-2xl">

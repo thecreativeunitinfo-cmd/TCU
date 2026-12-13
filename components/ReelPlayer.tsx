@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { motion, useScroll, useTransform } from "motion/react";
 import { Film, Play } from "lucide-react";
 import { SteppedStripes } from "@/components/SteppedStripes";
 
@@ -32,8 +33,16 @@ export function ReelPlayer({
   badge,
   caption,
 }: ReelPlayerProps) {
+  const figureRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [ytActive, setYtActive] = useState(false);
+
+  const { scrollYProgress } = useScroll({
+    target: figureRef,
+    offset: ["start end", "center center"],
+  });
+
+  const settleScale = useTransform(scrollYProgress, [0, 1], [0.975, 1]);
 
   // Viewport-gated autoplay for short muted MP4 loops, respecting prefers-reduced-motion.
   useEffect(() => {
@@ -67,7 +76,11 @@ export function ReelPlayer({
   const aspectClass = ASPECT_CLASSES[aspect];
 
   return (
-    <figure
+    <motion.figure
+      ref={figureRef}
+      style={aspect === "16:9" ? { scale: settleScale } : undefined}
+      whileHover={aspect !== "16:9" ? { y: -4 } : undefined}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       className={`overflow-hidden rounded-[14px] border-[1.5px] border-navy/15 bg-white ${
         aspect !== "16:9" ? "mx-auto w-full max-w-[340px] sm:max-w-none" : ""
       }`}
@@ -105,7 +118,7 @@ export function ReelPlayer({
               alt={posterAlt}
               fill
               sizes="(max-width: 768px) 100vw, 800px"
-              className="object-cover"
+              className="object-cover transition duration-700 ease-out hover:scale-[1.015]"
             />
             {youtubeId ? (
               <button
@@ -114,9 +127,13 @@ export function ReelPlayer({
                 aria-label={`Play ${title}`}
                 className="absolute inset-0 flex items-center justify-center bg-navy/25 transition hover:bg-navy/15"
               >
-                <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-navy text-lime shadow-lg transition hover:scale-105 hover:bg-blue hover:text-white">
+                <motion.span
+                  whileHover={{ scale: 1.08 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-navy text-lime shadow-lg transition hover:bg-blue hover:text-white"
+                >
                   <Play className="ml-1 h-7 w-7 fill-current" />
-                </span>
+                </motion.span>
               </button>
             ) : null}
           </>
@@ -149,6 +166,6 @@ export function ReelPlayer({
           <span className="mt-0.5 block sm:mt-0 sm:inline">{caption}</span>
         </figcaption>
       ) : null}
-    </figure>
+    </motion.figure>
   );
 }

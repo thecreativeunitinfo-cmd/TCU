@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { buildPageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/content/site";
+import { Reveal } from "@/components/Reveal";
 
 export const metadata = buildPageMetadata({
   title: "About",
@@ -28,7 +29,8 @@ export default function AboutPage() {
       </header>
 
       {/* Philosophy & Studio Visual */}
-      <section className="grid gap-12 border-b border-navy/12 py-12 sm:py-16 lg:grid-cols-12 lg:items-center">
+      <Reveal>
+        <section className="grid gap-12 border-b border-navy/12 py-12 sm:py-16 lg:grid-cols-12 lg:items-center">
         <div className="space-y-6 lg:col-span-6">
           <h2 className="font-display text-3xl uppercase tracking-wide text-navy sm:text-4xl">
             Our Philosophy
@@ -63,10 +65,12 @@ export default function AboutPage() {
             {siteConfig.about.officeCaption}
           </figcaption>
         </figure>
-      </section>
+        </section>
+      </Reveal>
 
       {/* Three Pillars */}
-      <section className="border-b border-navy/12 py-12 sm:py-16">
+      <Reveal>
+        <section className="border-b border-navy/12 py-12 sm:py-16">
         <div className="mb-8 space-y-2">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
             02 · How We Operate
@@ -94,10 +98,12 @@ export default function AboutPage() {
             </article>
           ))}
         </div>
-      </section>
+        </section>
+      </Reveal>
 
       {/* Founder Profile */}
-      <section className="pt-12 sm:pt-16">
+      <Reveal>
+        <section className="pt-12 sm:pt-16">
         <div className="tcu-offset-blue rounded-[14px] border-[1.5px] border-navy bg-white p-6 sm:p-8 lg:p-10">
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="space-y-3 lg:col-span-5">
@@ -143,7 +149,8 @@ export default function AboutPage() {
             </div>
           </div>
         </div>
-      </section>
+        </section>
+      </Reveal>
     </div>
   );
 }

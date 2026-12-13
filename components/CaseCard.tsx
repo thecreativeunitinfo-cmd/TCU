@@ -10,16 +10,22 @@ import { getServiceBySlug } from "@/content/services";
 
 interface CaseCardProps {
   item: CaseStudy;
+  index?: number;
 }
 
-export function CaseCard({ item }: CaseCardProps) {
+export function CaseCard({ item, index = 0 }: CaseCardProps) {
   return (
     <motion.article
-      initial={{ y: 18 }}
-      whileInView={{ y: 0 }}
-      whileHover={{ y: -4 }}
+      layout
+      initial={{ y: 20, scale: 0.985 }}
+      whileInView={{ y: 0, scale: 1 }}
+      whileHover={{ y: -5 }}
       viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      transition={{
+        duration: 0.45,
+        delay: Math.min(index, 5) * 0.05,
+        ease: [0.22, 1, 0.36, 1],
+      }}
       className="group flex flex-col justify-between overflow-hidden rounded-[14px] border-[1.5px] border-navy/15 bg-white transition-colors hover:border-blue"
     >
       <div>
@@ -32,7 +38,7 @@ export function CaseCard({ item }: CaseCardProps) {
             alt={item.coverAlt}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            className="object-cover transition duration-500 group-hover:scale-[1.02]"
+            className="object-cover transition duration-500 ease-out group-hover:scale-[1.04]"
           />
         </Link>
 
@@ -74,7 +80,10 @@ export function CaseCard({ item }: CaseCardProps) {
           className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.16em] text-blue transition hover:text-navy"
         >
           View case study
-          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          <ArrowUpRight
+            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            aria-hidden="true"
+          />
         </Link>
       </div>
     </motion.article>

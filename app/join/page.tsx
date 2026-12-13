@@ -3,6 +3,7 @@ import { buildPageMetadata } from "@/lib/seo";
 import { collaboratorProcess, collaboratorRoles } from "@/content/roles";
 import { siteConfig } from "@/content/site";
 import { JoinForm } from "@/components/JoinForm";
+import { Reveal } from "@/components/Reveal";
 
 export const metadata = buildPageMetadata({
   title: "Join The Unit",
@@ -30,7 +31,8 @@ export default function JoinPage() {
       </header>
 
       {/* 8 Collaborator Roles */}
-      <section className="border-b border-navy/12 py-12 sm:py-16">
+      <Reveal>
+        <section className="border-b border-navy/12 py-12 sm:py-16">
         <div className="mb-8 space-y-2">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
             Eight Disciplines
@@ -63,10 +65,12 @@ export default function JoinPage() {
             </article>
           ))}
         </div>
-      </section>
+        </section>
+      </Reveal>
 
       {/* 3-Step Onboarding + Registration Form */}
-      <section className="grid gap-12 pt-12 sm:pt-16 lg:grid-cols-12">
+      <Reveal>
+        <section className="grid gap-12 pt-12 sm:pt-16 lg:grid-cols-12">
         <div className="min-w-0 space-y-6 lg:col-span-5">
           <div className="space-y-2">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
@@ -116,7 +120,8 @@ export default function JoinPage() {
             <JoinForm />
           </Suspense>
         </div>
-      </section>
+        </section>
+      </Reveal>
     </div>
   );
 }

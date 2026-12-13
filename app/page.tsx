@@ -99,8 +99,13 @@ export default function HomePage() {
             </div>
 
             <div className="mt-8 grid gap-4 md:grid-cols-2">
-              {services.map((service) => (
-                <ServiceRow key={service.slug} service={service} variant="card" />
+              {services.map((service, idx) => (
+                <ServiceRow
+                  key={service.slug}
+                  service={service}
+                  variant="card"
+                  index={idx}
+                />
               ))}
             </div>
           </Reveal>
@@ -160,8 +165,8 @@ export default function HomePage() {
             </div>
 
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {featuredCases.map((item) => (
-                <CaseCard key={item.slug} item={item} />
+              {featuredCases.map((item, idx) => (
+                <CaseCard key={item.slug} item={item} index={idx} />
               ))}
             </div>
           </Reveal>
@@ -209,8 +214,13 @@ export default function HomePage() {
             </div>
 
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {divisions.map((division) => (
-                <DivisionCard key={division.slug} division={division} compact />
+              {divisions.map((division, idx) => (
+                <DivisionCard
+                  key={division.slug}
+                  division={division}
+                  compact
+                  index={idx}
+                />
               ))}
             </div>
           </Reveal>

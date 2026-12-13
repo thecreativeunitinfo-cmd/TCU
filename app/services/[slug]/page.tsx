@@ -171,8 +171,8 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
 
         {relatedCases.length > 0 ? (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {relatedCases.map((item) => (
-              <CaseCard key={item.slug} item={item} />
+            {relatedCases.map((item, idx) => (
+              <CaseCard key={item.slug} item={item} index={idx} />
             ))}
           </div>
         ) : (
