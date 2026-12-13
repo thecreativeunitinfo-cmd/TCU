@@ -12,11 +12,11 @@ export const metadata = buildPageMetadata({
 export default function WorkPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-      <header className="max-w-4xl space-y-5 border-b border-white/15 pb-10 sm:pb-12">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-lime">
+      <header className="max-w-4xl space-y-5 border-b border-navy/12 pb-10 sm:pb-12">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
           Selected Proof &amp; Client Roster
         </p>
-        <h1 className="font-display text-4xl uppercase leading-[0.96] text-ink sm:text-5xl lg:text-6xl">
+        <h1 className="font-display text-4xl uppercase leading-[0.96] text-navy sm:text-5xl lg:text-6xl">
           Work That Builds Real Showroom &amp; Digital Recall.
         </h1>
         <p className="text-base leading-relaxed text-ink-muted sm:text-lg lg:text-xl">
@@ -28,7 +28,7 @@ export default function WorkPage() {
       <div className="mt-10">
         <Suspense
           fallback={
-            <div className="rounded-2xl border border-white/15 bg-surface p-8 text-sm text-mist">
+            <div className="rounded-[14px] border-[1.5px] border-navy/15 bg-paper p-8 text-sm text-ink-muted">
               Loading brand filters...
             </div>
           }

@@ -29,7 +29,7 @@ export function FirstVisitLoader() {
       });
       const hideTimer = window.setTimeout(() => {
         setVisible(false);
-      }, 1250);
+      }, 1150);
 
       return () => {
         window.cancelAnimationFrame(showFrame);
@@ -49,38 +49,38 @@ export function FirstVisitLoader() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, y: -12 }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="pointer-events-none fixed inset-0 z-50 flex flex-col items-center justify-center bg-navy px-6"
+          className="pointer-events-none fixed inset-0 z-50 flex flex-col items-center justify-center bg-white px-6"
         >
           <motion.div
             initial={{ scale: 0.94, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
             className="space-y-5 text-center"
           >
             <Image
-              src={siteConfig.logoPath}
+              src={siteConfig.logoDarkPath}
               alt=""
               width={220}
               height={60}
               className="mx-auto h-12 w-auto"
               priority
             />
-            <div className="mx-auto grid h-1.5 w-56 grid-cols-6 overflow-hidden rounded-full">
+            <div className="mx-auto grid h-1.5 w-56 grid-cols-6 overflow-hidden rounded-full bg-paper">
               {SPECTRUM.map((color, idx) => (
                 <motion.div
                   key={color}
                   initial={{ scaleX: 0 }}
                   animate={{ scaleX: 1 }}
                   transition={{
-                    duration: 0.32,
-                    delay: 0.08 + idx * 0.06,
+                    duration: 0.3,
+                    delay: 0.06 + idx * 0.05,
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   style={{ backgroundColor: color, transformOrigin: "0% 50%" }}
                 />
               ))}
             </div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-lime">
+            <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-blue">
               {siteConfig.tagline}
             </p>
           </motion.div>

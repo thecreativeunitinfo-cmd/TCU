@@ -2,11 +2,12 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Play } from "lucide-react";
+import { Film, Play } from "lucide-react";
+import { SteppedStripes } from "@/components/SteppedStripes";
 
 interface ReelPlayerProps {
   title: string;
-  posterSrc: string;
+  posterSrc?: string | null;
   posterAlt: string;
   videoSrc?: string | null;
   youtubeId?: string | null;
@@ -67,16 +68,20 @@ export function ReelPlayer({
 
   return (
     <figure
-      className={`overflow-hidden rounded-2xl border border-white/15 bg-surface ${
+      className={`overflow-hidden rounded-[14px] border-[1.5px] border-navy/15 bg-white ${
         aspect !== "16:9" ? "mx-auto w-full max-w-[340px] sm:max-w-none" : ""
       }`}
     >
-      <div className={`relative w-full overflow-hidden bg-black ${aspectClass}`}>
+      <div
+        className={`relative w-full overflow-hidden ${
+          videoSrc || posterSrc ? "bg-navy" : "tcu-light-grid bg-paper"
+        } ${aspectClass}`}
+      >
         {videoSrc ? (
           <video
             ref={videoRef}
             src={videoSrc}
-            poster={posterSrc}
+            poster={posterSrc ?? undefined}
             muted
             loop
             playsInline
@@ -93,7 +98,7 @@ export function ReelPlayer({
             allowFullScreen
             className="h-full w-full border-0"
           />
-        ) : (
+        ) : posterSrc ? (
           <>
             <Image
               src={posterSrc}
@@ -107,27 +112,40 @@ export function ReelPlayer({
                 type="button"
                 onClick={() => setYtActive(true)}
                 aria-label={`Play ${title}`}
-                className="absolute inset-0 flex items-center justify-center bg-black/35 transition hover:bg-black/20"
+                className="absolute inset-0 flex items-center justify-center bg-navy/25 transition hover:bg-navy/15"
               >
-                <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-lime text-navy transition hover:scale-105 hover:bg-white">
+                <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-navy text-lime shadow-lg transition hover:scale-105 hover:bg-blue hover:text-white">
                   <Play className="ml-1 h-7 w-7 fill-current" />
                 </span>
               </button>
             ) : null}
           </>
+        ) : (
+          <div className="flex h-full w-full flex-col justify-between p-5 pt-14">
+            <div className="my-auto space-y-3">
+              <div className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-navy/15 bg-white text-blue">
+                <Film className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <p className="font-display text-2xl uppercase leading-tight tracking-wide text-navy sm:text-3xl">
+                {title}
+              </p>
+              <p className="text-xs leading-relaxed text-ink-muted">{posterAlt}</p>
+            </div>
+            <SteppedStripes align="left" className="w-36" barHeightClass="h-1" />
+          </div>
         )}
 
         {badge ? (
-          <span className="absolute top-3 left-3 max-w-[calc(100%-1.5rem)] truncate rounded-full border border-lime/35 bg-navy/90 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-lime sm:tracking-[0.16em]">
+          <span className="absolute top-3 left-3 max-w-[calc(100%-1.5rem)] truncate rounded-full border border-white/15 bg-navy/92 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-lime sm:tracking-[0.16em]">
             {badge}
           </span>
         ) : null}
       </div>
 
       {caption ? (
-        <figcaption className="border-t border-white/10 px-4 py-3 text-xs leading-relaxed text-ink-muted">
-          <span className="block font-semibold text-ink sm:inline">{title}</span>
-          <span className="mx-2 hidden text-white/30 sm:inline">·</span>
+        <figcaption className="border-t border-navy/12 bg-white px-4 py-3 text-xs leading-relaxed text-ink-muted">
+          <span className="block font-bold text-navy sm:inline">{title}</span>
+          <span className="mx-2 hidden text-navy/30 sm:inline">·</span>
           <span className="mt-0.5 block sm:mt-0 sm:inline">{caption}</span>
         </figcaption>
       ) : null}

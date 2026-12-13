@@ -15,7 +15,7 @@ export function Steps() {
           whileHover={{ y: -4 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.45, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
-          className="flex min-h-[220px] flex-col justify-between rounded-[14px] border border-white/14 bg-surface p-6 transition-colors hover:border-lime/45"
+          className="flex min-h-[220px] flex-col justify-between rounded-[14px] border-[1.5px] border-navy/15 bg-white p-6 transition-colors hover:border-blue"
         >
           <div className="space-y-3">
             <motion.span
@@ -28,10 +28,7 @@ export function Steps() {
               aria-hidden="true"
             />
             <div className="flex items-start justify-between">
-              <span
-                className="font-display text-4xl leading-none tracking-tight"
-                style={{ color: step.color }}
-              >
+              <span className="font-display text-4xl leading-none tracking-tight text-blue">
                 {step.number}
               </span>
               <span
@@ -40,12 +37,12 @@ export function Steps() {
                 aria-hidden="true"
               />
             </div>
-            <h3 className="font-display text-2xl uppercase tracking-wide text-ink">
+            <h3 className="font-display text-2xl uppercase tracking-wide text-navy">
               {step.title}
             </h3>
           </div>
 
-          <p className="mt-5 border-t border-white/10 pt-4 text-sm leading-relaxed text-ink-muted">
+          <p className="mt-5 border-t border-navy/10 pt-4 text-sm leading-relaxed text-ink-muted">
             {step.description}
           </p>
         </motion.div>

@@ -10,7 +10,7 @@ export function NameMarquee() {
   return (
     <section
       aria-label="Client brand roster"
-      className="marquee-wrapper overflow-hidden border-y border-white/12 bg-navy-deep py-8"
+      className="marquee-wrapper overflow-hidden border-y border-navy/15 bg-navy py-8 text-white"
     >
       <div className="space-y-4">
         <div className="overflow-hidden">
@@ -20,7 +20,7 @@ export function NameMarquee() {
                 key={`row1-${brand.slug}-${idx}`}
                 className="inline-flex shrink-0 items-center gap-5 sm:gap-8"
               >
-                <span className="font-display text-xl uppercase tracking-wider text-ink sm:text-2xl lg:text-3xl">
+                <span className="font-display text-xl uppercase tracking-wider text-white sm:text-2xl lg:text-3xl">
                   {brand.name}
                 </span>
                 <span
@@ -39,7 +39,7 @@ export function NameMarquee() {
                 key={`row2-${brand.slug}-${idx}`}
                 className="inline-flex shrink-0 items-center gap-5 sm:gap-8"
               >
-                <span className="font-sans text-lg font-bold uppercase tracking-[0.16em] text-ink-muted sm:text-xl lg:text-2xl">
+                <span className="font-sans text-lg font-bold uppercase tracking-[0.16em] text-white/80 sm:text-xl lg:text-2xl">
                   {brand.name}
                 </span>
                 <span

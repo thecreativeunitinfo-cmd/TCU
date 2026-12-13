@@ -69,19 +69,19 @@ export function WorkFilterGrid() {
   return (
     <div className="space-y-12">
       {/* Filter Controls derived strictly from brand & service data */}
-      <div className="space-y-5 rounded-2xl border border-white/15 bg-surface p-4 sm:p-6">
+      <div className="space-y-5 rounded-[14px] border-[1.5px] border-navy/15 bg-paper p-4 sm:p-6">
         <div className="space-y-2.5">
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-mist">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-blue">
             Filter by sector
           </p>
           <div className="-mx-1 flex flex-nowrap gap-2 overflow-x-auto px-1 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
             <button
               type="button"
               onClick={() => setSelectedSector("all")}
-              className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-full border px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.1em] transition sm:px-4 sm:text-xs sm:tracking-[0.12em] ${
+              className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-full border-[1.5px] px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.1em] transition sm:px-4 sm:text-xs sm:tracking-[0.12em] ${
                 selectedSector === "all"
-                  ? "border-lime bg-lime text-navy"
-                  : "border-white/20 bg-navy text-ink-muted hover:border-lime/50 hover:text-ink"
+                  ? "border-navy bg-navy text-white"
+                  : "border-navy/18 bg-white text-charcoal hover:border-blue hover:text-blue"
               }`}
             >
               All Sectors ({brands.length})
@@ -91,10 +91,10 @@ export function WorkFilterGrid() {
                 key={sector.slug}
                 type="button"
                 onClick={() => setSelectedSector(sector.slug)}
-                className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-full border px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.1em] transition sm:px-4 sm:text-xs sm:tracking-[0.12em] ${
+                className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-full border-[1.5px] px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.1em] transition sm:px-4 sm:text-xs sm:tracking-[0.12em] ${
                   selectedSector === sector.slug
-                    ? "border-lime bg-lime text-navy"
-                    : "border-white/20 bg-navy text-ink-muted hover:border-lime/50 hover:text-ink"
+                    ? "border-navy bg-navy text-white"
+                    : "border-navy/18 bg-white text-charcoal hover:border-blue hover:text-blue"
                 }`}
               >
                 {sector.name} ({sector.count})
@@ -103,18 +103,18 @@ export function WorkFilterGrid() {
           </div>
         </div>
 
-        <div className="space-y-2.5 border-t border-white/10 pt-4">
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-mist">
+        <div className="space-y-2.5 border-t border-navy/12 pt-4">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-blue">
             Filter by service
           </p>
           <div className="-mx-1 flex flex-nowrap gap-2 overflow-x-auto px-1 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
             <button
               type="button"
               onClick={() => setSelectedService("all")}
-              className={`min-h-[38px] shrink-0 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
+              className={`min-h-[38px] shrink-0 whitespace-nowrap rounded-full border-[1.5px] px-3.5 py-1.5 text-xs font-bold transition ${
                 selectedService === "all"
-                  ? "border-stack-teal bg-stack-teal text-navy font-bold"
-                  : "border-white/20 bg-navy text-ink-muted hover:border-white/45 hover:text-ink"
+                  ? "border-blue bg-blue text-white"
+                  : "border-navy/18 bg-white text-charcoal hover:border-blue hover:text-blue"
               }`}
             >
               All Services
@@ -124,10 +124,10 @@ export function WorkFilterGrid() {
                 key={service.slug}
                 type="button"
                 onClick={() => setSelectedService(service.slug)}
-                className={`min-h-[38px] shrink-0 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
+                className={`min-h-[38px] shrink-0 whitespace-nowrap rounded-full border-[1.5px] px-3.5 py-1.5 text-xs font-bold transition ${
                   selectedService === service.slug
-                    ? "border-stack-teal bg-stack-teal text-navy font-bold"
-                    : "border-white/20 bg-navy text-ink-muted hover:border-white/45 hover:text-ink"
+                    ? "border-blue bg-blue text-white"
+                    : "border-navy/18 bg-white text-charcoal hover:border-blue hover:text-blue"
                 }`}
               >
                 {service.title}
@@ -138,8 +138,8 @@ export function WorkFilterGrid() {
       </div>
 
       {totalMatches === 0 ? (
-        <div className="rounded-2xl border border-white/15 bg-surface p-10 text-center">
-          <p className="font-display text-2xl uppercase text-ink">
+        <div className="rounded-[14px] border-[1.5px] border-navy/15 bg-paper p-10 text-center">
+          <p className="font-display text-2xl uppercase text-navy">
             No matching brand collaborations for this combination.
           </p>
           <button
@@ -148,7 +148,7 @@ export function WorkFilterGrid() {
               setSelectedSector("all");
               setSelectedService("all");
             }}
-            className="mt-4 rounded-full bg-lime px-6 py-2.5 text-xs font-extrabold uppercase tracking-[0.14em] text-navy transition hover:bg-white"
+            className="mt-4 rounded-full bg-navy px-6 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-white transition hover:bg-blue"
           >
             Reset filters
           </button>
@@ -158,11 +158,11 @@ export function WorkFilterGrid() {
       {/* Full Case Studies */}
       {filteredCases.length > 0 ? (
         <section className="space-y-6">
-          <div className="flex items-baseline justify-between border-b border-white/12 pb-3">
-            <h2 className="font-display text-2xl uppercase tracking-wide text-ink sm:text-3xl">
+          <div className="flex items-baseline justify-between border-b border-navy/12 pb-3">
+            <h2 className="font-display text-2xl uppercase tracking-wide text-navy sm:text-3xl">
               Featured Case Studies
             </h2>
-            <span className="font-mono text-xs text-mist">
+            <span className="font-mono text-xs font-semibold text-blue">
               {filteredCases.length} {filteredCases.length === 1 ? "case" : "cases"}
             </span>
           </div>
@@ -177,26 +177,26 @@ export function WorkFilterGrid() {
       {/* Remaining Brand Collaborations (Text-only profiles, zero client logos) */}
       {filteredProfiles.length > 0 ? (
         <section className="space-y-6">
-          <div className="flex items-baseline justify-between border-b border-white/12 pb-3">
-            <h2 className="font-display text-2xl uppercase tracking-wide text-ink sm:text-3xl">
+          <div className="flex items-baseline justify-between border-b border-navy/12 pb-3">
+            <h2 className="font-display text-2xl uppercase tracking-wide text-navy sm:text-3xl">
               Brand Retainer Profiles
             </h2>
-            <span className="font-mono text-xs text-mist">
+            <span className="font-mono text-xs font-semibold text-blue">
               {filteredProfiles.length}{" "}
               {filteredProfiles.length === 1 ? "brand" : "brands"}
             </span>
           </div>
-          <div className="divide-y divide-white/12 overflow-hidden rounded-2xl border border-white/14 bg-surface">
+          <div className="divide-y divide-navy/12 overflow-hidden rounded-[14px] border-[1.5px] border-navy/15 bg-white">
             {filteredProfiles.map((brand) => (
               <div
                 key={brand.slug}
                 className="grid items-center gap-3 p-4 sm:grid-cols-12 sm:gap-4 sm:px-5"
               >
                 <div className="min-w-0 sm:col-span-4">
-                  <h3 className="font-display text-xl uppercase tracking-wide text-ink sm:text-2xl">
+                  <h3 className="font-display text-xl uppercase tracking-wide text-navy sm:text-2xl">
                     {brand.name}
                   </h3>
-                  <p className="text-xs uppercase tracking-[0.14em] text-mist">
+                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-blue">
                     {brand.sector}
                   </p>
                 </div>
@@ -209,7 +209,7 @@ export function WorkFilterGrid() {
                       href={brand.instagramUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-stack-teal transition hover:text-lime"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-blue transition hover:text-navy"
                     >
                       {brand.instagramHandle}
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -217,7 +217,7 @@ export function WorkFilterGrid() {
                   ) : (
                     <Link
                       href="/contact"
-                      className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-lime transition hover:text-white"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-blue transition hover:text-navy"
                     >
                       Enquire
                       <ArrowUpRight className="h-3.5 w-3.5" />

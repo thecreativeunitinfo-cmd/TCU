@@ -2,6 +2,7 @@
 
 import React, { useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { X, ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/content/site";
 import { TrackedLink } from "@/components/TrackedLink";
@@ -35,17 +36,23 @@ export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Site navigation"
-      className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-navy px-5 py-5 text-ink sm:px-6 sm:py-6 lg:hidden"
+      className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-white px-5 py-5 text-charcoal sm:px-6 sm:py-6 lg:hidden"
     >
-      <div className="flex items-center justify-between border-b border-white/15 pb-4">
-        <span className="text-xs font-bold uppercase tracking-[0.22em] text-lime">
-          Menu
-        </span>
+      <div className="flex items-center justify-between border-b border-navy/12 pb-4">
+        <Link href="/" onClick={onClose} className="inline-flex items-center">
+          <Image
+            src={siteConfig.logoDarkPath}
+            alt={siteConfig.logoAlt}
+            width={150}
+            height={40}
+            className="h-7 w-auto"
+          />
+        </Link>
         <button
           type="button"
           onClick={onClose}
           aria-label="Close navigation menu"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-ink transition hover:border-lime hover:text-lime"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-navy/20 text-navy transition hover:border-blue hover:text-blue"
         >
           <X className="h-5 w-5" />
         </button>
@@ -56,7 +63,7 @@ export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
           href="/"
           onClick={onClose}
           className={`min-h-[44px] py-1 font-display text-3xl uppercase tracking-wide transition sm:text-4xl ${
-            pathname === "/" ? "text-lime" : "text-ink hover:text-lime"
+            pathname === "/" ? "text-blue" : "text-navy hover:text-blue"
           }`}
         >
           Home
@@ -69,7 +76,7 @@ export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
               href={item.href}
               onClick={onClose}
               className={`min-h-[44px] py-1 font-display text-3xl uppercase tracking-wide transition sm:text-4xl ${
-                active ? "text-lime" : "text-ink hover:text-lime"
+                active ? "text-blue" : "text-navy hover:text-blue"
               }`}
             >
               {item.label}
@@ -78,15 +85,15 @@ export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
         })}
       </nav>
 
-      <div className="space-y-4 border-t border-white/15 pt-5">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-mist sm:text-xs sm:tracking-[0.18em]">
+      <div className="space-y-4 border-t border-navy/12 pt-5">
+        <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-blue sm:text-xs sm:tracking-[0.18em]">
           {siteConfig.positioning}
         </p>
         <div className="flex flex-col gap-3 sm:flex-row">
           <Link
             href="/contact"
             onClick={onClose}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold uppercase tracking-wider text-navy transition hover:bg-lime sm:hidden"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-navy px-5 py-3 text-sm font-bold uppercase tracking-wider text-white transition hover:bg-blue sm:hidden"
           >
             Start a project
             <ArrowUpRight className="h-4 w-4" />
@@ -96,7 +103,7 @@ export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
             target="_blank"
             rel="noopener noreferrer"
             eventParams={{ location: "mobile_menu" }}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-lime px-5 py-3 text-sm font-extrabold uppercase tracking-wider text-navy transition hover:bg-white"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-blue px-5 py-3 text-sm font-bold uppercase tracking-wider text-white transition hover:bg-navy"
           >
             WhatsApp {siteConfig.contact.phoneDisplay}
             <ArrowUpRight className="h-4 w-4" />
@@ -104,7 +111,7 @@ export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
           <TrackedLink
             href={siteConfig.contact.phoneHref}
             eventParams={{ location: "mobile_menu" }}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-white/25 px-5 py-3 text-sm font-semibold text-ink transition hover:border-lime hover:text-lime"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-full border-[1.5px] border-navy/25 px-5 py-3 text-sm font-semibold text-navy transition hover:border-blue hover:text-blue"
           >
             Call Studio
           </TrackedLink>

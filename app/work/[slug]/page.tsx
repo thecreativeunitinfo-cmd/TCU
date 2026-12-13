@@ -57,30 +57,27 @@ export default async function CasePage({ params }: CasePageProps) {
 
       <Link
         href="/work"
-        className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-mist transition hover:text-ink"
+        className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-blue transition hover:text-navy"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to Our Work
       </Link>
 
       {/* Case Hero */}
-      <header className="mt-8 grid gap-10 border-b border-white/15 pb-12 sm:pb-14 lg:grid-cols-12 lg:items-center">
+      <header className="mt-8 grid gap-10 border-b border-navy/12 pb-12 sm:pb-14 lg:grid-cols-12 lg:items-center">
         <div className="min-w-0 space-y-5 lg:col-span-6">
           <div className="flex flex-wrap items-center gap-3 text-xs">
-            <span
-              className="rounded-full px-3 py-1 font-bold uppercase tracking-[0.16em] text-black"
-              style={{ backgroundColor: item.accentColor }}
-            >
+            <span className="rounded-full bg-navy px-3.5 py-1 font-bold uppercase tracking-[0.16em] text-lime">
               {item.sector}
             </span>
-            <span className="font-mono text-mist">{item.instagramHandle}</span>
+            <span className="font-mono text-ink-muted">{item.instagramHandle}</span>
           </div>
 
-          <h1 className="font-display text-4xl uppercase leading-[0.96] text-ink sm:text-5xl lg:text-6xl">
+          <h1 className="font-display text-4xl uppercase leading-[0.96] text-navy sm:text-5xl lg:text-6xl">
             {item.brandName}
           </h1>
 
-          <p className="text-lg font-bold uppercase tracking-[0.06em] text-lime sm:text-xl">
+          <p className="text-lg font-bold uppercase tracking-[0.06em] text-blue sm:text-xl">
             {item.headline}
           </p>
 
@@ -91,7 +88,7 @@ export default async function CasePage({ params }: CasePageProps) {
               href={item.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-white/25 bg-surface px-5 py-3 text-xs font-bold uppercase tracking-[0.16em] text-ink transition hover:border-lime hover:text-lime sm:w-auto"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-navy/25 bg-white px-5 py-3 text-xs font-bold uppercase tracking-[0.16em] text-navy transition hover:border-blue hover:text-blue sm:w-auto"
             >
               <ExternalLink className="h-4 w-4" />
               See the live work
@@ -104,7 +101,7 @@ export default async function CasePage({ params }: CasePageProps) {
                   ? `/contact?service=${encodeURIComponent(primaryService.title)}`
                   : "/contact"
               }
-              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-lime px-6 py-3 text-xs font-extrabold uppercase tracking-[0.16em] text-navy transition hover:bg-white sm:w-auto"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-navy px-6 py-3 text-xs font-extrabold uppercase tracking-[0.16em] text-white transition hover:bg-blue sm:w-auto"
             >
               Start a similar project
               <ArrowUpRight className="h-4 w-4" />
@@ -112,7 +109,7 @@ export default async function CasePage({ params }: CasePageProps) {
           </div>
         </div>
 
-        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-white/15 bg-surface lg:col-span-6">
+        <div className="tcu-offset-blue relative aspect-[4/3] w-full overflow-hidden rounded-[14px] border-[1.5px] border-navy bg-paper lg:col-span-6">
           <Image
             src={item.coverImage}
             alt={item.coverAlt}
@@ -125,9 +122,9 @@ export default async function CasePage({ params }: CasePageProps) {
       </header>
 
       {/* Services Delivered & Execution */}
-      <section className="grid gap-10 border-b border-white/15 py-12 sm:py-16 lg:grid-cols-12">
+      <section className="grid gap-10 border-b border-navy/12 py-12 sm:py-16 lg:grid-cols-12">
         <div className="min-w-0 space-y-4 lg:col-span-5">
-          <h2 className="font-display text-2xl uppercase text-ink sm:text-3xl">
+          <h2 className="font-display text-2xl uppercase text-navy sm:text-3xl">
             Services Delivered
           </h2>
           <div className="flex flex-wrap gap-2">
@@ -137,7 +134,7 @@ export default async function CasePage({ params }: CasePageProps) {
                 <Link
                   key={serviceSlug}
                   href={`/services/${service ? service.slug : serviceSlug}`}
-                  className="rounded-full border border-white/20 bg-surface px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-ink transition hover:border-lime hover:text-lime"
+                  className="rounded-full border-[1.5px] border-navy/18 bg-paper px-4 py-2 text-xs font-bold uppercase tracking-[0.12em] text-navy transition hover:border-blue hover:text-blue"
                 >
                   {service ? service.title : serviceSlug}
                 </Link>
@@ -147,16 +144,16 @@ export default async function CasePage({ params }: CasePageProps) {
         </div>
 
         <div className="min-w-0 space-y-4 lg:col-span-7">
-          <h2 className="font-display text-2xl uppercase text-ink sm:text-3xl">
+          <h2 className="font-display text-2xl uppercase text-navy sm:text-3xl">
             What We Built Together
           </h2>
           <ul className="space-y-3">
             {item.approach.map((point, index) => (
               <li
                 key={point}
-                className="flex items-start gap-4 rounded-xl border border-white/12 bg-surface p-4 text-sm text-ink-muted"
+                className="flex items-start gap-4 rounded-[12px] border-[1.5px] border-navy/12 bg-paper p-4 text-sm text-charcoal"
               >
-                <span className="font-display text-lg font-normal text-lime">
+                <span className="font-display text-lg font-normal text-blue">
                   0{index + 1}
                 </span>
                 <span>{point}</span>
@@ -170,10 +167,10 @@ export default async function CasePage({ params }: CasePageProps) {
       <section className="pt-12 sm:pt-16">
         <div className="mb-6 flex flex-col justify-between gap-3 sm:mb-8 sm:flex-row sm:items-end">
           <div className="min-w-0">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-stack-teal">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
               Reels &amp; Visual Deliverables
             </p>
-            <h2 className="mt-1 font-display text-2xl uppercase text-ink sm:text-3xl lg:text-4xl">
+            <h2 className="mt-1 font-display text-2xl uppercase text-navy sm:text-3xl lg:text-4xl">
               Content Cadence For {item.brandName}
             </h2>
           </div>
@@ -181,7 +178,7 @@ export default async function CasePage({ params }: CasePageProps) {
             href={item.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 break-all text-xs font-bold uppercase tracking-[0.14em] text-lime hover:underline sm:shrink-0 sm:tracking-[0.16em]"
+            className="inline-flex items-center gap-1.5 break-all text-xs font-extrabold uppercase tracking-[0.14em] text-blue hover:underline sm:shrink-0 sm:tracking-[0.16em]"
           >
             View live feed {item.instagramHandle}
             <ArrowUpRight className="h-4 w-4 shrink-0" />

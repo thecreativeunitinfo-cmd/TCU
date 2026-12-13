@@ -14,11 +14,11 @@ export const metadata = buildPageMetadata({
 export default function JoinPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-      <header className="max-w-4xl space-y-5 border-b border-white/15 pb-10 sm:pb-12">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-lime">
+      <header className="max-w-4xl space-y-5 border-b border-navy/12 pb-10 sm:pb-12">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
           Collaborator Network
         </p>
-        <h1 className="font-display text-4xl uppercase leading-[0.96] text-ink sm:text-5xl lg:text-6xl">
+        <h1 className="font-display text-4xl uppercase leading-[0.96] text-navy sm:text-5xl lg:text-6xl">
           Build Campaigns &amp; Productions With The Unit.
         </h1>
         <p className="text-base leading-relaxed text-ink-muted sm:text-lg lg:text-xl">
@@ -30,12 +30,12 @@ export default function JoinPage() {
       </header>
 
       {/* 8 Collaborator Roles */}
-      <section className="border-b border-white/15 py-12 sm:py-16">
+      <section className="border-b border-navy/12 py-12 sm:py-16">
         <div className="mb-8 space-y-2">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-lime">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
             Eight Disciplines
           </p>
-          <h2 className="font-display text-3xl uppercase text-ink sm:text-4xl">
+          <h2 className="font-display text-3xl uppercase text-navy sm:text-4xl">
             Who We Collaborate With
           </h2>
         </div>
@@ -44,17 +44,17 @@ export default function JoinPage() {
           {collaboratorRoles.map((role) => (
             <article
               key={role.slug}
-              className="rounded-2xl border border-white/14 bg-surface p-5"
+              className="rounded-[14px] border-[1.5px] border-navy/15 bg-paper p-5"
             >
               <span
                 className="mb-3 block h-1.5 w-10 rounded-full"
                 style={{ backgroundColor: role.accentColor }}
                 aria-hidden="true"
               />
-              <span className="font-mono text-xs font-bold text-mist">
+              <span className="font-display text-2xl text-blue">
                 {role.number}
               </span>
-              <h3 className="mt-2 font-display text-2xl uppercase tracking-wide text-ink">
+              <h3 className="mt-2 font-display text-2xl uppercase tracking-wide text-navy">
                 {role.title}
               </h3>
               <p className="mt-2 text-xs leading-relaxed text-ink-muted">
@@ -69,10 +69,10 @@ export default function JoinPage() {
       <section className="grid gap-12 pt-12 sm:pt-16 lg:grid-cols-12">
         <div className="min-w-0 space-y-6 lg:col-span-5">
           <div className="space-y-2">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-stack-teal">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
               3-Step Onboarding
             </p>
-            <h2 className="font-display text-3xl uppercase text-ink sm:text-4xl">
+            <h2 className="font-display text-3xl uppercase text-navy sm:text-4xl">
               How Collaborations Work
             </h2>
           </div>
@@ -81,12 +81,12 @@ export default function JoinPage() {
             {collaboratorProcess.map((item) => (
               <div
                 key={item.step}
-                className="rounded-2xl border border-white/14 bg-surface p-5"
+                className="rounded-[14px] border-[1.5px] border-navy/15 bg-paper p-5"
               >
-                <span className="font-display text-lg text-lime uppercase tracking-wider">
+                <span className="font-display text-lg uppercase tracking-wider text-blue">
                   {item.step}
                 </span>
-                <h3 className="mt-1 font-display text-xl uppercase text-ink">
+                <h3 className="mt-1 font-display text-xl uppercase text-navy">
                   {item.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink-muted">
@@ -99,7 +99,7 @@ export default function JoinPage() {
 
         <div className="min-w-0 lg:col-span-7">
           <div className="mb-5 space-y-1">
-            <h2 className="font-display text-3xl uppercase text-ink">
+            <h2 className="font-display text-3xl uppercase text-navy">
               Collaborator Registration
             </h2>
             <p className="text-sm text-ink-muted">
@@ -108,7 +108,7 @@ export default function JoinPage() {
           </div>
           <Suspense
             fallback={
-              <div className="rounded-2xl border border-white/15 bg-surface p-8 text-sm text-mist">
+              <div className="rounded-[14px] border-[1.5px] border-navy/15 bg-paper p-8 text-sm text-ink-muted">
                 Loading registration form...
               </div>
             }

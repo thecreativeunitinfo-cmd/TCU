@@ -15,11 +15,11 @@ export default function AboutPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
       {/* Header */}
-      <header className="max-w-4xl space-y-5 border-b border-white/15 pb-10 sm:pb-12">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-lime">
-          {siteConfig.about.eyebrow}
+      <header className="max-w-4xl space-y-5 border-b border-navy/12 pb-10 sm:pb-12">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
+          01 · {siteConfig.about.eyebrow}
         </p>
-        <h1 className="font-display text-4xl uppercase leading-[0.96] text-ink sm:text-5xl lg:text-6xl">
+        <h1 className="font-display text-4xl uppercase leading-[0.96] text-navy sm:text-5xl lg:text-6xl">
           {siteConfig.about.headline}
         </h1>
         <p className="text-base leading-relaxed text-ink-muted sm:text-lg lg:text-xl">
@@ -28,9 +28,9 @@ export default function AboutPage() {
       </header>
 
       {/* Philosophy & Studio Visual */}
-      <section className="grid gap-12 border-b border-white/15 py-12 sm:py-16 lg:grid-cols-12 lg:items-center">
+      <section className="grid gap-12 border-b border-navy/12 py-12 sm:py-16 lg:grid-cols-12 lg:items-center">
         <div className="space-y-6 lg:col-span-6">
-          <h2 className="font-display text-3xl uppercase tracking-wide text-ink sm:text-4xl">
+          <h2 className="font-display text-3xl uppercase tracking-wide text-navy sm:text-4xl">
             Our Philosophy
           </h2>
           {siteConfig.about.philosophy.map((para) => (
@@ -38,17 +38,18 @@ export default function AboutPage() {
               {para}
             </p>
           ))}
-          <div className="tcu-offset-magenta rounded-[14px] border border-white/15 bg-surface p-6">
+          {/* Navy Vision Box matching Brand Guidelines p. 2 */}
+          <div className="tcu-offset-magenta rounded-[14px] border-[1.5px] border-navy bg-navy p-6 text-white">
             <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-lime">
               Our Vision · {siteConfig.tagline}
             </p>
-            <p className="mt-2 font-display text-2xl uppercase leading-tight text-ink sm:text-3xl">
+            <p className="mt-2 font-display text-2xl uppercase leading-tight text-white sm:text-3xl">
               {siteConfig.vision}
             </p>
           </div>
         </div>
 
-        <figure className="overflow-hidden rounded-[14px] border border-white/15 bg-surface lg:col-span-6">
+        <figure className="tcu-offset-blue overflow-hidden rounded-[14px] border-[1.5px] border-navy bg-paper lg:col-span-6">
           <div className="relative aspect-[3/2] w-full overflow-hidden">
             <Image
               src={siteConfig.about.officeImageSrc}
@@ -58,19 +59,19 @@ export default function AboutPage() {
               className="object-cover"
             />
           </div>
-          <figcaption className="border-t border-white/12 px-4 py-3 text-xs text-mist">
+          <figcaption className="border-t border-navy/12 bg-white px-4 py-3 text-xs font-medium text-ink-muted">
             {siteConfig.about.officeCaption}
           </figcaption>
         </figure>
       </section>
 
       {/* Three Pillars */}
-      <section className="border-b border-white/15 py-12 sm:py-16">
+      <section className="border-b border-navy/12 py-12 sm:py-16">
         <div className="mb-8 space-y-2">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-stack-teal">
-            How We Operate
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
+            02 · How We Operate
           </p>
-          <h2 className="font-display text-3xl uppercase tracking-wide text-ink sm:text-4xl">
+          <h2 className="font-display text-3xl uppercase tracking-wide text-navy sm:text-4xl">
             Three Core Pillars
           </h2>
         </div>
@@ -79,12 +80,12 @@ export default function AboutPage() {
           {siteConfig.about.pillars.map((pillar) => (
             <article
               key={pillar.number}
-              className="rounded-[14px] border border-white/15 bg-surface p-6"
+              className="rounded-[14px] border-[1.5px] border-navy/15 bg-paper p-6"
             >
-              <span className="font-display text-3xl text-lime">
+              <span className="font-display text-3xl text-blue">
                 {pillar.number}
               </span>
-              <h3 className="mt-3 font-display text-2xl uppercase tracking-wide text-ink">
+              <h3 className="mt-3 font-display text-2xl uppercase tracking-wide text-navy">
                 {pillar.title}
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-ink-muted">
@@ -97,16 +98,16 @@ export default function AboutPage() {
 
       {/* Founder Profile */}
       <section className="pt-12 sm:pt-16">
-        <div className="tcu-stack-subtle rounded-[14px] border border-white/15 bg-surface p-6 sm:p-8 lg:p-10">
+        <div className="tcu-offset-blue rounded-[14px] border-[1.5px] border-navy bg-white p-6 sm:p-8 lg:p-10">
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="space-y-3 lg:col-span-5">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-magenta">
-                Leadership
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
+                03 · Leadership
               </p>
-              <h2 className="font-display text-4xl uppercase leading-none text-ink">
+              <h2 className="font-display text-4xl uppercase leading-none text-navy">
                 {siteConfig.founder.name}
               </h2>
-              <p className="text-sm font-bold uppercase tracking-[0.14em] text-lime">
+              <p className="text-sm font-bold uppercase tracking-[0.14em] text-blue">
                 {siteConfig.founder.title}
               </p>
             </div>
@@ -116,14 +117,14 @@ export default function AboutPage() {
                 {siteConfig.founder.bio}
               </p>
               <div>
-                <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-mist">
+                <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-charcoal">
                   Focus Areas
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {siteConfig.founder.focusAreas.map((area) => (
                     <span
                       key={area}
-                      className="rounded-full border border-white/15 bg-navy px-3.5 py-1.5 text-xs font-medium text-ink"
+                      className="rounded-full border border-navy/15 bg-paper px-3.5 py-1.5 text-xs font-semibold text-navy"
                     >
                       {area}
                     </span>
@@ -133,7 +134,7 @@ export default function AboutPage() {
               <div className="pt-2">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 rounded-full bg-lime px-6 py-3 text-xs font-extrabold uppercase tracking-[0.16em] text-navy transition hover:bg-white"
+                  className="inline-flex items-center gap-2 rounded-full bg-navy px-6 py-3 text-xs font-extrabold uppercase tracking-[0.16em] text-white transition hover:bg-blue"
                 >
                   Connect with our studio
                   <ArrowUpRight className="h-4 w-4" />

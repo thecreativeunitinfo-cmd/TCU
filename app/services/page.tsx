@@ -15,13 +15,13 @@ export const metadata = buildPageMetadata({
 export default function ServicesPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-      <header className="max-w-4xl space-y-5 border-b border-white/15 pb-10 sm:pb-12">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-lime">
+      <header className="max-w-4xl space-y-5 border-b border-navy/12 pb-10 sm:pb-12">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
           Services 2026 · 13 Capabilities
         </p>
-        <h1 className="font-display text-4xl uppercase leading-[0.96] text-ink sm:text-5xl lg:text-6xl">
+        <h1 className="font-display text-4xl uppercase leading-[0.96] text-navy sm:text-5xl lg:text-6xl">
           Everything Your Brand Needs.{" "}
-          <span className="text-lime">One Unit.</span>
+          <span className="text-blue">One Unit.</span>
         </h1>
         <p className="text-base leading-relaxed text-ink-muted sm:text-lg lg:text-xl">
           The unit behind your brand: strategy, content, marketing, UI &amp; web, and
@@ -36,16 +36,16 @@ export default function ServicesPage() {
         ))}
       </section>
 
-      <section className="tcu-stack-subtle mt-14 rounded-[14px] border border-white/15 bg-surface p-7 sm:p-10 lg:p-12">
+      <section className="tcu-offset-blue mt-14 rounded-[14px] border-[1.5px] border-navy bg-navy p-7 text-white sm:p-10 lg:p-12">
         <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
           <div className="max-w-2xl space-y-2">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-lime">
               Custom Retainer Scope
             </p>
-            <h2 className="font-display text-3xl uppercase text-ink">
+            <h2 className="font-display text-3xl uppercase text-white">
               Looking for an ongoing monthly unit?
             </h2>
-            <p className="text-sm leading-relaxed text-ink-muted">
+            <p className="text-sm leading-relaxed text-white/80">
               We align strategy, shoot days, design, and performance ads into one custom
               monthly scope—never cookie-cutter templates. Quotations go to each brand
               directly.

@@ -18,7 +18,7 @@ export function ScrollSpectrumBar() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none h-[2px] w-full overflow-hidden bg-white/10"
+      className="pointer-events-none h-[2px] w-full overflow-hidden bg-navy/8"
     >
       <motion.div
         style={{ scaleX, transformOrigin: "0% 50%" }}

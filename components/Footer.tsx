@@ -8,7 +8,7 @@ import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/15 bg-navy-deep text-ink">
+    <footer className="border-t border-navy/15 bg-navy text-white">
       {/* Six-layer logo spectrum bar */}
       <div className="grid h-1.5 w-full grid-cols-6" aria-hidden="true">
         <div className="bg-stack-orange" />
@@ -34,10 +34,10 @@ export function Footer() {
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-lime">
               {siteConfig.positioning}
             </p>
-            <p className="font-display text-2xl uppercase tracking-wide text-ink sm:text-3xl">
+            <p className="font-display text-2xl uppercase tracking-wide text-white sm:text-3xl">
               {siteConfig.tagline}
             </p>
-            <p className="max-w-md text-sm leading-relaxed text-ink-muted">
+            <p className="max-w-md text-sm leading-relaxed text-white/75">
               Serving brands across{" "}
               {siteConfig.contact.citiesServed.join(", ")} from our studio in{" "}
               {siteConfig.contact.officeCity} ({siteConfig.contact.officeLegacyCity}).
@@ -46,24 +46,24 @@ export function Footer() {
 
           <div className="grid gap-8 sm:grid-cols-3 lg:col-span-7">
             <div>
-              <h2 className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-mist">
+              <h2 className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-white/60">
                 Navigation
               </h2>
-              <ul className="space-y-2.5 text-sm text-ink-muted">
+              <ul className="space-y-2.5 text-sm text-white/80">
                 <li>
-                  <Link href="/" className="transition hover:text-ink">
+                  <Link href="/" className="transition hover:text-lime">
                     Home
                   </Link>
                 </li>
                 {siteConfig.nav.map((item) => (
                   <li key={item.href}>
-                    <Link href={item.href} className="transition hover:text-ink">
+                    <Link href={item.href} className="transition hover:text-lime">
                       {item.label}
                     </Link>
                   </li>
                 ))}
                 <li>
-                  <Link href="/divisions/ai-productions" className="transition hover:text-ink">
+                  <Link href="/divisions/ai-productions" className="transition hover:text-lime">
                     TCU AI Productions
                   </Link>
                 </li>
@@ -71,16 +71,16 @@ export function Footer() {
             </div>
 
             <div>
-              <h2 className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-mist">
+              <h2 className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-white/60">
                 Channels
               </h2>
-              <ul className="space-y-2.5 text-sm text-ink-muted">
+              <ul className="space-y-2.5 text-sm text-white/80">
                 <li>
                   <a
                     href={siteConfig.socials.instagramMain.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 transition hover:text-ink"
+                    className="inline-flex items-center gap-1 transition hover:text-lime"
                   >
                     {siteConfig.socials.instagramMain.handle}
                     <ArrowUpRight className="h-3.5 w-3.5" />
@@ -91,7 +91,7 @@ export function Footer() {
                     href={siteConfig.socials.instagramInside.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 transition hover:text-ink"
+                    className="inline-flex items-center gap-1 transition hover:text-lime"
                   >
                     {siteConfig.socials.instagramInside.handle}
                     <ArrowUpRight className="h-3.5 w-3.5" />
@@ -102,7 +102,7 @@ export function Footer() {
                     href={siteConfig.socials.instagramUnfiltered.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 transition hover:text-ink"
+                    className="inline-flex items-center gap-1 transition hover:text-lime"
                   >
                     {siteConfig.socials.instagramUnfiltered.handle}
                     <ArrowUpRight className="h-3.5 w-3.5" />
@@ -113,7 +113,7 @@ export function Footer() {
                     href={siteConfig.socials.youtube.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 transition hover:text-ink"
+                    className="inline-flex items-center gap-1 transition hover:text-lime"
                   >
                     YouTube {siteConfig.socials.youtube.handle}
                     <ArrowUpRight className="h-3.5 w-3.5" />
@@ -124,7 +124,7 @@ export function Footer() {
                     href={siteConfig.socials.facebook.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 transition hover:text-ink"
+                    className="inline-flex items-center gap-1 transition hover:text-lime"
                   >
                     Facebook Page
                     <ArrowUpRight className="h-3.5 w-3.5" />
@@ -134,10 +134,10 @@ export function Footer() {
             </div>
 
             <div>
-              <h2 className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-mist">
+              <h2 className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-white/60">
                 Studio &amp; Direct
               </h2>
-              <ul className="space-y-3 text-sm text-ink-muted">
+              <ul className="space-y-3 text-sm text-white/80">
                 <li>
                   <TrackedLink
                     href={siteConfig.contact.phoneHref}
@@ -163,13 +163,13 @@ export function Footer() {
                 <li>
                   <a
                     href={siteConfig.contact.emailHref}
-                    className="inline-flex items-center gap-2 break-all transition hover:text-ink"
+                    className="inline-flex items-center gap-2 break-all transition hover:text-white"
                   >
                     <Mail className="h-4 w-4 shrink-0 text-magenta" />
                     {siteConfig.contact.email}
                   </a>
                 </li>
-                <li className="flex items-start gap-2 text-xs leading-relaxed">
+                <li className="flex items-start gap-2 text-xs leading-relaxed text-white/75">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-lime" />
                   <span>{siteConfig.contact.officeAddress}</span>
                 </li>
@@ -178,16 +178,16 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/12 pt-6 text-xs text-ink-muted sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/12 pt-6 text-xs text-white/70 sm:flex-row sm:items-center">
           <p>
             © {new Date().getFullYear()} {siteConfig.name}.{" "}
             {siteConfig.founder.fullAttribution}.
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <Link href="/privacy" className="transition hover:text-ink">
+            <Link href="/privacy" className="transition hover:text-white">
               Privacy Policy
             </Link>
-            <Link href="/contact" className="transition hover:text-ink">
+            <Link href="/contact" className="transition hover:text-white">
               Contact Studio
             </Link>
           </div>
