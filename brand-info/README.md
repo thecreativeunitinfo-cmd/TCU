@@ -14,4 +14,4 @@ Complete internal and external reference folder for **The Creative Unit (TCU)** 
 
 ## Official Assets
 
-- Logo file: `../public/assets/logo/tcu.png`
+- Logo files: `../public/assets/logo/tcu-logo-dark.png` (light surfaces) & `../public/assets/logo/tcu-logo-light.png` (dark surfaces)

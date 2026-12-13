@@ -1,35 +1,39 @@
 # Architecture & Content Decisions Log
 
-This document records source conflicts, missing legacy files, and defaults chosen for open questions during the Next.js rebuild of The Creative Unit (TCU) website.
+This document records source conflicts, missing legacy files, and architectural decisions for The Creative Unit (TCU) Next.js website (`https://thecreativeunit.in`).
 
 ## 1. Source Conflicts & Resolutions
 
-### Visual System (`PRD` vs `brand-info/02-visual-system.md`)
-- **Conflict:** `brand-info/02-visual-system.md` documents a light-mode `Schibsted Grotesk` "Logo-Led Redesign System" alongside an older `Anton + Montserrat` collateral palette, whereas `doc/TCU Website Update PRD.md` mandates keeping the **dark editorial look** (`Anton`, `Manrope`, `Instrument Serif`) paired with the five logo-stack colours (`#F06522`, `#FF0000`, `#7DCDCB`, `#EAD51B`, `#C600EE`) and `#002157` navy accents.
-- **Resolution:** Followed the PRD palette and typography (`Anton`, `Manrope`, `Instrument Serif` on `#070709` / `#0E1016` / `#002157`), refined per iterative design review to use rounded-rectangle cards and pill buttons (`rounded-2xl` / `rounded-xl` / `rounded-full`), flat dark surfaces (zero blur glows or gradients), and a centered typography-led Hero without placeholder montage blocks.
+### Visual System (`December 2026 Light Brand Kit` vs Legacy PRD)
+- **Context:** `doc/TCU Website Update PRD.md` originally called for a dark editorial site (`#070709`, `Manrope`, `Instrument Serif`), while `D:\TCU\Brand kit` (`TCU Brand Guidelines.pdf`, `tokens.css`, `tokens.json`, `TCU Services.pdf`) establishes the official December 2026 TCU Brand System.
+- **Resolution (Implemented):** Adopted the official **TCU Light Brand Kit**:
+  - **Surfaces & Ink:** Crisp light paper grounds (`#FFFFFF` / `#F4F7FB`), `#262626` charcoal body ink, `#555555` muted secondary text, and `#00112C` deep navy for display headlines and contrast anchor bands (Name Marquee, Final CTA, Footer).
+  - **Accents & Contrast Discipline:** `#0466D1` blue on light backgrounds (labels, section numbers `01`–`13`, links); `#B0FB24` lime strictly on dark `#00112C` / `#262626` surfaces; `#EE00AE` magenta rules and offset shadows; six logo-stack layers (`#F06522`, `#FF0101`, `#7DCDCB`, `#EAD51B`, `#EE00AE`, `#C600EE`) reserved strictly for decorative stripes/offsets (never semantic error states).
+  - **Typography & Tagline:** `Anton` (Display) + `Montserrat` (`400`–`800` Sans), aligned exclusively to `"The unit behind your brand."` across Hero, footer, metadata, and OpenGraph cards.
+  - **Logos:** Transparent `tcu-logo-dark.png` on sticky white Navbar, mobile drawer, and loader; transparent `tcu-logo-light.png` on the `#00112C` Footer. App icons (`favicon.ico`, `icon.png`, `apple-icon.png`) are generated from the official square emblem.
 
 ### Missing Legacy `index.html`
 - **Observation:** The legacy 960-line `index.html` referenced in the PRD was not present in the workspace (`d:\Projects\TCU`).
-- **Resolution:** Reconstructed section parity, route structure, hash-redirect mappings (`/#about` → `/about`, `/#services` → `/services`, etc.), and content architecture from the detailed audit and requirements in `doc/TCU Website Update PRD.md` plus facts in `brand-info/`.
+- **Resolution:** Reconstructed section parity, route structure, hash-redirect mappings (`/#about` → `/about`, `/#services` → `/services`, etc.), and content architecture from `doc/TCU Website Update PRD.md`, `brand-info/`, and `D:\TCU\Brand kit`.
 
 ### Unfiltered TCU Scope
-- **Resolution:** Combined both PRD and `brand-info/04-divisions-and-roles.md` descriptions so `@unfiltered.tcu` reflects city culture & lifestyle as well as wedding/event content and creator collaborations.
+- **Resolution:** Combined both PRD and `brand-info/04-divisions-and-roles.md` descriptions so `@unfiltered.tcu` reflects city culture & lifestyle as well as wedding photography & event content and creator collaborations.
 
 ## 2. Open Questions & Decisions
 
-1. **Primary Domain (`SITE_URL` — Resolved):** Set to `https://thecreativeunit.in` in `content/site.ts`, `.env.example`, and production deployment docs.
-2. **Office Street Address & Map (Address Resolved; Hours/GBP Pending):** Updated `content/site.ts` and `JsonLd.tsx` to **The Creative Unit, 8th Floor Tridal Apartment, Naralibag, Chhatrapati Sambhajinagar, Maharashtra 431001**, with Google Maps embed & query pointing to Tridal Apartment, Naralibag. Studio opening hours and exact Google Business Profile short/share URL remain marked `// TODO(decision)` until GBP verification completes.
-3. **Hosting Platform (Cloudflare Workers Only):** Configured exclusively for Cloudflare Workers (`@opennextjs/cloudflare`, `wrangler.jsonc` with Worker name `tcu`, `open-next.config.ts`). Custom domains (`thecreativeunit.in`, `www.thecreativeunit.in`) are bound via Cloudflare Dashboard after clearing legacy DNS records.
-3. **Service List:** Kept the 8 core services from the PRD (`Digital Marketing`, `Performance Marketing`, `Creative & Graphic Design`, `Video & Content Production`, `AI-Powered Creativity`, `Influencer Marketing`, `Brand Management`, `Event & Wedding Content`). The internal 19-category pricing structure remains strictly off the public site.
-4. **First 6 Full Case Pages:** Selected 6 brands spanning distinct sectors with verified details in `brand-info/05-clients-and-cases.md`:
-   - `omara-furnishings` (Lifestyle & Retail — featured on Home with generated editorial photo)
-   - `rajdarbar-menswear` (Fashion & Apparel — featured on Home with generated editorial photo)
+1. **Primary Domain (`SITE_URL` — Resolved):** Set to `https://thecreativeunit.in` in `content/site.ts`, `.env.example`, and Cloudflare deployment docs.
+2. **Office Street Address & Map (Address Resolved; Hours/GBP Pending):** Updated `content/site.ts` and `JsonLd.tsx` to **The Creative Unit, 8th Floor Tridal Apartment, Naralibag, Chhatrapati Sambhajinagar, Maharashtra 431001**, with Google Maps embed & query pointing to Tridal Apartment, Naralibag. Studio opening hours and exact Google Business Profile share URL remain marked `// TODO(decision)` until GBP verification completes.
+3. **Hosting Platform (Cloudflare Workers Only):** Configured exclusively for Cloudflare Workers (`@opennextjs/cloudflare`, `wrangler.jsonc` with Worker name `tcu`, `open-next.config.ts`). Custom domains (`thecreativeunit.in`, `www.thecreativeunit.in`) are bound via Cloudflare Dashboard.
+4. **Services List (`Services 2026`):** Expanded to all **13 official services** from `TCU Services.pdf` (`01 Social Media Management` through `13 Event Management`), while preserving `/services/digital-marketing` resolution via `legacySlugs` so existing links/case references stay unbroken. Internal pricing rate cards remain strictly off the public site.
+5. **First 6 Full Case Pages:** Six featured brands spanning distinct sectors with verified details in `brand-info/05-clients-and-cases.md`:
+   - `omara-furnishings` (Lifestyle & Retail — featured on Home)
+   - `rajdarbar-menswear` (Fashion & Apparel — featured on Home)
+   - `tanwanis-kids-fun-zone` (Entertainment — featured on Home)
    - `sajan-sarita-millennium` (Fashion & Apparel)
    - `jaingiri-travels` (Travel & Experiences)
-   - `tanwanis-kids-fun-zone` (Entertainment)
    - `nexora-renewables` (Renewable Energy)
    *(Pending final client sign-off and real exported MP4/reel assets.)*
-5. **Showreels & Case Media Assets:** Added generated editorial `.jpg` visuals for the Agency Showreel (`agency-showreel-poster.jpg`), TCU AI Productions (`ai-productions-sambhajinagar.jpg`), About Studio (`studio-chhatrapati-sambhajinagar.jpg`), and all 6 featured case study covers (`omara-furnishings.jpg`, `rajdarbar-menswear.jpg`, `sajan-sarita-millennium.jpg`, `jaingiri-travels.jpg`, `tanwanis-kids-fun-zone.jpg`, `nexora-renewables.jpg`). Per-reel slots (`*-r1..r4.png`) use flat dark-editorial PNG cards until final client MP4 exports or YouTube links are supplied. Each `ReelPlayer` slot accepts `videoSrc` (muted viewport MP4 loop) or `youtubeId` (lightweight facade embed) via `content/`.
-6. **Team Section on `/about`:** Omitted individual team profiles per the PRD rule requiring explicit member consent, featuring `Shubham S. Toke, Founder & Head of Operations`.
-7. **Styling Choice:** Implemented Tailwind CSS v4 with centralized design tokens in `app/globals.css`.
-8. **n8n Webhook Header Name:** Server Actions post JSON payloads with the `x-webhook-secret` header when `N8N_WEBHOOK_SECRET` is configured.
+6. **Showreels & Light Editorial Media Assets:** Removed older unused assets (`unused-assets/`) and 19 dark placeholder PNG slot cards (`*-r1..r4.png`). Generated 9 daylight visuals via Higgsfield (`gpt_image_2_6`) for Hero (`studio-hero.jpg`), Agency Showreel (`agency-showreel-poster.jpg`), About Studio (`studio-chhatrapati-sambhajinagar.jpg`), and all 6 case covers (`omara-furnishings.jpg`, `rajdarbar-menswear.jpg`, `sajan-sarita-millennium.jpg`, `jaingiri-travels.jpg`, `tanwanis-kids-fun-zone.jpg`, `nexora-renewables.jpg`), plus kept `ai-productions-sambhajinagar.jpg` for `/divisions/ai-productions`. Pending case reel slots render natively in light-paper Brand Kit styling until MP4 exports or YouTube IDs are added.
+7. **Team Section on `/about`:** Omitted individual team profiles per the PRD rule requiring explicit member consent, featuring `Shubham S. Toke, Founder & Head of Operations`.
+8. **Styling Choice:** Implemented Tailwind CSS v4 with centralized Brand Kit design tokens in `app/globals.css`.
+9. **n8n Webhook Header Name:** Server Actions post JSON payloads with the `x-webhook-secret` header when `N8N_WEBHOOK_SECRET` is configured.

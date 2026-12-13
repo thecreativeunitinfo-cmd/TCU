@@ -77,7 +77,7 @@ Both Server Actions send a `POST` request with `Content-Type: application/json` 
   "name": "Aarav Deshmukh",
   "phone": "+91 98230 12345",
   "email": "aarav@example.com",
-  "service": "Performance Marketing",
+  "service": "Digital & Performance Marketing",
   "city": "Chhatrapati Sambhajinagar",
   "message": "Looking for monthly showroom reels and Meta lead generation.",
   "timestamp": "2026-12-06T09:49:40.295Z",
@@ -136,7 +136,7 @@ Dispatched centrally via [`lib/tracking.ts`](./lib/tracking.ts) and [`components
 1. **Phone & WhatsApp:** Use `+91 77097 75505` only. Never publish `+91 98505 11502`.
 2. **Clients:** Text names only — never add client logos.
 3. **No Public Pricing or Fabricated Proof:** Do not publish rate cards, packages, invented testimonials, statistics, or awards.
-4. **Visuals & Placeholders:** Generated editorial imagery lives in `public/images/` (JPGs for Hero/Showreel/Cases where generated; flat dark Swiss-editorial cards for remaining slots). Keep `AI visual by TCU` attribution on AI films and visuals.
+4. **Visuals & Placeholders:** Daylight editorial imagery generated via Higgsfield (`gpt_image_2_6`) lives in `public/images/` for Hero, Showreel, Studio, and Featured Case covers; pending reel slots render natively as light-paper Brand Kit `<SteppedStripes />` cards via `ReelPlayer`. Keep `AI visual by TCU` attribution on AI films and visuals.
 5. **Founder Attribution:** `Shubham S. Toke, Founder & Head of Operations`.
 
 ---
