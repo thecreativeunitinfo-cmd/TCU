@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Anton, Instrument_Serif, Manrope } from "next/font/google";
+import { Anton, Montserrat } from "next/font/google";
 import "./globals.css";
 import { SITE_URL, siteConfig } from "@/content/site";
 import { Nav } from "@/components/Nav";
@@ -17,17 +17,10 @@ const anton = Anton({
   display: "swap",
 });
 
-const manrope = Manrope({
+const montserrat = Montserrat({
+  weight: ["400", "500", "600", "700", "800"],
   subsets: ["latin"],
-  variable: "--font-manrope",
-  display: "swap",
-});
-
-const instrumentSerif = Instrument_Serif({
-  weight: "400",
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-  variable: "--font-instrument-serif",
+  variable: "--font-montserrat",
   display: "swap",
 });
 
@@ -37,7 +30,7 @@ export const metadata: Metadata = {
     default: `${siteConfig.name} — ${siteConfig.positioning}`,
     template: `%s | ${siteConfig.name}`,
   },
-  description: `${siteConfig.tagline} Creative, brand management, digital marketing, and production studio in Chhatrapati Sambhajinagar (Aurangabad), Pune, Mumbai, and Nashik.`,
+  description: `${siteConfig.tagline} Creative, brand management, digital marketing, and production agency in Chhatrapati Sambhajinagar (Aurangabad), Pune, Mumbai, and Nashik.`,
 };
 
 export default function RootLayout({
@@ -48,7 +41,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${anton.variable} ${manrope.variable} ${instrumentSerif.variable}`}
+      className={`${anton.variable} ${montserrat.variable}`}
     >
       <body className="min-h-screen bg-bg font-sans text-ink antialiased">
         <MotionProvider>

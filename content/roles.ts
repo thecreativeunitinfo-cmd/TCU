@@ -27,7 +27,7 @@ export const collaboratorRoles: CollaboratorRole[] = [
     title: "Micro-influencers",
     description:
       "High-trust neighbourhood creators in Chhatrapati Sambhajinagar, Pune, Mumbai, and Nashik driving local discovery.",
-    accentColor: "#FF0000",
+    accentColor: "#EE00AE",
   },
   {
     slug: "photographers",

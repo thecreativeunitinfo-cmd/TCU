@@ -10,14 +10,6 @@ export interface CreativeStep {
   description: string;
 }
 
-export interface HeroTile {
-  id: string;
-  src: string;
-  alt: string;
-  caption: string;
-  accentColor: string;
-}
-
 export interface Pillar {
   number: string;
   title: string;
@@ -31,12 +23,13 @@ export const siteConfig = {
   name: "The Creative Unit",
   shortName: "TCU",
   founded: "2026-01-01",
-  logoPath: "/assets/logo/tcu.png",
+  logoPath: "/assets/logo/tcu-logo-light.png",
+  logoDarkPath: "/assets/logo/tcu-logo-dark.png",
   logoAlt: "The Creative Unit (TCU) official logo",
   positioning: "Creative | Brand Management | Digital Marketing | Production",
-  tagline: "We don't just create content. We create brand experiences.",
+  tagline: "The unit behind your brand.",
   vision:
-    "To be a strategic growth partner for local retail and emerging businesses, not just a reel-making agency.",
+    "A strategic growth partner for local retail businesses, not just a reel-making agency.",
   founder: {
     name: "Shubham S. Toke",
     title: "Founder & Head of Operations",
@@ -123,57 +116,13 @@ export const siteConfig = {
     { label: "Contact", href: "/contact" },
   ] satisfies NavItem[],
   hero: {
-    eyebrow: "Chhatrapati Sambhajinagar (Aurangabad) · Pune · Mumbai · Nashik",
-    headlineLine1: "We don't just create content.",
-    headlineAccent: "We create brand experiences.",
+    eyebrow: "Chhatrapati Sambhajinagar · Pune · Mumbai · Nashik",
+    headlineLine1: "The unit behind",
+    headlineAccent: "your brand.",
     intro:
-      "The Creative Unit is an independent creative, brand management, digital marketing, and production studio partnering with retail, lifestyle, fashion, real estate, and hospitality brands across Maharashtra.",
+      "Strategy, content, marketing, and production handled by one team for retail and lifestyle brands across Maharashtra.",
     primaryCta: { label: "Start a project", href: "/contact" },
     secondaryCta: { label: "Explore our work", href: "/work" },
-    montage: [
-      {
-        id: "hero-1",
-        src: "/images/hero/visual-01.jpg",
-        alt: "Editorial studio product lighting study — AI visual by TCU",
-        caption: "AI visual by TCU",
-        accentColor: "#F06522",
-      },
-      {
-        id: "hero-2",
-        src: "/images/hero/visual-02.png",
-        alt: "Architectural campaign frame — AI visual by TCU",
-        caption: "AI visual by TCU",
-        accentColor: "#FF0000",
-      },
-      {
-        id: "hero-3",
-        src: "/images/hero/visual-03.png",
-        alt: "Fashion menswear silhouette composition — AI visual by TCU",
-        caption: "AI visual by TCU",
-        accentColor: "#7DCDCB",
-      },
-      {
-        id: "hero-4",
-        src: "/images/hero/visual-04.png",
-        alt: "Hospitality atmosphere frame — AI visual by TCU",
-        caption: "AI visual by TCU",
-        accentColor: "#EAD51B",
-      },
-      {
-        id: "hero-5",
-        src: "/images/hero/visual-05.png",
-        alt: "Chhatrapati Sambhajinagar heritage mood — AI visual by TCU",
-        caption: "AI visual by TCU",
-        accentColor: "#C600EE",
-      },
-      {
-        id: "hero-6",
-        src: "/images/hero/visual-06.png",
-        alt: "Clean energy conceptual frame — AI visual by TCU",
-        caption: "AI visual by TCU",
-        accentColor: "#002157",
-      },
-    ] satisfies HeroTile[],
   },
   showreel: {
     eyebrow: "Agency Showreel",
@@ -212,7 +161,7 @@ export const siteConfig = {
     {
       number: "04",
       title: "Amplify",
-      color: "#FF0000",
+      color: "#EE00AE",
       description:
         "Publish across Instagram, Facebook, and YouTube while running Meta and Google Ads plus local creator collaborations.",
     },
@@ -226,8 +175,8 @@ export const siteConfig = {
   ] satisfies CreativeStep[],
   about: {
     eyebrow: "About The Creative Unit",
-    headline: "A strategic growth partner, not just a reel-making agency.",
-    lead: "Founded in Chhatrapati Sambhajinagar (Aurangabad), The Creative Unit bridges brand strategy, studio-grade production, paid media, and AI experimentation for ambitious local and regional businesses.",
+    headline: "A strategic growth partner for local retail businesses, not just a reel-making agency.",
+    lead: "Founded on 1 January 2026 in Chhatrapati Sambhajinagar (Aurangabad), The Creative Unit brings strategy, content, marketing, and production together under one team for retail and lifestyle brands across Maharashtra.",
     philosophy: [
       "Most brands don't suffer from a shortage of posts—they suffer from disconnected content that looks identical to every competitor on the feed.",
       "We operate as an embedded creative and marketing unit. From scripting and shooting on your showroom floor to managing Instagram, Facebook, YouTube, Meta Ads, and Google Ads, every deliverable works as one cohesive brand experience.",

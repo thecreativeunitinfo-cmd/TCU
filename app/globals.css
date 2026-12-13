@@ -1,44 +1,55 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-bg: #070709;
-  --color-surface: #0e1016;
-  --color-surface-elevated: #141720;
-  --color-navy: #002157;
-  --color-ink: #f5f5f0;
-  --color-ink-muted: #b0b6c6;
-  --color-mist: #b8c2d9;
+  /* Core TCU Brand Kit Tokens */
+  --color-navy: #00112c;
+  --color-navy-deep: #000a1b;
+  --color-charcoal: #262626;
+  --color-lime: #b0fb24;
+  --color-blue: #0466d1;
+  --color-magenta: #ee00ae;
+  --color-muted: #555555;
 
+  /* UI Surface Scale */
+  --color-bg: #00112c;
+  --color-surface: #071936;
+  --color-surface-elevated: #0c2247;
+  --color-ink: #ffffff;
+  --color-ink-muted: #b7c6df;
+  --color-mist: #8fa6cc;
+
+  /* 6-Layer Logo Stack (decorative stripes & motifs only) */
   --color-stack-orange: #f06522;
-  --color-stack-red: #ff0000;
+  --color-stack-red: #ff0101;
   --color-stack-teal: #7dcdcb;
   --color-stack-yellow: #ead51b;
-  --color-stack-magenta: #c600ee;
+  --color-stack-magenta: #ee00ae;
+  --color-stack-purple: #c600ee;
 
-  --font-display: var(--font-anton), Impact, sans-serif;
-  --font-sans: var(--font-manrope), system-ui, sans-serif;
-  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  /* Brand Kit Typography: Anton + Montserrat */
+  --font-display: var(--font-anton), "Impact", sans-serif;
+  --font-sans: var(--font-montserrat), system-ui, sans-serif;
 }
 
 @layer base {
   html {
-    background-color: #070709;
-    color: #f5f5f0;
+    background-color: #00112c;
+    color: #ffffff;
     scroll-behavior: smooth;
   }
 
   body {
-    background-color: #070709;
-    color: #f5f5f0;
-    font-family: var(--font-manrope), system-ui, sans-serif;
+    background-color: #00112c;
+    color: #ffffff;
+    font-family: var(--font-montserrat), system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
   }
 
   ::selection {
-    background-color: #ead51b;
-    color: #000000;
+    background-color: #b0fb24;
+    color: #00112c;
   }
 
   a:focus-visible,
@@ -46,45 +57,60 @@
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid #ead51b;
+    outline: 2px solid #b0fb24;
     outline-offset: 2px;
   }
 }
 
 .font-display {
-  font-family: var(--font-anton), Impact, sans-serif;
-  letter-spacing: 0.01em;
+  font-family: var(--font-anton), "Impact", sans-serif;
+  letter-spacing: 0.015em;
 }
 
-.font-editorial {
-  font-family: var(--font-instrument-serif), Georgia, serif;
+.tcu-studio-glow {
+  background-image:
+    radial-gradient(ellipse 72% 55% at 50% 0%, rgba(4, 102, 209, 0.24), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 85% 25%, rgba(238, 0, 174, 0.08), transparent 70%);
 }
 
 .tcu-hairline {
   border-color: rgba(255, 255, 255, 0.14);
 }
 
+/* Signature Brand Kit offset layer shadows inspired by the "unit." stack */
 .tcu-stack-edge {
   box-shadow:
-    -3px 3px 0 0 #f06522,
-    -6px 6px 0 0 #ff0000,
-    -9px 9px 0 0 #7dcdcb,
-    -12px 12px 0 0 #ead51b,
-    -15px 15px 0 0 #c600ee;
+    -4px 4px 0 0 #f06522,
+    -8px 8px 0 0 #ff0101,
+    -12px 12px 0 0 #7dcdcb,
+    -16px 16px 0 0 #ead51b,
+    -20px 20px 0 0 #ee00ae,
+    -24px 24px 0 0 #c600ee;
 }
 
 .tcu-stack-subtle {
   box-shadow:
-    -2px 2px 0 0 #f06522,
-    -4px 4px 0 0 #7dcdcb,
-    -6px 6px 0 0 #c600ee;
+    -5px 5px 0 0 #7dcdcb,
+    -10px 10px 0 0 #0466d1;
+}
+
+.tcu-offset-magenta {
+  box-shadow:
+    -6px 6px 0 0 #ee00ae,
+    -12px 12px 0 0 #c600ee;
 }
 
 @media (max-width: 639px) {
   .tcu-stack-subtle {
     box-shadow:
-      -2px 2px 0 0 #f06522,
-      -4px 4px 0 0 #c600ee;
+      -3px 3px 0 0 #7dcdcb,
+      -6px 6px 0 0 #0466d1;
+  }
+
+  .tcu-offset-magenta {
+    box-shadow:
+      -4px 4px 0 0 #ee00ae,
+      -8px 8px 0 0 #c600ee;
   }
 }
 

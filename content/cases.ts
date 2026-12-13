@@ -311,7 +311,7 @@ export const cases: CaseStudy[] = [
     ],
     coverImage: "/images/cases/tanwanis-kids-fun-zone.jpg",
     coverAlt: "Tanwani's Kids Fun Zone campaign showcase visual",
-    accentColor: "#FF0000",
+    accentColor: "#EAD51B",
     instagramHandle: "@kidsfunzone22",
     instagramUrl: "https://www.instagram.com/kidsfunzone22/",
     featuredOnHome: true,
@@ -415,10 +415,18 @@ export const cases: CaseStudy[] = [
   },
 ];
 
+import { getServiceBySlug } from "@/content/services";
+
 export function getCaseBySlug(slug: string): CaseStudy | undefined {
   return cases.find((item) => item.slug === slug);
 }
 
 export function getCasesByService(serviceSlug: string): CaseStudy[] {
-  return cases.filter((item) => item.servicesDelivered.includes(serviceSlug));
+  const target = getServiceBySlug(serviceSlug);
+  const validSlugs = target
+    ? new Set([target.slug, ...(target.legacySlugs ?? [])])
+    : new Set([serviceSlug]);
+  return cases.filter((item) =>
+    item.servicesDelivered.some((delivered) => validSlugs.has(delivered))
+  );
 }
