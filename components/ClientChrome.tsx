@@ -1,11 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-
-const FirstVisitLoader = dynamic(
-  () => import("@/components/FirstVisitLoader").then((m) => m.FirstVisitLoader),
-  { ssr: false }
-);
+import { FirstVisitLoader } from "@/components/FirstVisitLoader";
 
 const WhatsAppFab = dynamic(
   () => import("@/components/WhatsAppFab").then((m) => m.WhatsAppFab),

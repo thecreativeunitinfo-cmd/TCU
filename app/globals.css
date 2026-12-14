@@ -4,18 +4,17 @@
   /* Core TCU Brand Kit Palette */
   --color-navy: #00112c;
   --color-navy-deep: #000b1e;
-  --color-charcoal: #262626;
   --color-lime: #b0fb24;
   --color-blue: #0466d1;
   --color-magenta: #ee00ae;
   --color-muted: #555555;
 
-  /* Light Theme Surface & Ink Scale (Brand Kit White Ground) */
+  /* Light Theme Surface & Ink Scale (Brand Kit White Ground + Navy Body Text) */
   --color-bg: #ffffff;
   --color-paper: #f4f7fb;
   --color-surface: #ffffff;
   --color-surface-elevated: #eef3fa;
-  --color-ink: #262626;
+  --color-ink: #00112c;
   --color-ink-muted: #555555;
   --color-mist: #475569;
 
@@ -35,14 +34,14 @@
 @layer base {
   html {
     background-color: #ffffff;
-    color: #262626;
+    color: #00112c;
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
   }
 
   body {
     background-color: #ffffff;
-    color: #262626;
+    color: #00112c;
     font-family: var(--font-montserrat), system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -91,8 +90,10 @@
     box-shadow: 0 2px 6px -2px rgba(0, 17, 44, 0.32);
   }
 
-  button:not(:disabled):hover svg:last-child:not(:first-child):not(.animate-spin),
-  a[href][class*="rounded-full"]:hover svg:last-child:not(:first-child):not(.animate-spin) {
+  button:not(:disabled):hover
+    svg:last-child:not(:first-child):not(.animate-spin),
+  a[href][class*="rounded-full"]:hover
+    svg:last-child:not(:first-child):not(.animate-spin) {
     transform: translate(2px, -2px);
   }
 
@@ -122,7 +123,9 @@
   }
 
   nav a[href] {
-    transition: color 160ms ease, transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition:
+      color 160ms ease,
+      transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   nav a[href]:active {
@@ -251,9 +254,60 @@
   contain-intrinsic-size: auto 560px;
 }
 
+@keyframes tcu-preloader-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes tcu-bar-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.tcu-preloader {
+  display: none;
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.tcu-loading .tcu-preloader {
+  display: flex;
+}
+
+.tcu-preloader-card {
+  animation: tcu-preloader-pop 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tcu-preloader-bar {
+  transform-origin: 0% 50%;
+  animation: tcu-bar-fill 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tcu-preloader.tcu-preloader-leaving {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .tcu-preloader {
+    display: none !important;
   }
 
   button:not(:disabled),

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Anton, Montserrat } from "next/font/google";
 import "./globals.css";
 import { SITE_URL, siteConfig } from "@/content/site";
@@ -22,6 +22,14 @@ const montserrat = Montserrat({
   display: "swap",
 });
 
+const googleVerification =
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+
+export const viewport: Viewport = {
+  themeColor: "#00112c",
+  colorScheme: "light",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -33,7 +41,16 @@ export const metadata: Metadata = {
   creator: siteConfig.name,
   publisher: siteConfig.name,
   category: "Creative & Digital Marketing Agency",
+  referrer: "origin-when-cross-origin",
+  formatDetection: {
+    telephone: false,
+  },
+  ...(googleVerification
+    ? { verification: { google: googleVerification } }
+    : {}),
 };
+
+const FIRST_VISIT_PRELOAD_SCRIPT = `(function(){try{if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;if(sessionStorage.getItem("tcu_first_visit_seen"))return;sessionStorage.setItem("tcu_first_visit_seen","1");var d=document.documentElement;d.classList.add("tcu-loading");window.setTimeout(function(){d.classList.remove("tcu-loading")},2200);}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -43,8 +60,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${anton.variable} ${montserrat.variable}`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{ __html: FIRST_VISIT_PRELOAD_SCRIPT }}
+        />
+      </head>
       <body className="min-h-screen bg-bg font-sans text-ink antialiased">
         <MotionProvider>
           <a

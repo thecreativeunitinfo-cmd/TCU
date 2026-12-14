@@ -38,9 +38,9 @@ export function Footer() {
               {siteConfig.tagline}
             </p>
             <p className="max-w-md text-sm leading-relaxed text-white/75">
-              Serving brands across{" "}
-              {siteConfig.contact.citiesServed.join(", ")} from our studio in{" "}
-              {siteConfig.contact.officeCity} ({siteConfig.contact.officeLegacyCity}).
+              Serving brands across {siteConfig.contact.citiesServed.join(", ")}{" "}
+              from our studio in {siteConfig.contact.officeCity} (
+              {siteConfig.contact.officeLegacyCity}).
             </p>
           </div>
 
@@ -50,20 +50,21 @@ export function Footer() {
                 Navigation
               </h2>
               <ul className="space-y-2.5 text-sm text-white/80">
-                <li>
-                  <Link href="/" className="transition hover:text-lime">
-                    Home
-                  </Link>
-                </li>
                 {siteConfig.nav.map((item) => (
                   <li key={item.href}>
-                    <Link href={item.href} className="transition hover:text-lime">
+                    <Link
+                      href={item.href}
+                      className="transition hover:text-lime"
+                    >
                       {item.label}
                     </Link>
                   </li>
                 ))}
                 <li>
-                  <Link href="/divisions/ai-productions" className="transition hover:text-lime">
+                  <Link
+                    href="/divisions/ai-productions"
+                    className="transition hover:text-lime"
+                  >
                     TCU AI Productions
                   </Link>
                 </li>
@@ -150,7 +151,9 @@ export function Footer() {
                 </li>
                 <li>
                   <TrackedLink
-                    href={buildWhatsAppUrl("Hi TCU team, I would like to connect.")}
+                    href={buildWhatsAppUrl(
+                      "Hi TCU team, I would like to connect."
+                    )}
                     target="_blank"
                     rel="noopener noreferrer"
                     eventParams={{ location: "footer" }}

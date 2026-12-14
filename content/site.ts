@@ -16,7 +16,8 @@ export interface Pillar {
   description: string;
 }
 
-const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://thecreativeunit.in";
+const rawSiteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://thecreativeunit.in";
 export const SITE_URL = rawSiteUrl.replace(/\/+$/, "");
 
 export const siteConfig = {
@@ -53,7 +54,8 @@ export const siteConfig = {
     email: "thecreativeunit.info@gmail.com",
     emailHref: "mailto:thecreativeunit.info@gmail.com",
     officeAddress:
-      "The Creative Unit, 8th Floor Tridal Apartment, Naralibag, Chhatrapati Sambhajinagar, Maharashtra 431001",
+      "The Creative Unit, 11, A Wing, Tridal Apartment, Naralibag, Chhatrapati Sambhajinagar, Maharashtra 431001",
+    officeStreetAddress: "11, A Wing, Tridal Apartment, Naralibag",
     officeCity: "Chhatrapati Sambhajinagar",
     officeLegacyCity: "Aurangabad",
     officeRegion: "Maharashtra",
@@ -65,12 +67,7 @@ export const siteConfig = {
       "https://www.google.com/maps/search/?api=1&query=Tridal+Apartment,+Naralibag,+Chhatrapati+Sambhajinagar,+Maharashtra+431001",
     mapEmbedUrl:
       "https://www.google.com/maps?q=Tridal+Apartment,+Naralibag,+Chhatrapati+Sambhajinagar,+Maharashtra+431001&output=embed",
-    citiesServed: [
-      "Chhatrapati Sambhajinagar",
-      "Pune",
-      "Mumbai",
-      "Nashik",
-    ],
+    citiesServed: ["Chhatrapati Sambhajinagar", "Pune", "Mumbai", "Nashik"],
     localSeoAreas: [
       "Chhatrapati Sambhajinagar",
       "Aurangabad",
@@ -107,6 +104,7 @@ export const siteConfig = {
     },
   },
   nav: [
+    { label: "Home", href: "/" },
     { label: "About", href: "/about" },
     { label: "Services", href: "/services" },
     { label: "Work", href: "/work" },
@@ -179,7 +177,8 @@ export const siteConfig = {
   ] satisfies CreativeStep[],
   about: {
     eyebrow: "About The Creative Unit",
-    headline: "A strategic growth partner for local retail businesses, not just a reel-making agency.",
+    headline:
+      "A strategic growth partner for local retail businesses, not just a reel-making agency.",
     lead: "Founded on 1 January 2026 in Chhatrapati Sambhajinagar (Aurangabad), The Creative Unit brings strategy, content, marketing, and production together under one team for retail and lifestyle brands across Maharashtra.",
     philosophy: [
       "Most brands don't suffer from a shortage of posts—they suffer from disconnected content that looks identical to every competitor on the feed.",

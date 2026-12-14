@@ -2,10 +2,8 @@
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "motion/react";
 import { siteConfig } from "@/content/site";
 
-const STORAGE_KEY = "tcu_first_visit_seen";
 const SPECTRUM = [
   "#F06522",
   "#FF0101",
@@ -15,77 +13,71 @@ const SPECTRUM = [
   "#C600EE",
 ] as const;
 
+const TOTAL_INTRO_MS = 720;
+const EXIT_DURATION_MS = 260;
+
 export function FirstVisitLoader() {
-  const [visible, setVisible] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  const [done, setDone] = useState(false);
 
   useEffect(() => {
-    try {
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduced || sessionStorage.getItem(STORAGE_KEY)) return;
-
-      sessionStorage.setItem(STORAGE_KEY, "1");
-      const showFrame = window.requestAnimationFrame(() => {
-        setVisible(true);
-      });
-      const hideTimer = window.setTimeout(() => {
-        setVisible(false);
-      }, 1150);
-
-      return () => {
-        window.cancelAnimationFrame(showFrame);
-        window.clearTimeout(hideTimer);
-      };
-    } catch {
-      return;
+    const root = document.documentElement;
+    if (!root.classList.contains("tcu-loading")) {
+      const clearTimer = window.setTimeout(() => setDone(true), 0);
+      return () => window.clearTimeout(clearTimer);
     }
+
+    const elapsed = typeof performance !== "undefined" ? performance.now() : 0;
+    const holdRemaining = Math.max(0, TOTAL_INTRO_MS - elapsed);
+
+    let unmountTimer = 0;
+    const leaveTimer = window.setTimeout(() => {
+      setLeaving(true);
+      unmountTimer = window.setTimeout(() => {
+        root.classList.remove("tcu-loading");
+        setDone(true);
+      }, EXIT_DURATION_MS);
+    }, holdRemaining);
+
+    return () => {
+      window.clearTimeout(leaveTimer);
+      if (unmountTimer) window.clearTimeout(unmountTimer);
+    };
   }, []);
 
+  if (done) return null;
+
   return (
-    <AnimatePresence>
-      {visible ? (
-        <motion.div
-          key="tcu-first-visit-loader"
-          aria-hidden="true"
-          initial={{ opacity: 1 }}
-          exit={{ opacity: 0, y: -12 }}
-          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="pointer-events-none fixed inset-0 z-50 flex flex-col items-center justify-center bg-white px-6"
-        >
-          <motion.div
-            initial={{ scale: 0.94, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
-            className="space-y-5 text-center"
-          >
-            <Image
-              src={siteConfig.logoDarkPath}
-              alt=""
-              width={220}
-              height={60}
-              className="mx-auto h-12 w-auto"
-              priority
+    <div
+      aria-hidden="true"
+      className={`tcu-preloader pointer-events-none fixed inset-0 z-50 flex-col items-center justify-center bg-white px-6 ${
+        leaving ? "tcu-preloader-leaving" : ""
+      }`}
+    >
+      <div className="tcu-preloader-card space-y-5 text-center">
+        <Image
+          src={siteConfig.logoDarkPath}
+          alt=""
+          width={220}
+          height={60}
+          className="mx-auto h-12 w-auto"
+        />
+        <div className="mx-auto grid h-1.5 w-56 grid-cols-6 overflow-hidden rounded-full bg-paper">
+          {SPECTRUM.map((color, idx) => (
+            <div
+              key={color}
+              className="tcu-preloader-bar"
+              style={{
+                backgroundColor: color,
+                animationDelay: `${40 + idx * 45}ms`,
+              }}
             />
-            <div className="mx-auto grid h-1.5 w-56 grid-cols-6 overflow-hidden rounded-full bg-paper">
-              {SPECTRUM.map((color, idx) => (
-                <motion.div
-                  key={color}
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: 1 }}
-                  transition={{
-                    duration: 0.3,
-                    delay: 0.06 + idx * 0.05,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  style={{ backgroundColor: color, transformOrigin: "0% 50%" }}
-                />
-              ))}
-            </div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-blue">
-              {siteConfig.tagline}
-            </p>
-          </motion.div>
-        </motion.div>
-      ) : null}
-    </AnimatePresence>
+          ))}
+        </div>
+        <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-blue">
+          {siteConfig.tagline}
+        </p>
+      </div>
+    </div>
   );
 }

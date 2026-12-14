@@ -46,24 +46,31 @@ export function Nav() {
 
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-4 lg:flex xl:gap-6"
+            className="hidden items-center gap-3.5 lg:flex xl:gap-5"
           >
             {siteConfig.nav.map((item) => {
               const active =
-                pathname === item.href || pathname.startsWith(`${item.href}/`);
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname === item.href ||
+                    pathname.startsWith(`${item.href}/`);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   className={`relative whitespace-nowrap py-1 text-xs font-bold uppercase tracking-[0.12em] transition xl:tracking-[0.16em] ${
-                    active ? "text-blue" : "text-charcoal/80 hover:text-blue"
+                    active ? "text-blue" : "text-navy/80 hover:text-blue"
                   }`}
                 >
                   {item.label}
                   {active ? (
                     <motion.span
                       layoutId="nav-active-underline"
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 380,
+                        damping: 32,
+                      }}
                       aria-hidden="true"
                       className="absolute right-0 -bottom-0.5 left-0 h-[2px] rounded-full bg-blue"
                     />
