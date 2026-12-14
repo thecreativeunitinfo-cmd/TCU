@@ -1,14 +1,11 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Film } from "lucide-react";
-import {
-  SITE_URL,
-  siteConfig,
-} from "@/content/site";
+import { siteConfig } from "@/content/site";
 import {
   buildBreadcrumbSchema,
   buildPageMetadata,
-  canonicalForPath,
+  buildVideoObjectSchema,
 } from "@/lib/seo";
 import { aiProductionsDetail } from "@/content/divisions";
 import { ReelPlayer } from "@/components/ReelPlayer";
@@ -17,7 +14,7 @@ import { PageJsonLd } from "@/components/PageJsonLd";
 export const metadata = buildPageMetadata({
   title: "TCU AI Productions — AI Brand Films & Speculative Ad Studio",
   description:
-    "TCU AI Productions builds AI brand films, commercial ad concepts, and bespoke AI visuals—featuring our 45-second Marathi historical film on Chhatrapati Sambhajinagar crafted with Higgsfield.",
+    "TCU AI Productions builds AI brand films, commercial ad concepts, and bespoke AI visuals, featuring our 45-second Marathi film on Sambhajinagar.",
   path: "/divisions/ai-productions",
   keywords: [
     "TCU AI Productions",
@@ -30,16 +27,14 @@ export const metadata = buildPageMetadata({
 });
 
 export default function AiProductionsPage() {
-  const aiFilmSchema = {
-    "@type": "VideoObject",
+  const aiFilmSchema = buildVideoObjectSchema({
     name: aiProductionsDetail.showreel.title,
     description: aiProductionsDetail.showreel.subtitle,
-    thumbnailUrl: `${SITE_URL}${aiProductionsDetail.showreel.posterSrc}`,
+    thumbnailPath: aiProductionsDetail.showreel.posterSrc,
+    path: "/divisions/ai-productions",
     duration: "PT45S",
     inLanguage: "mr",
-    creator: { "@id": `${SITE_URL}/#organization` },
-    url: canonicalForPath("/divisions/ai-productions"),
-  };
+  });
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">

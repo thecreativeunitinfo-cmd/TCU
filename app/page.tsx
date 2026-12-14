@@ -2,7 +2,13 @@ import React from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
+import {
+  buildBreadcrumbSchema,
+  buildPageMetadata,
+  buildServicesItemListSchema,
+  buildVideoObjectSchema,
+  buildWebPageSchema,
+} from "@/lib/seo";
 import { siteConfig } from "@/content/site";
 import { services } from "@/content/services";
 import { cases } from "@/content/cases";
@@ -24,24 +30,22 @@ const ReelPlayer = dynamic(
   }
 );
 
-const ServiceRow = dynamic(
-  () => import("@/components/ServiceRow").then((m) => m.ServiceRow)
+const ServiceRow = dynamic(() =>
+  import("@/components/ServiceRow").then((m) => m.ServiceRow)
 );
 
-const SectorGrid = dynamic(
-  () => import("@/components/SectorGrid").then((m) => m.SectorGrid)
+const SectorGrid = dynamic(() =>
+  import("@/components/SectorGrid").then((m) => m.SectorGrid)
 );
 
-const CaseCard = dynamic(
-  () => import("@/components/CaseCard").then((m) => m.CaseCard)
+const CaseCard = dynamic(() =>
+  import("@/components/CaseCard").then((m) => m.CaseCard)
 );
 
-const Steps = dynamic(
-  () => import("@/components/Steps").then((m) => m.Steps)
-);
+const Steps = dynamic(() => import("@/components/Steps").then((m) => m.Steps));
 
-const DivisionCard = dynamic(
-  () => import("@/components/DivisionCard").then((m) => m.DivisionCard)
+const DivisionCard = dynamic(() =>
+  import("@/components/DivisionCard").then((m) => m.DivisionCard)
 );
 
 export const metadata = buildPageMetadata({
@@ -63,12 +67,33 @@ export default function HomePage() {
   return (
     <>
       <PageJsonLd
-        data={buildBreadcrumbSchema([{ name: "Home", path: "/" }])}
+        data={[
+          buildBreadcrumbSchema([{ name: "Home", path: "/" }]),
+          buildWebPageSchema({
+            name: `${siteConfig.name} — ${siteConfig.positioning}`,
+            description: `${siteConfig.tagline} Creative, brand management, digital marketing, and production agency in Chhatrapati Sambhajinagar, Pune, Mumbai, and Nashik.`,
+            path: "/",
+          }),
+          buildVideoObjectSchema({
+            name: siteConfig.showreel.title,
+            description: siteConfig.showreel.description,
+            thumbnailPath: siteConfig.showreel.posterSrc,
+            contentPath: siteConfig.showreel.videoSrc,
+            path: "/",
+          }),
+          buildServicesItemListSchema(
+            services.map((s, idx) => ({
+              name: s.title,
+              slug: s.slug,
+              position: idx + 1,
+            }))
+          ),
+        ]}
       />
       <HashRedirect />
       <Hero />
 
-      {/* 01 · Agency Showreel */}
+      {/* Agency Showreel */}
       <section
         id="agency-showreel"
         className="tcu-lazy-section scroll-mt-24 border-b border-navy/12 bg-paper py-12 sm:py-16 lg:py-20"
@@ -78,7 +103,7 @@ export default function HomePage() {
             <div className="grid items-end gap-6 pb-8 lg:grid-cols-12">
               <div className="space-y-2.5 lg:col-span-7">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
-                  01 · {siteConfig.showreel.eyebrow}
+                  {siteConfig.showreel.eyebrow}
                 </p>
                 <h2 className="font-display text-3xl uppercase leading-none text-navy sm:text-4xl lg:text-5xl">
                   {siteConfig.showreel.title}
@@ -103,21 +128,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 02 · Services 2026 — 4-Column Cards + Custom Retainer Scope CTA */}
+      {/* Services 2026 — 4-Column Cards + Custom Retainer Scope CTA */}
       <section className="tcu-lazy-section border-b border-navy/12 bg-white py-12 sm:py-18 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="flex flex-col justify-between gap-5 pb-8 sm:flex-row sm:items-end">
               <div className="space-y-2.5">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
-                  02 · Services 2026
+                  Services 2026
                 </p>
                 <h2 className="font-display text-3xl uppercase leading-none text-navy sm:text-4xl lg:text-5xl">
                   Everything Your Brand Needs. One Unit.
                 </h2>
                 <p className="max-w-2xl text-sm leading-relaxed text-ink-muted">
-                  The unit behind your brand: strategy, content, marketing and production, handled
-                  by one team.
+                  The unit behind your brand: strategy, content, marketing and
+                  production, handled by one team.
                 </p>
               </div>
               <Link
@@ -150,8 +175,9 @@ export default function HomePage() {
                   Looking for an ongoing monthly unit?
                 </h3>
                 <p className="max-w-xl text-sm leading-relaxed text-white/75">
-                  We tailor monthly deliverables to your shoot frequency, channels, and campaign
-                  goals across Chhatrapati Sambhajinagar, Pune, Mumbai, and Nashik.
+                  We tailor monthly deliverables to your shoot frequency,
+                  channels, and campaign goals across Chhatrapati Sambhajinagar,
+                  Pune, Mumbai, and Nashik.
                 </p>
               </div>
               <Link
@@ -166,14 +192,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 03 · Industries + Full-Bleed Name Marquee */}
+      {/* Industries + Full-Bleed Name Marquee */}
       <section className="tcu-lazy-section bg-white pt-12 pb-10 sm:pt-16 sm:pb-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div className="space-y-2">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
-                  03 · Industries
+                  Industries
                 </p>
                 <h2 className="font-display text-3xl uppercase leading-none text-navy sm:text-4xl lg:text-5xl">
                   Sectors We Partner With
@@ -195,14 +221,14 @@ export default function HomePage() {
 
       <NameMarquee />
 
-      {/* 04 · Selected Work */}
+      {/* Selected Work */}
       <section className="tcu-lazy-section border-b border-navy/12 bg-white py-12 sm:py-18 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div className="space-y-2">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
-                  04 · Selected Work
+                  Selected Work
                 </p>
                 <h2 className="font-display text-3xl uppercase leading-none text-navy sm:text-4xl lg:text-5xl">
                   Proof Across Categories
@@ -231,20 +257,22 @@ export default function HomePage() {
             </div>
 
             <p className="mt-3 flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-blue md:hidden">
-              <span>Swipe for {featuredCases[1]?.brandName ?? "more cases"}</span>
+              <span>
+                Swipe for {featuredCases[1]?.brandName ?? "more cases"}
+              </span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </p>
           </Reveal>
         </div>
       </section>
 
-      {/* 05 · How We Work */}
+      {/* How We Work */}
       <section className="tcu-lazy-section border-b border-navy/12 bg-paper py-12 sm:py-18 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="mb-8 space-y-2">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
-                05 · How We Work
+                How We Work
               </p>
               <h2 className="font-display text-3xl uppercase leading-none text-navy sm:text-4xl lg:text-5xl">
                 Five Steps From Brief To Retention
@@ -256,14 +284,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 06 · Creative Divisions — 4-Column Visual Grid */}
+      {/* Creative Divisions — 4-Column Visual Grid */}
       <section className="tcu-lazy-section border-b border-navy/12 bg-white py-12 sm:py-18 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div className="space-y-2">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
-                  06 · Creative Divisions
+                  Creative Divisions
                 </p>
                 <h2 className="font-display text-3xl uppercase leading-none text-navy sm:text-4xl lg:text-5xl">
                   Four Lenses Inside One Unit
@@ -300,7 +328,8 @@ export default function HomePage() {
               Collaborator Network
             </p>
             <h2 className="font-display text-3xl uppercase leading-tight text-navy sm:text-4xl">
-              Creators, Cinematographers, Editors, Designers &amp; Developers — Join The Unit.
+              Creators, Cinematographers, Editors, Designers &amp; Developers —
+              Join The Unit.
             </h2>
             <p className="text-sm leading-relaxed text-ink-muted sm:text-base">
               Work with our crew on shoots and digital campaigns across{" "}

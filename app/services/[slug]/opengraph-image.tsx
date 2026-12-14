@@ -1,8 +1,12 @@
 import { renderTcuOgImage, OG_SIZE } from "@/lib/og";
-import { getServiceBySlug } from "@/content/services";
+import { getAllServiceSlugParams, getServiceBySlug } from "@/content/services";
 
 export const size = OG_SIZE;
 export const contentType = "image/png";
+
+export function generateStaticParams() {
+  return getAllServiceSlugParams();
+}
 
 export default async function OpenGraphImage({
   params,

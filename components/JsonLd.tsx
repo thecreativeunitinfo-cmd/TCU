@@ -6,7 +6,7 @@ export function JsonLd() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "LocalBusiness",
+        "@type": ["LocalBusiness", "ProfessionalService"],
         "@id": `${SITE_URL}/#organization`,
         name: siteConfig.name,
         alternateName: siteConfig.shortName,
@@ -17,6 +17,7 @@ export function JsonLd() {
         image: `${SITE_URL}${siteConfig.hero.heroImageSrc}`,
         telephone: siteConfig.contact.phoneDisplay,
         email: siteConfig.contact.email,
+        hasMap: siteConfig.contact.googleBusinessProfileUrl,
         founder: {
           "@type": "Person",
           name: siteConfig.founder.name,
@@ -24,11 +25,19 @@ export function JsonLd() {
         },
         address: {
           "@type": "PostalAddress",
-          streetAddress: siteConfig.contact.officeAddress,
+          streetAddress: siteConfig.contact.officeStreetAddress,
           addressLocality: siteConfig.contact.officeCity,
           addressRegion: siteConfig.contact.officeRegion,
           postalCode: siteConfig.contact.officePostalCode,
           addressCountry: "IN",
+        },
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: siteConfig.contact.phoneDisplay,
+          email: siteConfig.contact.email,
+          contactType: "customer service",
+          areaServed: "IN",
+          availableLanguage: ["English", "Hindi", "Marathi"],
         },
         areaServed: siteConfig.contact.localSeoAreas.map((city) => ({
           "@type": "City",

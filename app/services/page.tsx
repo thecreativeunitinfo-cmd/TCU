@@ -28,14 +28,12 @@ const ServicesExplorer = dynamic(
   }
 );
 
-const Steps = dynamic(
-  () => import("@/components/Steps").then((m) => m.Steps)
-);
+const Steps = dynamic(() => import("@/components/Steps").then((m) => m.Steps));
 
 export const metadata = buildPageMetadata({
   title: "Services 2026 — 13 Brand, Content & Performance Capabilities",
   description:
-    "Explore all 13 capabilities by The Creative Unit: Social Media Management, Brand Growth Consultancy, Performance Marketing, SEO & Meta SEO Boosting, Ad Commercials, Content Production, AI Films, Graphic Design, UI Design, Web Development, Wedding Photography, Influencer & Event Management.",
+    "All 13 Services 2026 by The Creative Unit: social media, brand strategy, Meta & Google Ads, SEO, ad films, AI films, design, web dev & events.",
   path: "/services",
   keywords: services.map((s) => s.title),
   ogImagePath: "/services/opengraph-image",
@@ -72,8 +70,8 @@ export default function ServicesPage() {
                 Everything Your Brand Needs. One Unit.
               </h1>
               <p className="text-base leading-relaxed text-ink-muted sm:text-lg">
-                The unit behind your brand: strategy, content, marketing, UI &amp; web, and
-                production handled by one team across{" "}
+                The unit behind your brand: strategy, content, marketing, UI
+                &amp; web, and production handled by one team across{" "}
                 {siteConfig.contact.citiesServed.join(", ")}.
               </p>
             </header>
@@ -143,9 +141,9 @@ export default function ServicesPage() {
                 Looking for an ongoing monthly unit?
               </h2>
               <p className="text-sm leading-relaxed text-white/80 sm:text-base">
-                We align strategy, shoot days, design, and performance ads into one custom
-                monthly scope—never cookie-cutter templates. Quotations go to each brand
-                directly.
+                We align strategy, shoot days, design, and performance ads into
+                one custom monthly scope—never cookie-cutter templates.
+                Quotations go to each brand directly.
               </p>
             </div>
             <Link

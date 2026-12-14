@@ -41,7 +41,9 @@ export function buildPageMetadata({
     path === "/"
       ? `${siteConfig.name} — ${siteConfig.positioning}`
       : `${title} | ${siteConfig.name}`;
-  const mergedKeywords = Array.from(new Set([...keywords, ...CORE_SEO_KEYWORDS]));
+  const mergedKeywords = Array.from(
+    new Set([...keywords, ...CORE_SEO_KEYWORDS])
+  );
   const imageAlt = ogImageAlt ?? `${title} — ${siteConfig.name}`;
 
   return {
@@ -226,5 +228,36 @@ export function buildServicesItemListSchema(
       name: item.name,
       url: canonicalForPath(`/services/${item.slug}`),
     })),
+  };
+}
+
+export function buildVideoObjectSchema({
+  name,
+  description,
+  thumbnailPath,
+  contentPath,
+  path,
+  duration,
+  inLanguage = "en",
+}: {
+  name: string;
+  description: string;
+  thumbnailPath: string;
+  contentPath?: string | null;
+  path: string;
+  duration?: string;
+  inLanguage?: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name,
+    description,
+    thumbnailUrl: `${SITE_URL}${thumbnailPath}`,
+    ...(contentPath ? { contentUrl: `${SITE_URL}${contentPath}` } : {}),
+    ...(duration ? { duration } : {}),
+    inLanguage,
+    creator: { "@id": `${SITE_URL}/#organization` },
+    url: canonicalForPath(path),
   };
 }

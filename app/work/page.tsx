@@ -6,8 +6,7 @@ import {
   buildPageMetadata,
   buildWebPageSchema,
 } from "@/lib/seo";
-import { siteConfig } from "@/content/site";
-import { brands, getSectorsFromBrands } from "@/content/brands";
+import { brands } from "@/content/brands";
 import { cases } from "@/content/cases";
 import { getServiceBySlug } from "@/content/services";
 import { CaseCard } from "@/components/CaseCard";
@@ -16,7 +15,7 @@ import { PageJsonLd } from "@/components/PageJsonLd";
 export const metadata = buildPageMetadata({
   title: "Selected Work & Client Case Studies",
   description:
-    "Explore brand case studies and retainer work across Lifestyle & Retail, Fashion & Apparel, Entertainment, Real Estate, Travel, Renewable Energy, Healthcare, Education, and Food & Hospitality.",
+    "Browse featured brand case studies and retail retainers by The Creative Unit across Chhatrapati Sambhajinagar, Pune, Mumbai, and Nashik.",
   path: "/work",
   keywords: [
     "OMARA Furnishings campaign",
@@ -39,7 +38,6 @@ const STACK_COLORS = [
 ];
 
 export default function WorkPage() {
-  const sectorCount = getSectorsFromBrands().length;
   const retainerProfiles = brands.filter((b) => !b.hasFullCase);
 
   return (
@@ -72,8 +70,9 @@ export default function WorkPage() {
                 Work That Builds Real Showroom &amp; Digital Recall.
               </h1>
               <p className="text-base leading-relaxed text-ink-muted sm:text-lg">
-                Deep-dive production case studies and ongoing creative retainers across
-                Maharashtra—every brand entry reflects real collaborations with our studio.
+                Deep-dive production case studies and ongoing creative retainers
+                across Maharashtra—every brand entry reflects real
+                collaborations with our studio.
               </p>
             </header>
 
@@ -94,53 +93,19 @@ export default function WorkPage() {
               </Link>
             </div>
           </div>
-
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-            <div className="rounded-[14px] border-[1.5px] border-navy/15 bg-paper px-4 py-4">
-              <p className="font-display text-3xl text-blue">{brands.length}</p>
-              <p className="mt-1 text-xs font-bold uppercase tracking-[0.14em] text-navy">
-                Brand Partners
-              </p>
-            </div>
-            <div className="rounded-[14px] border-[1.5px] border-navy/15 bg-paper px-4 py-4">
-              <p className="font-display text-3xl text-blue">{cases.length}</p>
-              <p className="mt-1 text-xs font-bold uppercase tracking-[0.14em] text-navy">
-                Full Case Studies
-              </p>
-            </div>
-            <div className="rounded-[14px] border-[1.5px] border-navy/15 bg-paper px-4 py-4">
-              <p className="font-display text-3xl text-blue">{sectorCount}</p>
-              <p className="mt-1 text-xs font-bold uppercase tracking-[0.14em] text-navy">
-                Industry Sectors
-              </p>
-            </div>
-            <div className="rounded-[14px] border-[1.5px] border-navy/15 bg-paper px-4 py-4">
-              <p className="font-display text-3xl text-blue">
-                {siteConfig.contact.citiesServed.length}
-              </p>
-              <p className="mt-1 text-xs font-bold uppercase tracking-[0.14em] text-navy">
-                Cities Served
-              </p>
-            </div>
-          </div>
         </div>
       </section>
 
       {/* Featured Case Studies */}
       <section className="border-b border-navy/12 bg-paper py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 flex items-baseline justify-between border-b border-navy/12 pb-3">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
-                Full Documentation
-              </p>
-              <h2 className="mt-1 font-display text-2xl uppercase tracking-wide text-navy sm:text-3xl">
-                Featured Case Studies
-              </h2>
-            </div>
-            <span className="font-mono text-xs font-semibold text-blue">
-              {cases.length} cases
-            </span>
+          <div className="mb-8 border-b border-navy/12 pb-3">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
+              Full Documentation
+            </p>
+            <h2 className="mt-1 font-display text-2xl uppercase tracking-wide text-navy sm:text-3xl">
+              Featured Case Studies
+            </h2>
           </div>
 
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -159,18 +124,13 @@ export default function WorkPage() {
       {/* Brand Retainer Profiles */}
       <section className="tcu-lazy-section border-b border-navy/12 bg-white py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-8 flex items-baseline justify-between border-b border-navy/12 pb-3">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
-                Active Collaborations
-              </p>
-              <h2 className="mt-1 font-display text-2xl uppercase tracking-wide text-navy sm:text-3xl">
-                Brand Retainer Profiles
-              </h2>
-            </div>
-            <span className="font-mono text-xs font-semibold text-blue">
-              {retainerProfiles.length} brands
-            </span>
+          <div className="mb-8 border-b border-navy/12 pb-3">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
+              Active Collaborations
+            </p>
+            <h2 className="mt-1 font-display text-2xl uppercase tracking-wide text-navy sm:text-3xl">
+              Brand Retainer Profiles
+            </h2>
           </div>
 
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -204,7 +164,7 @@ export default function WorkPage() {
                           return (
                             <span
                               key={svcSlug}
-                              className="rounded-full border border-navy/12 bg-paper px-2.5 py-0.5 text-[11px] font-semibold text-charcoal"
+                              className="rounded-full border border-navy/12 bg-paper px-2.5 py-0.5 text-[11px] font-semibold text-navy"
                             >
                               {svc ? svc.title : svcSlug}
                             </span>
@@ -223,7 +183,10 @@ export default function WorkPage() {
                         className="inline-flex items-center gap-1.5 font-mono font-bold text-navy transition hover:text-blue"
                       >
                         {brand.instagramHandle}
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        <ArrowUpRight
+                          className="h-3.5 w-3.5"
+                          aria-hidden="true"
+                        />
                       </a>
                     ) : (
                       <span className="font-mono text-ink-muted">
@@ -236,7 +199,10 @@ export default function WorkPage() {
                       className="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-blue transition hover:text-navy"
                     >
                       Enquire
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      <ArrowUpRight
+                        className="h-3.5 w-3.5"
+                        aria-hidden="true"
+                      />
                     </Link>
                   </div>
                 </article>
@@ -257,8 +223,8 @@ export default function WorkPage() {
               Want a repeatable content &amp; growth unit for your category?
             </h2>
             <p className="text-sm leading-relaxed text-white/80 sm:text-base">
-              Share your launch timeline or monthly retainer goals and we will reply with a
-              tailored studio plan.
+              Share your launch timeline or monthly retainer goals and we will
+              reply with a tailored studio plan.
             </p>
           </div>
           <Link

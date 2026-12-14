@@ -103,7 +103,9 @@ export default async function CasePage({ params }: CasePageProps) {
             <span className="rounded-full bg-navy px-3.5 py-1 font-bold uppercase tracking-[0.16em] text-lime">
               {item.sector}
             </span>
-            <span className="font-mono text-ink-muted">{item.instagramHandle}</span>
+            <span className="font-mono text-ink-muted">
+              {item.instagramHandle}
+            </span>
           </div>
 
           <h1 className="font-display text-4xl uppercase leading-[0.96] text-navy sm:text-5xl lg:text-6xl">
@@ -114,7 +116,9 @@ export default async function CasePage({ params }: CasePageProps) {
             {item.headline}
           </p>
 
-          <p className="text-base leading-relaxed text-ink-muted">{item.summary}</p>
+          <p className="text-base leading-relaxed text-ink-muted">
+            {item.summary}
+          </p>
 
           <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:gap-4">
             <a
@@ -184,7 +188,7 @@ export default async function CasePage({ params }: CasePageProps) {
             {item.approach.map((point, index) => (
               <li
                 key={point}
-                className="flex items-start gap-4 rounded-[12px] border-[1.5px] border-navy/12 bg-paper p-4 text-sm text-charcoal"
+                className="flex items-start gap-4 rounded-[12px] border-[1.5px] border-navy/12 bg-paper p-4 text-sm text-navy"
               >
                 <span className="font-display text-lg font-normal text-blue">
                   0{index + 1}
@@ -227,7 +231,9 @@ export default async function CasePage({ params }: CasePageProps) {
               posterAlt={reel.posterAlt}
               videoSrc={reel.videoSrc}
               aspect={reel.aspect}
-              badge={reel.isPlaceholder ? `${reel.format} · Slot Ready` : reel.format}
+              badge={
+                reel.isPlaceholder ? `${reel.format} · Slot Ready` : reel.format
+              }
               caption={reel.caption}
             />
           ))}

@@ -8,7 +8,7 @@ import {
   buildPageMetadata,
   buildServiceSchema,
 } from "@/lib/seo";
-import { getServiceBySlug, services } from "@/content/services";
+import { getAllServiceSlugParams, getServiceBySlug } from "@/content/services";
 import { getCasesByService } from "@/content/cases";
 import { CaseCard } from "@/components/CaseCard";
 import { PageJsonLd } from "@/components/PageJsonLd";
@@ -17,15 +17,8 @@ interface ServiceDetailProps {
   params: Promise<{ slug: string }>;
 }
 
-export async function generateStaticParams() {
-  const params: { slug: string }[] = [];
-  for (const service of services) {
-    params.push({ slug: service.slug });
-    for (const legacy of service.legacySlugs ?? []) {
-      params.push({ slug: legacy });
-    }
-  }
-  return params;
+export function generateStaticParams() {
+  return getAllServiceSlugParams();
 }
 
 export async function generateMetadata({
@@ -43,14 +36,17 @@ export async function generateMetadata({
   }
   return buildPageMetadata({
     title: `${service.title} — Services 2026`,
-    description: `${service.shortDescription} Offered by The Creative Unit in Chhatrapati Sambhajinagar (Aurangabad), Pune, Mumbai, and Nashik.`,
+    description: `${service.shortDescription} Offered by The Creative Unit in Chhatrapati Sambhajinagar, Pune, Mumbai, and Nashik.`,
     path: `/services/${service.slug}`,
     keywords: [service.title, ...service.subServices],
     ogImagePath: `/services/${service.slug}/opengraph-image`,
+    noIndex: slug !== service.slug,
   });
 }
 
-export default async function ServiceDetailPage({ params }: ServiceDetailProps) {
+export default async function ServiceDetailPage({
+  params,
+}: ServiceDetailProps) {
   const { slug } = await params;
   const service = getServiceBySlug(slug);
 
@@ -135,7 +131,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
             {service.subServices.map((item) => (
               <li
                 key={item}
-                className="flex items-start gap-3 rounded-[12px] border-[1.5px] border-navy/12 bg-paper p-4 text-sm text-charcoal"
+                className="flex items-start gap-3 rounded-[12px] border-[1.5px] border-navy/12 bg-paper p-4 text-sm text-navy"
               >
                 <Check className="mt-0.5 h-4 w-4 shrink-0 text-blue" />
                 <span>{item}</span>
@@ -152,7 +148,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
             {service.howWeDeliver.map((step, index) => (
               <li
                 key={step}
-                className="flex items-start gap-4 rounded-[12px] border-[1.5px] border-navy/12 bg-paper p-4 text-sm text-charcoal"
+                className="flex items-start gap-4 rounded-[12px] border-[1.5px] border-navy/12 bg-paper p-4 text-sm text-navy"
               >
                 <span className="font-display text-lg font-normal text-blue">
                   0{index + 1}
@@ -163,11 +159,16 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
           </ol>
 
           <div className="rounded-[14px] border-[1.5px] border-navy bg-navy p-5 text-white">
-            <span className="mb-2 block h-1.5 w-10 rounded-full bg-lime" aria-hidden="true" />
+            <span
+              className="mb-2 block h-1.5 w-10 rounded-full bg-lime"
+              aria-hidden="true"
+            />
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-lime">
               Best Fit For
             </p>
-            <p className="mt-2 text-sm leading-relaxed text-white/85">{service.idealFor}</p>
+            <p className="mt-2 text-sm leading-relaxed text-white/85">
+              {service.idealFor}
+            </p>
           </div>
         </div>
       </section>
@@ -200,9 +201,9 @@ export default async function ServiceDetailPage({ params }: ServiceDetailProps) 
           </div>
         ) : (
           <div className="rounded-[14px] border-[1.5px] border-navy/15 bg-paper p-8">
-            <p className="text-sm text-charcoal">
-              See how we pair {service.title} with our full production workflow across
-              our{" "}
+            <p className="text-sm text-navy">
+              See how we pair {service.title} with our full production workflow
+              across our{" "}
               <Link href="/work" className="font-bold text-blue underline">
                 client showcase
               </Link>{" "}

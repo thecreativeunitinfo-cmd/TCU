@@ -12,9 +12,9 @@ import { getServiceBySlug } from "@/content/services";
 import { PageJsonLd } from "@/components/PageJsonLd";
 
 export const metadata = buildPageMetadata({
-  title: `Clients & Sectors (${brands.length} Brands)`,
+  title: "Clients & Sectors",
   description:
-    "Explore the brands partnered with The Creative Unit across Fashion & Apparel, Lifestyle & Retail, Entertainment, Real Estate, Travel, Renewable Energy, Education, Healthcare, and Food & Hospitality.",
+    "Explore The Creative Unit client roster across Retail, Fashion, Entertainment, Real Estate, Travel, Renewable Energy, Healthcare, Education & Food.",
   path: "/clients",
   keywords: [
     ...brands.map((b) => b.name),
@@ -45,7 +45,7 @@ export default function ClientsPage() {
             { name: "Clients", path: "/clients" },
           ]),
           buildWebPageSchema({
-            name: `Client Directory — The Creative Unit (${brands.length} Brands)`,
+            name: "Client Directory — The Creative Unit",
             description:
               "Brand partners across Fashion, Lifestyle Retail, Entertainment, Real Estate, Travel, and Renewable Energy.",
             path: "/clients",
@@ -60,14 +60,15 @@ export default function ClientsPage() {
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <header className="max-w-3xl space-y-4">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
-                Client Directory ({brands.length} Brands · {groups.length} Sectors)
+                Client Directory · Sectors We Partner With
               </p>
               <h1 className="font-display text-4xl uppercase leading-[0.95] text-navy sm:text-5xl lg:text-6xl">
                 Brands Who Trust The Creative Unit.
               </h1>
               <p className="text-base leading-relaxed text-ink-muted sm:text-lg">
-                Presented cleanly by name and sector—no cluttered logo walls. Jump to any
-                industry below, open a full case study, or visit their live Instagram handle.
+                Presented cleanly by name and sector—no cluttered logo walls.
+                Jump to any industry below, open a full case study, or visit
+                their live Instagram handle.
               </p>
             </header>
 
@@ -88,12 +89,9 @@ export default function ClientsPage() {
               <a
                 key={group.sectorSlug}
                 href={`#sector-${group.sectorSlug}`}
-                className="group inline-flex min-h-[40px] items-center gap-2.5 rounded-full border-[1.5px] border-navy/15 bg-paper px-4 py-2 text-xs font-bold text-navy transition hover:border-blue hover:bg-white"
+                className="group inline-flex min-h-[40px] items-center rounded-full border-[1.5px] border-navy/15 bg-paper px-4 py-2 text-xs font-bold text-navy transition hover:border-blue hover:bg-white hover:text-blue"
               >
                 <span>{group.sector}</span>
-                <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-white px-1.5 font-mono text-[11px] font-bold text-blue transition group-hover:bg-blue group-hover:text-white">
-                  {group.items.length}
-                </span>
               </a>
             ))}
           </nav>
@@ -109,7 +107,7 @@ export default function ClientsPage() {
                 Deep Dives Available
               </p>
               <h2 className="mt-1 font-display text-2xl uppercase text-navy sm:text-3xl">
-                {cases.length} Full Client Case Studies
+                Featured Client Case Studies
               </h2>
             </div>
             <Link
@@ -167,9 +165,6 @@ export default function ClientsPage() {
                     <h2 className="font-display text-2xl uppercase tracking-wide text-navy sm:text-3xl">
                       {group.sector}
                     </h2>
-                    <span className="font-mono text-xs font-bold text-blue">
-                      ({group.items.length})
-                    </span>
                   </div>
 
                   <Link
@@ -209,7 +204,7 @@ export default function ClientsPage() {
                             return (
                               <span
                                 key={svcSlug}
-                                className="rounded-full border border-navy/12 bg-paper px-2.5 py-0.5 text-[11px] font-semibold text-charcoal"
+                                className="rounded-full border border-navy/12 bg-paper px-2.5 py-0.5 text-[11px] font-semibold text-navy"
                               >
                                 {svc ? svc.title : svcSlug}
                               </span>
@@ -224,10 +219,13 @@ export default function ClientsPage() {
                             href={brand.instagramUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 break-all font-mono font-semibold text-charcoal transition hover:text-blue"
+                            className="inline-flex items-center gap-1 break-all font-mono font-semibold text-navy transition hover:text-blue"
                           >
                             {brand.instagramHandle}
-                            <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                            <ArrowUpRight
+                              className="h-3.5 w-3.5 shrink-0"
+                              aria-hidden="true"
+                            />
                           </a>
                         ) : (
                           <span className="font-mono text-ink-muted">
@@ -241,7 +239,10 @@ export default function ClientsPage() {
                             className="inline-flex items-center gap-1 font-extrabold uppercase tracking-[0.14em] text-blue transition hover:text-navy"
                           >
                             Case study
-                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                            <ArrowUpRight
+                              className="h-3.5 w-3.5"
+                              aria-hidden="true"
+                            />
                           </Link>
                         ) : null}
                       </div>
@@ -265,8 +266,9 @@ export default function ClientsPage() {
               Want your brand added to this roster?
             </h2>
             <p className="text-sm leading-relaxed text-white/80 sm:text-base">
-              Whether you run a flagship showroom in Chhatrapati Sambhajinagar or a multi-city
-              brand across Maharashtra, let&apos;s plan your creative &amp; growth scope.
+              Whether you run a flagship showroom in Chhatrapati Sambhajinagar
+              or a multi-city brand across Maharashtra, let&apos;s plan your
+              creative &amp; growth scope.
             </p>
           </div>
           <Link

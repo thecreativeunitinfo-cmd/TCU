@@ -26,9 +26,11 @@ const JoinShowcase = dynamic(
 export const metadata = buildPageMetadata({
   title: "Join The Unit — Freelance & Production Collaborator Network",
   description:
-    "Register as a freelance creator, influencer, photographer, videographer, video editor, graphic designer, or web developer with The Creative Unit across Chhatrapati Sambhajinagar (Aurangabad), Pune, Mumbai, and Nashik.",
+    "Join The Creative Unit collaborator network for creators, photographers, videographers, editors, designers & developers in Maharashtra.",
   path: "/join",
-  keywords: collaboratorRoles.map((r) => `${r.title} jobs Chhatrapati Sambhajinagar`),
+  keywords: collaboratorRoles.map(
+    (r) => `${r.title} jobs Chhatrapati Sambhajinagar`
+  ),
   ogImagePath: "/join/opengraph-image",
 });
 
@@ -63,9 +65,10 @@ export default function JoinPage() {
               </h1>
               <p className="text-base leading-relaxed text-ink-muted sm:text-lg">
                 We collaborate with independent talent across{" "}
-                {siteConfig.contact.citiesServed.join(", ")} (including Aurangabad). Pick
-                your craft discipline below to pre-fill the application—every registration
-                lands directly in our Collaborators sheet and opens WhatsApp.
+                {siteConfig.contact.citiesServed.join(", ")} (including
+                Aurangabad). Pick your craft discipline below to pre-fill the
+                application—every registration lands directly in our
+                Collaborators sheet and opens WhatsApp.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">

@@ -26,7 +26,7 @@ const EnquiryForm = dynamic(
 export const metadata = buildPageMetadata({
   title: "Contact Studio — Chhatrapati Sambhajinagar, Pune & Mumbai",
   description:
-    "Contact The Creative Unit at 8th Floor Tridal Apartment, Naralibag, Chhatrapati Sambhajinagar (+91 77097 75505) for branding, reels, digital marketing, and ads across Pune, Mumbai, and Nashik.",
+    "Enquire with The Creative Unit in Naralibag, Chhatrapati Sambhajinagar (+91 77097 75505) for branding, reels, digital marketing & ads across Maharashtra.",
   path: "/contact",
   keywords: [
     "contact The Creative Unit",
@@ -68,9 +68,11 @@ export default function ContactPage() {
                 Let&apos;s Build Something People Remember.
               </h1>
               <p className="text-base leading-relaxed text-ink-muted sm:text-lg">
-                Based at {siteConfig.contact.officeCity} ({siteConfig.contact.officeLegacyCity}
-                ), working with brands across {siteConfig.contact.citiesServed.join(", ")}.
-                Every brief is logged cleanly and hands off straight to WhatsApp.
+                Based at {siteConfig.contact.officeCity} (
+                {siteConfig.contact.officeLegacyCity}
+                ), working with brands across{" "}
+                {siteConfig.contact.citiesServed.join(", ")}. Every brief is
+                logged cleanly and hands off straight to WhatsApp.
               </p>
             </header>
 
@@ -114,7 +116,8 @@ export default function ContactPage() {
                   Start a Project Enquiry
                 </h2>
                 <p className="text-sm text-ink-muted">
-                  Tap your city and primary service capability, then share your campaign goals.
+                  Tap your city and primary service capability, then share your
+                  campaign goals.
                 </p>
               </div>
               <Suspense
@@ -131,7 +134,10 @@ export default function ContactPage() {
             {/* Direct Studio Details + Interactive Map */}
             <div className="order-2 min-w-0 space-y-6 lg:order-1 lg:col-span-5">
               <div className="overflow-hidden rounded-[14px] border-[1.5px] border-navy/15 bg-white">
-                <div className="grid h-1.5 w-full grid-cols-6" aria-hidden="true">
+                <div
+                  className="grid h-1.5 w-full grid-cols-6"
+                  aria-hidden="true"
+                >
                   <div className="bg-stack-orange" />
                   <div className="bg-stack-red" />
                   <div className="bg-stack-teal" />
@@ -150,7 +156,7 @@ export default function ContactPage() {
                       <div className="flex items-start gap-3">
                         <Phone className="mt-0.5 h-4 w-4 shrink-0 text-blue" />
                         <div>
-                          <p className="text-xs font-bold uppercase tracking-[0.14em] text-charcoal">
+                          <p className="text-xs font-bold uppercase tracking-[0.14em] text-navy">
                             Phone &amp; WhatsApp
                           </p>
                           <TrackedLink
@@ -172,7 +178,7 @@ export default function ContactPage() {
                       <div className="flex min-w-0 items-start gap-3">
                         <Mail className="mt-0.5 h-4 w-4 shrink-0 text-magenta" />
                         <div className="min-w-0">
-                          <p className="text-xs font-bold uppercase tracking-[0.14em] text-charcoal">
+                          <p className="text-xs font-bold uppercase tracking-[0.14em] text-navy">
                             Email
                           </p>
                           <a
@@ -193,10 +199,12 @@ export default function ContactPage() {
                       <div className="flex items-start gap-3">
                         <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-blue" />
                         <div>
-                          <p className="text-xs font-bold uppercase tracking-[0.14em] text-charcoal">
+                          <p className="text-xs font-bold uppercase tracking-[0.14em] text-navy">
                             Office Address
                           </p>
-                          <p className="text-ink-muted">{siteConfig.contact.officeAddress}</p>
+                          <p className="text-ink-muted">
+                            {siteConfig.contact.officeAddress}
+                          </p>
                         </div>
                       </div>
                       <CopyActionButton
@@ -208,10 +216,12 @@ export default function ContactPage() {
                     <div className="flex items-start gap-3">
                       <Clock className="mt-0.5 h-4 w-4 shrink-0 text-blue" />
                       <div>
-                        <p className="text-xs font-bold uppercase tracking-[0.14em] text-charcoal">
+                        <p className="text-xs font-bold uppercase tracking-[0.14em] text-navy">
                           Studio Hours
                         </p>
-                        <p className="text-ink-muted">{siteConfig.contact.officeHours}</p>
+                        <p className="text-ink-muted">
+                          {siteConfig.contact.officeHours}
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -227,7 +237,10 @@ export default function ContactPage() {
                       className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full bg-navy px-5 py-2.5 text-xs font-extrabold uppercase tracking-[0.14em] text-white transition hover:bg-blue sm:w-auto"
                     >
                       Open WhatsApp
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      <ArrowUpRight
+                        className="h-3.5 w-3.5"
+                        aria-hidden="true"
+                      />
                     </TrackedLink>
 
                     <a
@@ -237,7 +250,10 @@ export default function ContactPage() {
                       className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full border-[1.5px] border-navy/25 bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-navy transition hover:border-blue hover:text-blue sm:w-auto"
                     >
                       Google Business Profile
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      <ArrowUpRight
+                        className="h-3.5 w-3.5"
+                        aria-hidden="true"
+                      />
                     </a>
                   </div>
                 </div>
