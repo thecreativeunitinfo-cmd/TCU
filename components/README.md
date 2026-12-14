@@ -4,7 +4,8 @@ All copy and data are imported from `content/` rather than hardcoded inside comp
 
 ## Layout, Motion & Chrome
 - `MotionProvider.tsx` — Root `<MotionConfig reducedMotion="user">` wrapper respecting system accessibility preferences.
-- `Nav.tsx` — Sticky crisp white glass `max-w-7xl` header with official `tcu-logo-dark.png`, spring `layoutId` active underline, mobile menu toggle, and bottom `ScrollSpectrumBar`.
+- `ClientChrome.tsx` — Dynamically code-splits browser-only floating chrome (`FirstVisitLoader`, `WhatsAppFab`, `AnalyticsScripts`) via `next/dynamic` (`ssr: false`) out of the initial page payload.
+- `Nav.tsx` — Sticky crisp white glass `max-w-7xl` header with official `tcu-logo-dark.png`, spring `layoutId` active underline, lazily loaded `MobileMenu` (mounted only after user click), and bottom `ScrollSpectrumBar`.
 - `ScrollSpectrumBar.tsx` — Live six-colour TCU brand ribbon scroll-progress bar driven by `useScroll()` + `useSpring()` over a subtle guide track.
 - `SteppedStripes.tsx` — Animated 6-layer stepped horizontal bars (`orange`, `red`, `teal`, `yellow`, `magenta`, `purple`) derived from the `"unit."` stack motif.
 - `MobileMenu.tsx` — Animated (`AnimatePresence`) light full-screen scrollable mobile drawer with staggered link entrance (`Escape` close, `44px` tap targets, Start-a-project / WhatsApp / Call CTAs).
@@ -24,7 +25,7 @@ All copy and data are imported from `content/` rather than hardcoded inside comp
 - `Steps.tsx` — Five-step creative process (`01 Discover` → `05 Evolve`) featuring top-accented white cards on desktop and compact left-accented mobile cards with Montserrat ExtraBold step titles.
 - `DivisionCard.tsx` — Four-column visual division cards (`compact` mode on Home with top imagery/badges and Montserrat ExtraBold titles) and full-detail cards on `/divisions`.
 - `CaseCard.tsx` — Bordered `4:5` case study preview card supporting `featured` magenta offset shadow (`OMARA Furnishings`), Anton client titles, and mobile horizontal swipe snapping.
-- `ReelPlayer.tsx` — Scroll-settling (`useScroll` + `useTransform`) showcase frame supporting viewport-gated muted MP4 loops (`IntersectionObserver`), click-to-load YouTube facade embeds, poster images, and light-paper Brand Kit slot cards (`SteppedStripes`) when `posterSrc` is omitted.
+- `ReelPlayer.tsx` — Scroll-settling (`useScroll` + `useTransform`) showcase frame using an `IntersectionObserver` (`rootMargin: 240px`) to defer `.mp4` network loading until scrolled near the viewport, plus click-to-load YouTube embeds, lazy poster images, and light-paper Brand Kit slot cards (`SteppedStripes`) when `posterSrc` is omitted.
 - `Reveal.tsx` — Scroll slide wrapper keeping SSR HTML visible when JavaScript is disabled.
 
 ## Forms, SEO & Tracking
