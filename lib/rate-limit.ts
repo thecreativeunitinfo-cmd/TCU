@@ -12,8 +12,18 @@ const store = new Map<string, RateEntry>();
  * Simple in-memory per-IP rate limiter for Server Actions.
  * Limits bursts per serverless container instance without blocking legitimate retries.
  */
-export function checkRateLimit(ip: string): { allowed: boolean; retryAfterSec: number } {
+export function checkRateLimit(ip: string): {
+  allowed: boolean;
+  retryAfterSec: number;
+} {
   const now = Date.now();
+  if (store.size > 250) {
+    for (const [k, entry] of store.entries()) {
+      if (now > entry.resetAt) {
+        store.delete(k);
+      }
+    }
+  }
   const key = ip || "unknown";
   const current = store.get(key);
 
@@ -23,7 +33,10 @@ export function checkRateLimit(ip: string): { allowed: boolean; retryAfterSec: n
   }
 
   if (current.count >= MAX_REQUESTS) {
-    const retryAfterSec = Math.max(1, Math.ceil((current.resetAt - now) / 1000));
+    const retryAfterSec = Math.max(
+      1,
+      Math.ceil((current.resetAt - now) / 1000)
+    );
     return { allowed: false, retryAfterSec };
   }
 

@@ -1,8 +1,11 @@
 "use server";
 
-import { headers } from "next/headers";
-import { registrationSchema, type RegistrationFormValues } from "@/lib/validation";
+import {
+  registrationSchema,
+  type RegistrationFormValues,
+} from "@/lib/validation";
 import { checkRateLimit } from "@/lib/rate-limit";
+import { getClientIp, postToN8nWebhook } from "@/lib/webhook";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export interface SubmitRegistrationResult {
@@ -13,22 +16,14 @@ export interface SubmitRegistrationResult {
   whatsappUrl: string;
 }
 
-async function getClientIp(): Promise<string> {
-  const hdrs = await headers();
-  const forwarded = hdrs.get("x-forwarded-for");
-  if (forwarded) {
-    return forwarded.split(",")[0]?.trim() || "unknown";
-  }
-  return hdrs.get("x-real-ip")?.trim() || "unknown";
-}
-
 export async function submitRegistrationAction(
   input: RegistrationFormValues
 ): Promise<SubmitRegistrationResult> {
   const parsed = registrationSchema.safeParse(input);
 
   if (!parsed.success) {
-    const fieldErrors: Partial<Record<keyof RegistrationFormValues, string>> = {};
+    const fieldErrors: Partial<Record<keyof RegistrationFormValues, string>> =
+      {};
     for (const issue of parsed.error.issues) {
       const key = issue.path[0] as keyof RegistrationFormValues | undefined;
       if (key && !fieldErrors[key]) {
@@ -78,54 +73,18 @@ export async function submitRegistrationAction(
     };
   }
 
-  const webhookUrl = process.env.N8N_WEBHOOK_URL?.trim();
-  const webhookSecret = process.env.N8N_WEBHOOK_SECRET?.trim();
-
-  let webhookSaved = false;
-
-  if (webhookUrl) {
-    try {
-      const payload = {
-        type: "collaborator",
-        name: data.name,
-        phone: data.phone,
-        role: data.role,
-        city: data.city,
-        portfolioUrl: data.portfolioUrl,
-        availability: data.availability,
-        notes: data.notes || "",
-        timestamp: new Date().toISOString(),
-        sourcePage: data.sourcePage || "/join",
-      };
-
-      const res = await fetch(webhookUrl, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          ...(webhookSecret ? { "x-webhook-secret": webhookSecret } : {}),
-        },
-        body: JSON.stringify(payload),
-        signal: AbortSignal.timeout(8000),
-      });
-
-      if (res.ok) {
-        webhookSaved = true;
-      } else {
-        console.error(
-          `[submitRegistrationAction] n8n webhook returned HTTP ${res.status}`
-        );
-      }
-    } catch (err) {
-      console.error(
-        "[submitRegistrationAction] Failed to post to n8n webhook:",
-        err
-      );
-    }
-  } else {
-    console.warn(
-      "[submitRegistrationAction] N8N_WEBHOOK_URL not configured; continuing to WhatsApp handoff."
-    );
-  }
+  const webhookSaved = await postToN8nWebhook("submitRegistrationAction", {
+    type: "collaborator",
+    name: data.name,
+    phone: data.phone,
+    role: data.role,
+    city: data.city,
+    portfolioUrl: data.portfolioUrl,
+    availability: data.availability,
+    notes: data.notes || "",
+    timestamp: new Date().toISOString(),
+    sourcePage: data.sourcePage || "/join",
+  });
 
   return {
     ok: true,
