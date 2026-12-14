@@ -7,16 +7,16 @@
 - **Founded:** 1 January 2026
 - **Founder:** Shubham S. Toke (`Founder & Head of Operations`)
 - **Positioning Line:** `Creative | Brand Management | Digital Marketing | Production`
-- **Tagline:** `"We don't just create content. We create brand experiences."`
+- **Tagline:** `"The unit behind your brand."`
 - **Vision:** To be a strategic growth partner for local retail businesses, not just a reel-making agency.
-- **Home Base:** Physical office in Chhatrapati Sambhajinagar (Aurangabad) that clients can visit.
+- **Home Base:** The Creative Unit, 11, A Wing, Tridal Apartment, Naralibag, Chhatrapati Sambhajinagar, Maharashtra 431001 (visit-ready office).
 - **Cities Served:** Chhatrapati Sambhajinagar (Aurangabad), Pune, Mumbai, Nashik.
 
 ## Contact & Channels
 
 - **Phone / WhatsApp:** `+91 77097 75505` *(the only official phone and WhatsApp number; never use `+91 98505 11502`)*
 - **Email:** `thecreativeunit.info@gmail.com`
-- **Websites:** `https://thecreativeunit.in/` · Netlify rebuild target `thecreativeunit.net.in`
+- **Website:** `https://thecreativeunit.in/` (deployed on Cloudflare Workers)
 - **Instagram (`Main`):** `@thecreativeunit.in` — https://www.instagram.com/thecreativeunit.in/
 - **Instagram (`BTS`):** `@inside.tcu` — https://www.instagram.com/inside.tcu/
 - **Instagram (`Events / Weddings / Creators / City`):** `@unfiltered.tcu` — https://www.instagram.com/unfiltered.tcu/

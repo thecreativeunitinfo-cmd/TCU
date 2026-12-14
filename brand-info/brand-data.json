@@ -4,7 +4,7 @@
     "shortName": "TCU",
     "founded": "2026-01-01",
     "positioning": "Creative | Brand Management | Digital Marketing | Production",
-    "tagline": "We don't just create content. We create brand experiences.",
+    "tagline": "The unit behind your brand.",
     "vision": "To be a strategic growth partner for local retail businesses, not just a reel-making agency.",
     "founder": {
       "name": "Shubham S. Toke",
@@ -23,7 +23,7 @@
       "phone": "+91 77097 75505",
       "whatsappNumber": "917709775505",
       "email": "thecreativeunit.info@gmail.com",
-      "office": "Visit-ready office in Chhatrapati Sambhajinagar (Aurangabad), Maharashtra, India",
+      "office": "The Creative Unit, 11, A Wing, Tridal Apartment, Naralibag, Chhatrapati Sambhajinagar, Maharashtra 431001",
       "areasServed": [
         "Chhatrapati Sambhajinagar",
         "Aurangabad",
@@ -31,7 +31,7 @@
         "Mumbai",
         "Nashik"
       ],
-      "websites": ["https://thecreativeunit.in/", "https://thecreativeunit.net.in/"]
+      "websites": ["https://thecreativeunit.in/"]
     },
     "socials": {
       "instagramMain": "https://www.instagram.com/thecreativeunit.in/",
@@ -82,36 +82,28 @@
     }
   ],
   "visualSystems": {
-    "logoLedRedesign": {
+    "lightBrandKit2026": {
       "colors": {
-        "paper": "#FFFFFF",
-        "ink": "#000000",
-        "navy": "#002157",
-        "sheetMagenta": "#C600EE",
-        "sheetYellow": "#EAD51B",
-        "sheetTeal": "#7DCDCB",
-        "sheetRed": "#FF0000",
-        "sheetOrange": "#F06522",
-        "grey60": "#5C5C5C",
-        "mist": "#B8C2D9"
-      },
-      "typography": {
-        "latin": "Schibsted Grotesk (400-900) / Neue Haas Grotesk",
-        "devanagari": "Mukta",
-        "headlineConvention": "Lowercase ending with a full stop (.)"
-      },
-      "cornerRadius": "0px",
-      "stackOrderTopToBottom": ["#F06522", "#FF0000", "#7DCDCB", "#EAD51B", "#C600EE"]
-    },
-    "legacyCollateral": {
-      "fonts": ["Anton", "Montserrat"],
-      "colors": {
+        "navy": "#00112C",
+        "white": "#FFFFFF",
+        "paper": "#F4F7FB",
         "lime": "#B0FB24",
         "blue": "#0466D1",
         "magenta": "#EE00AE",
-        "charcoal": "#262626"
+        "muted": "#555555",
+        "stackOrange": "#F06522",
+        "stackRed": "#FF0101",
+        "stackTeal": "#7DCDCB",
+        "stackYellow": "#EAD51B",
+        "stackMagenta": "#EE00AE",
+        "stackPurple": "#C600EE"
       },
-      "logo": "Circular badge / official TCU mark, always used without changes"
+      "typography": {
+        "display": "Anton (400)",
+        "sans": "Montserrat (400-800)"
+      },
+      "cornerRadius": "14px cards / 9999px pills",
+      "logo": "tcu-logo-dark.png (light grounds) and tcu-logo-light.png (navy grounds)"
     }
   },
   "retainerModel": {
@@ -175,7 +167,7 @@
     "founderContentRoadmap": "TCU Content Operating System (90-day roadmap with Shubham as the face)"
   },
   "currentProjectsNovDec2026": [
-    "Website rebuild (Next.js/React, Netlify, thecreativeunit.net.in / thecreativeunit.in)",
+    "Website live on Cloudflare Workers (Next.js/React/OpenNext, https://thecreativeunit.in/)",
     "Google Business Profile for Chhatrapati Sambhajinagar office",
     "LinkedIn company page",
     "MSME business loan application with Bank of Maharashtra (Bajrang Chowk branch)"

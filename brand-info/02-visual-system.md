@@ -1,43 +1,30 @@
-# 02 — Brand & Visual Systems
+# 02 — Brand & Visual System (December 2026)
 
-TCU has two documented visual systems across its evolution:
-1. **The Logo-Led Website Redesign System (Dec 2026)** — Used on the rebuilt Next.js website, derived strictly from the official TCU logo (`unit.` white card on five offset sheets + navy spray corner).
-2. **The Original / Collateral Brand System** — Used in earlier brand guidelines and social collateral (`Anton` + `Montserrat`, Lime/Blue/Magenta/Charcoal, circular badge logo). *(Note: the Website Redesign Spec flags aligning social collateral with the logo-led system as an open team decision.)*
+Per `TCU Brand Guidelines.pdf` (`tokens.json`, `Brand rules.md`), the active TCU website and brand collateral share one unified **Light Brand Kit** pairing `#FFFFFF` / `#F4F7FB` paper surfaces and `#00112C` navy body ink with `#00112C` navy contrast sections.
 
 ---
 
-## A. Logo-Led Website Redesign System (Active Site)
+## Core Colour Tokens
 
-### Colour Tokens
-
-| Token | Hex | Role | Contrast / Limits |
+| Token | Hex | Role | Contrast / Rules |
 | --- | --- | --- | --- |
-| `paper` | `#FFFFFF` | Main page ground, cards | Black ink text `21:1` |
-| `ink` | `#000000` | Type, borders, dark showcase ground | White text `21:1` |
-| `navy` | `#002157` | Night sections: hero, divisions, footer, AI Productions | White text `15.5:1` |
-| `sheet-magenta` | `#C600EE` | Bottom sheet; Step 1 (`Discover`) | White large text `4.53:1`; black text `4.64:1` |
-| `sheet-yellow` | `#EAD51B` | Sheet 2; Step 2 (`Strategise`); focus ring | Never text on white (`1.5:1`); black text `13.8:1` |
-| `sheet-teal` | `#7DCDCB` | Sheet 3; Step 3 (`Create`) | Never text on white (`1.83:1`); black text `11.6:1` |
-| `sheet-red` | `#FF0000` | Sheet 4; Step 4 (`Amplify`); errors | `24px+` only on white (`4.0:1`); black text `5.25:1` |
-| `sheet-orange` | `#F06522` | Top sheet; Step 5 (`Evolve`) | Never body text on white (`3.19:1`); black text `6.57:1` |
-| `grey-60` | `#5C5C5C` | Secondary text on `paper` | `6.69:1` on white |
-| `mist` | `#B8C2D9` | Secondary text on `navy` | `8.68:1` on navy |
+| `navy` | `#00112C` | Logo ground, dark sections, display headlines, body text on white | Primary dark & ink (`#00112C` on `#FFFFFF`) |
+| `white` | `#FFFFFF` | Page ground, surface cards, body text on dark navy | Primary light ground |
+| `paper` | `#F4F7FB` | Subtle elevated light band/card background | Pairs with `#00112C` ink |
+| `lime` | `#B0FB24` | Signature highlight, badges, CTAs on navy | **Navy / dark grounds only** — never text on white |
+| `blue` | `#0466D1` | Labels, section numbers, interactive links on white | Accessible `5.5:1` on white |
+| `magenta` | `#EE00AE` | Accents, bullets, dividers, offset shadows | Avoid for small body text on white |
+| `muted` | `#555555` | Secondary text, notes, captions on white | `7.5:1` on white |
 
-### Typography & Geometry
+> **Retired Colour:** `#262626` charcoal is not a TCU brand colour and has been removed across the codebase.
 
-- **Fonts:** `Schibsted Grotesk` (`400`–`900`, or `Neue Haas Grotesk`) + `Mukta` for Marathi/Devanagari.
-- **Headlines:** Lowercase ending in a full stop (`.`), tight negative tracking (`-0.045em` display, `-0.04em` H1), `0px` corner radius everywhere, `1.5px` solid borders, and `-3px 3px 0 0 #EAD51B` stack focus ring.
-- **The Stack:** Ordered top-down Orange → Red → Teal → Yellow → Magenta, offset down-left (`6px` mobile / `8px` desktop, `12px` hover fan, `0px` press).
-- **Texture:** Navy spray-paint corner once per navy screen at most; zero CSS grain/noise, zero gradients, zero glassmorphism.
+## 6-Layer Logo Stack (Decorative Only)
 
----
+Ordered top-to-bottom under the `"unit."` box (`Orange #F06522` → `Red #FF0101` → `Teal #7DCDCB` → `Yellow #EAD51B` → `Magenta #EE00AE` → `Purple #C600EE`). Reserved strictly for decorative stripes, scroll progress bar, and offset shadows — never for error states.
 
-## B. Original / Collateral Brand System
+## Typography & Geometry
 
-- **Fonts:** `Anton` (display) and `Montserrat` (body/UI)
-- **Colours:**
-  - Lime: `#B0FB24`
-  - Blue: `#0466D1`
-  - Magenta: `#EE00AE`
-  - Charcoal: `#262626`
-- **Logo Mark:** Official TCU logo / circular badge, always used without alterations.
+- **Display:** `Anton` (Weight `400`, uppercase headlines, big numbers, showpiece titles)
+- **Sans:** `Montserrat` (Weights `400`–`800`, body copy `13–14px`, compact card titles, bold uppercase labels)
+- **Surfaces & Controls:** `14px` card radius (`rounded-[14px]`), `1.5px` borders (`border-navy/15`), pill CTAs (`rounded-full`), and `.tcu-offset-blue` / `.tcu-offset-magenta` stepped shadows.
+- **Logo Files:** `tcu-logo-dark.png` (from `tcu-logo-for-light-bg.png`, dark navy `"unit."` box on white) and `tcu-logo-light.png` (from `tcu-logo-for-dark-bg.png`, white mark on `#00112C` navy).

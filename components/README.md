@@ -3,18 +3,20 @@
 All copy and data are imported from `content/` rather than hardcoded inside components. Cards use Brand Kit `14px` corners (`rounded-[14px]`) with crisp `1.5px` borders (`border-navy/15`) and offset shadow layers on light `#FFFFFF` / `#F4F7FB` surfaces paired with `#00112C` navy contrast sections.
 
 ## Layout, Motion & Chrome
+
 - `MotionProvider.tsx` — Root `<MotionConfig reducedMotion="user">` wrapper respecting system accessibility preferences.
-- `ClientChrome.tsx` — Dynamically code-splits browser-only floating chrome (`FirstVisitLoader`, `WhatsAppFab`, `AnalyticsScripts`) via `next/dynamic` (`ssr: false`) out of the initial page payload.
+- `ClientChrome.tsx` — Mounts `FirstVisitLoader` directly (no lazy-chunk flash) and dynamically code-splits floating chrome (`WhatsAppFab`, `AnalyticsScripts`) via `next/dynamic` (`ssr: false`).
 - `Nav.tsx` — Sticky crisp white glass `max-w-7xl` header with official `tcu-logo-dark.png`, spring `layoutId` active underline, lazily loaded `MobileMenu` (mounted only after user click), and bottom `ScrollSpectrumBar`.
 - `ScrollSpectrumBar.tsx` — Live six-colour TCU brand ribbon scroll-progress bar driven by `useScroll()` + `useSpring()` over a subtle guide track.
 - `SteppedStripes.tsx` — Animated 6-layer stepped horizontal bars (`orange`, `red`, `teal`, `yellow`, `magenta`, `purple`) derived from the `"unit."` stack motif.
 - `MobileMenu.tsx` — Animated (`AnimatePresence`) light full-screen scrollable mobile drawer with staggered link entrance (`Escape` close, `44px` tap targets, Start-a-project / WhatsApp / Call CTAs).
 - `Footer.tsx` — `#00112C` navy contrast band with 6-layer spectrum bar, `tcu-logo-light.png`, `#B0FB24` lime highlights, navigation, channel links, studio contact, and `/privacy` link.
 - `WhatsAppFab.tsx` — Floating `#00112C` + `#B0FB24` WhatsApp action wrapped in `TrackedLink`.
-- `FirstVisitLoader.tsx` — First-visit-only white splash screen (`tcu-logo-dark.png` + animated 6-colour bar reveal) gated by `sessionStorage` and `prefers-reduced-motion`.
+- `FirstVisitLoader.tsx` — Pre-paint first-visit splash screen (`tcu-logo-dark.png` + CSS 6-colour bar reveal) activated before first paint via `html.tcu-loading` (`sessionStorage`), synced to `performance.now()` (~`720ms` total from page open + `260ms` exit), and hidden immediately on repeat visits or `prefers-reduced-motion`.
 - `HashRedirect.tsx` — Redirects legacy `/#about`, `/#services`, `/#work`, `/#clients`, `/#divisions`, `/#join`, and `/#contact` URLs to their App Router routes.
 
 ## Sections, Motion Graphics & Media
+
 - `Hero.tsx` & `HeroMotionDecor.tsx` — Asymmetric light-theme split Hero featuring solid navy `"The unit behind your brand."`, clip-mask headline entrance, scroll-parallax portrait studio photography (`3:4`) framed in `.tcu-offset-magenta`, dual full-width 6-colour marquee ribbons, and bottom city roster.
 - `ServiceRow.tsx` — Staggered animated numbered service item supporting 4-column desktop `Services 2026` grid cards (Montserrat ExtraBold `19px` titles + blue `01`–`13` Anton numbers), compact mobile numbered strips, and full-width detail rows (`variant="row"`).
 - `ServicesExplorer.tsx` — Category-filterable interactive grid (`All`, `Strategy & Growth`, `Production & AI`, `Design & Web`, `Creators & Events`) displaying expanded deliverables, ideal-fit context, and dual scope/enquiry pills on `/services`.
@@ -29,6 +31,7 @@ All copy and data are imported from `content/` rather than hardcoded inside comp
 - `Reveal.tsx` — Scroll slide wrapper keeping SSR HTML visible when JavaScript is disabled.
 
 ## Forms, SEO & Tracking
+
 - `EnquiryForm.tsx` — Light paper project enquiry form (React Hook Form + Zod + `submitEnquiryAction` + `generate_lead` event + WhatsApp handoff; semantic rose errors; `16px` mobile inputs to prevent iOS focus zoom).
 - `JoinForm.tsx` — Light paper collaborator registration form (React Hook Form + Zod + `submitRegistrationAction` + `collaborator_signup` event + WhatsApp handoff).
 - `TrackedLink.tsx` — Automatic `whatsapp_click` and `phone_click` dispatcher.

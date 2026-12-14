@@ -6,11 +6,11 @@ This document records source conflicts, missing legacy files, and architectural 
 
 ### Visual System (`December 2026 Light Brand Kit` vs Legacy PRD)
 - **Context:** `doc/TCU Website Update PRD.md` originally called for a dark editorial site (`#070709`, `Manrope`, `Instrument Serif`), while `D:\TCU\Brand kit` (`TCU Brand Guidelines.pdf`, `tokens.css`, `tokens.json`, `TCU Services.pdf`) establishes the official December 2026 TCU Brand System.
-- **Resolution (Implemented):** Adopted the official **TCU Light Brand Kit**:
-  - **Surfaces & Ink:** Crisp light paper grounds (`#FFFFFF` / `#F4F7FB`), `#262626` charcoal body ink, `#555555` muted secondary text, and `#00112C` deep navy for display headlines and contrast anchor bands (Name Marquee, Final CTA, Footer).
-  - **Accents & Contrast Discipline:** `#0466D1` blue on light backgrounds (labels, section numbers `01`–`13`, links); `#B0FB24` lime strictly on dark `#00112C` / `#262626` surfaces; `#EE00AE` magenta rules and offset shadows; six logo-stack layers (`#F06522`, `#FF0101`, `#7DCDCB`, `#EAD51B`, `#EE00AE`, `#C600EE`) reserved strictly for decorative stripes/offsets (never semantic error states).
+- **Resolution (Implemented):** Adopted the official **TCU Light Brand Kit** (`TCU Brand Guidelines.pdf`, `tokens.json`, `Brand rules.md`):
+  - **Surfaces & Ink:** Crisp light paper grounds (`#FFFFFF` / `#F4F7FB`), `#00112C` navy for display headlines, body text on white, and contrast anchor bands (Name Marquee, Final CTA, Footer), plus `#555555` muted secondary grey text (`#262626` charcoal removed per Brand Kit rules).
+  - **Accents & Contrast Discipline:** `#0466D1` blue on light backgrounds (labels, links, accents); `#B0FB24` lime strictly on dark `#00112C` surfaces; `#EE00AE` magenta rules, bullets, and offset shadows; six logo-stack layers (`#F06522`, `#FF0101`, `#7DCDCB`, `#EAD51B`, `#EE00AE`, `#C600EE`) reserved strictly for decorative stripes/offsets (never semantic error states).
   - **Typography & Tagline:** `Anton` (Display) + `Montserrat` (`400`–`800` Sans), aligned exclusively to `"The unit behind your brand."` across Hero, footer, metadata, and OpenGraph cards.
-  - **Logos:** Transparent `tcu-logo-dark.png` on sticky white Navbar, mobile drawer, and loader; transparent `tcu-logo-light.png` on the `#00112C` Footer. App icons (`favicon.ico`, `icon.png`, `apple-icon.png`) are generated from the official square emblem.
+  - **Logos:** Updated `tcu-logo-for-light-bg.png` → `tcu-logo-dark.png` (navy `"unit."` box) on sticky white Navbar and mobile drawer; updated `tcu-logo-for-dark-bg.png` → `tcu-logo-light.png` on `#00112C` Footer. App icons (`favicon.ico`, `icon.png`, `apple-icon.png`) are generated from `tcu-logo-for-dark-bg.png` on `#00112C`.
 
 ### Missing Legacy `index.html`
 - **Observation:** The legacy 960-line `index.html` referenced in the PRD was not present in the workspace (`d:\Projects\TCU`).
@@ -22,7 +22,7 @@ This document records source conflicts, missing legacy files, and architectural 
 ## 2. Open Questions & Decisions
 
 1. **Primary Domain (`SITE_URL` — Resolved):** Set to `https://thecreativeunit.in` in `content/site.ts`, `.env.example`, and Cloudflare deployment docs.
-2. **Office Street Address & Map (Address Resolved; Hours/GBP Pending):** Updated `content/site.ts` and `JsonLd.tsx` to **The Creative Unit, 8th Floor Tridal Apartment, Naralibag, Chhatrapati Sambhajinagar, Maharashtra 431001**, with Google Maps embed & query pointing to Tridal Apartment, Naralibag. Studio opening hours and exact Google Business Profile share URL remain marked `// TODO(decision)` until GBP verification completes.
+2. **Office Street Address & Map (Address Resolved; Hours/GBP Pending):** Updated `content/site.ts` and `JsonLd.tsx` to **The Creative Unit, 11, A Wing, Tridal Apartment, Naralibag, Chhatrapati Sambhajinagar, Maharashtra 431001**, with Google Maps embed & query pointing to Tridal Apartment, Naralibag. Studio opening hours and exact Google Business Profile share URL remain marked `// TODO(decision)` until GBP verification completes.
 3. **Hosting Platform (Cloudflare Workers Only):** Configured exclusively for Cloudflare Workers (`@opennextjs/cloudflare`, `wrangler.jsonc` with Worker name `tcu`, `open-next.config.ts`). Custom domains (`thecreativeunit.in`, `www.thecreativeunit.in`) are bound via Cloudflare Dashboard.
 4. **Services List (`Services 2026`):** Expanded to all **13 official services** from `TCU Services.pdf` (`01 Social Media Management` through `13 Event Management`), while preserving `/services/digital-marketing` resolution via `legacySlugs` so existing links/case references stay unbroken. Internal pricing rate cards remain strictly off the public site.
 5. **First 6 Full Case Pages:** Six featured brands spanning distinct sectors with verified details in `brand-info/05-clients-and-cases.md`:
