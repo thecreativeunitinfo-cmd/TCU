@@ -82,7 +82,7 @@ export function ReelPlayer({
         for (const entry of entries) {
           if (entry.isIntersecting) {
             el.play().catch(() => {
-              // Autoplay fallback handled silently by poster + native controls.
+              // Autoplay fallback handled silently by poster image.
             });
           } else {
             el.pause();
@@ -122,10 +122,10 @@ export function ReelPlayer({
             muted
             loop
             playsInline
-            controls
+            disablePictureInPicture
             preload="metadata"
             aria-label={title}
-            className="h-full w-full object-cover"
+            className="pointer-events-none h-full w-full object-cover"
           />
         ) : youtubeId && ytActive ? (
           <iframe
