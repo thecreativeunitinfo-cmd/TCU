@@ -1,4 +1,5 @@
 import React from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import {
@@ -8,10 +9,28 @@ import {
 } from "@/lib/seo";
 import { siteConfig } from "@/content/site";
 import { services } from "@/content/services";
-import { ServicesExplorer } from "@/components/ServicesExplorer";
-import { Steps } from "@/components/Steps";
 import { Reveal } from "@/components/Reveal";
 import { PageJsonLd } from "@/components/PageJsonLd";
+
+const ServicesExplorer = dynamic(
+  () => import("@/components/ServicesExplorer").then((m) => m.ServicesExplorer),
+  {
+    loading: () => (
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {Array.from({ length: 6 }).map((_, i) => (
+          <div
+            key={i}
+            className="h-72 rounded-[14px] border-[1.5px] border-navy/15 bg-white"
+          />
+        ))}
+      </div>
+    ),
+  }
+);
+
+const Steps = dynamic(
+  () => import("@/components/Steps").then((m) => m.Steps)
+);
 
 export const metadata = buildPageMetadata({
   title: "Services 2026 — 13 Brand, Content & Performance Capabilities",
@@ -86,7 +105,7 @@ export default function ServicesPage() {
       </section>
 
       {/* Execution Rhythm */}
-      <section className="border-b border-navy/12 bg-white py-12 sm:py-16 lg:py-20">
+      <section className="tcu-lazy-section border-b border-navy/12 bg-white py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">

@@ -1,4 +1,5 @@
 import React from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowDown } from "lucide-react";
@@ -9,8 +10,18 @@ import {
 } from "@/lib/seo";
 import { collaboratorRoles } from "@/content/roles";
 import { siteConfig } from "@/content/site";
-import { JoinShowcase } from "@/components/JoinShowcase";
 import { PageJsonLd } from "@/components/PageJsonLd";
+
+const JoinShowcase = dynamic(
+  () => import("@/components/JoinShowcase").then((m) => m.JoinShowcase),
+  {
+    loading: () => (
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="h-64 rounded-[14px] border-[1.5px] border-navy/15 bg-paper" />
+      </div>
+    ),
+  }
+);
 
 export const metadata = buildPageMetadata({
   title: "Join The Unit — Freelance & Production Collaborator Network",

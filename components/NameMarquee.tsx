@@ -10,7 +10,7 @@ export function NameMarquee() {
   return (
     <section
       aria-label="Client brand roster"
-      className="marquee-wrapper overflow-hidden border-y border-navy/15 bg-navy py-8 text-white"
+      className="tcu-lazy-section marquee-wrapper overflow-hidden border-y border-navy/15 bg-navy py-8 text-white"
     >
       <div className="space-y-4">
         <div className="overflow-hidden">

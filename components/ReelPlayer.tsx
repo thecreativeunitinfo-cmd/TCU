@@ -36,6 +36,7 @@ export function ReelPlayer({
   const figureRef = useRef<HTMLElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [ytActive, setYtActive] = useState(false);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
 
   const { scrollYProgress } = useScroll({
     target: figureRef,
@@ -44,17 +45,39 @@ export function ReelPlayer({
 
   const settleScale = useTransform(scrollYProgress, [0, 1], [0.975, 1]);
 
-  // Viewport-gated autoplay for short muted MP4 loops, respecting prefers-reduced-motion.
+  // Lazy-hydrate video bytes only when the player scrolls within 240px of the viewport.
+  useEffect(() => {
+    const container = figureRef.current;
+    if (!container || !videoSrc || shouldLoadVideo) return;
+
+    const loadObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setShouldLoadVideo(true);
+            loadObserver.disconnect();
+            break;
+          }
+        }
+      },
+      { rootMargin: "240px 0px" }
+    );
+
+    loadObserver.observe(container);
+    return () => loadObserver.disconnect();
+  }, [videoSrc, shouldLoadVideo]);
+
+  // Viewport-gated autoplay for short muted MP4 loops once loaded, respecting reduced motion.
   useEffect(() => {
     const el = videoRef.current;
-    if (!el || !videoSrc) return;
+    if (!el || !videoSrc || !shouldLoadVideo) return;
 
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
     if (reducedMotion) return;
 
-    const observer = new IntersectionObserver(
+    const playObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
@@ -66,12 +89,12 @@ export function ReelPlayer({
           }
         }
       },
-      { threshold: 0.35 }
+      { threshold: 0.25 }
     );
 
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [videoSrc]);
+    playObserver.observe(el);
+    return () => playObserver.disconnect();
+  }, [videoSrc, shouldLoadVideo]);
 
   const aspectClass = ASPECT_CLASSES[aspect];
 
@@ -90,7 +113,7 @@ export function ReelPlayer({
           videoSrc || posterSrc ? "bg-navy" : "tcu-light-grid bg-paper"
         } ${aspectClass}`}
       >
-        {videoSrc ? (
+        {videoSrc && shouldLoadVideo ? (
           <video
             ref={videoRef}
             src={videoSrc}
@@ -100,7 +123,7 @@ export function ReelPlayer({
             loop
             playsInline
             controls
-            preload="auto"
+            preload="metadata"
             aria-label={title}
             className="h-full w-full object-cover"
           />
@@ -108,6 +131,7 @@ export function ReelPlayer({
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`}
             title={title}
+            loading="lazy"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
             className="h-full w-full border-0"
@@ -118,6 +142,7 @@ export function ReelPlayer({
               src={posterSrc}
               alt={posterAlt}
               fill
+              loading="lazy"
               sizes="(max-width: 768px) 100vw, 800px"
               className="object-cover transition duration-700 ease-out hover:scale-[1.015]"
             />
@@ -149,22 +174,20 @@ export function ReelPlayer({
               </p>
               <p className="text-xs leading-relaxed text-ink-muted">{posterAlt}</p>
             </div>
-            <SteppedStripes align="left" className="w-36" barHeightClass="h-1" />
+            <SteppedStripes align="right" className="ml-auto w-32" barHeightClass="h-1" />
           </div>
         )}
 
-        {badge ? (
-          <span className="absolute top-3 left-3 max-w-[calc(100%-1.5rem)] truncate rounded-full border border-white/15 bg-navy/92 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-lime sm:tracking-[0.16em]">
+        {badge && !ytActive ? (
+          <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-navy/90 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-lime backdrop-blur">
             {badge}
           </span>
         ) : null}
       </div>
 
       {caption ? (
-        <figcaption className="border-t border-navy/12 bg-white px-4 py-3 text-xs leading-relaxed text-ink-muted">
-          <span className="block font-bold text-navy sm:inline">{title}</span>
-          <span className="mx-2 hidden text-navy/30 sm:inline">·</span>
-          <span className="mt-0.5 block sm:mt-0 sm:inline">{caption}</span>
+        <figcaption className="border-t border-navy/10 bg-paper px-4 py-3 text-xs text-ink-muted">
+          {caption}
         </figcaption>
       ) : null}
     </motion.figure>

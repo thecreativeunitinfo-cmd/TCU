@@ -37,6 +37,7 @@ export function DivisionCard({
               src={division.coverImage}
               alt={division.coverAlt}
               fill
+              loading="lazy"
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
               className="object-cover transition duration-500 ease-out group-hover:scale-[1.04]"
             />
@@ -107,6 +108,7 @@ export function DivisionCard({
             src={division.coverImage}
             alt={division.coverAlt}
             fill
+            loading="lazy"
             sizes="(max-width: 768px) 100vw, 50vw"
             className="object-cover transition duration-500 ease-out group-hover:scale-[1.03]"
           />

@@ -49,6 +49,7 @@ export function CaseCard({
             src={item.coverImage}
             alt={item.coverAlt}
             fill
+            loading="lazy"
             sizes="(max-width: 768px) 82vw, (max-width: 1200px) 50vw, 33vw"
             className="object-cover transition duration-500 ease-out group-hover:scale-[1.04]"
           />

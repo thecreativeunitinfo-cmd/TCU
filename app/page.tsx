@@ -1,4 +1,5 @@
 import React from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
@@ -8,17 +9,40 @@ import { cases } from "@/content/cases";
 import { divisions } from "@/content/divisions";
 import { Hero } from "@/components/Hero";
 import { HashRedirect } from "@/components/HashRedirect";
-import { ReelPlayer } from "@/components/ReelPlayer";
-import { ServiceRow } from "@/components/ServiceRow";
-import { SectorGrid } from "@/components/SectorGrid";
 import { NameMarquee } from "@/components/NameMarquee";
-import { CaseCard } from "@/components/CaseCard";
-import { Steps } from "@/components/Steps";
-import { DivisionCard } from "@/components/DivisionCard";
 import { Reveal } from "@/components/Reveal";
 import { TrackedLink } from "@/components/TrackedLink";
 import { PageJsonLd } from "@/components/PageJsonLd";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+
+const ReelPlayer = dynamic(
+  () => import("@/components/ReelPlayer").then((m) => m.ReelPlayer),
+  {
+    loading: () => (
+      <div className="aspect-video w-full rounded-[14px] border-[1.5px] border-navy/15 bg-white" />
+    ),
+  }
+);
+
+const ServiceRow = dynamic(
+  () => import("@/components/ServiceRow").then((m) => m.ServiceRow)
+);
+
+const SectorGrid = dynamic(
+  () => import("@/components/SectorGrid").then((m) => m.SectorGrid)
+);
+
+const CaseCard = dynamic(
+  () => import("@/components/CaseCard").then((m) => m.CaseCard)
+);
+
+const Steps = dynamic(
+  () => import("@/components/Steps").then((m) => m.Steps)
+);
+
+const DivisionCard = dynamic(
+  () => import("@/components/DivisionCard").then((m) => m.DivisionCard)
+);
 
 export const metadata = buildPageMetadata({
   title: siteConfig.name,
@@ -47,7 +71,7 @@ export default function HomePage() {
       {/* 01 · Agency Showreel */}
       <section
         id="agency-showreel"
-        className="border-b border-navy/12 bg-paper py-12 sm:py-16 lg:py-20"
+        className="tcu-lazy-section scroll-mt-24 border-b border-navy/12 bg-paper py-12 sm:py-16 lg:py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
@@ -80,7 +104,7 @@ export default function HomePage() {
       </section>
 
       {/* 02 · Services 2026 — 4-Column Cards + Custom Retainer Scope CTA */}
-      <section className="border-b border-navy/12 bg-white py-12 sm:py-18 lg:py-20">
+      <section className="tcu-lazy-section border-b border-navy/12 bg-white py-12 sm:py-18 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="flex flex-col justify-between gap-5 pb-8 sm:flex-row sm:items-end">
@@ -143,7 +167,7 @@ export default function HomePage() {
       </section>
 
       {/* 03 · Industries + Full-Bleed Name Marquee */}
-      <section className="bg-white pt-12 pb-10 sm:pt-16 sm:pb-12">
+      <section className="tcu-lazy-section bg-white pt-12 pb-10 sm:pt-16 sm:pb-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -172,7 +196,7 @@ export default function HomePage() {
       <NameMarquee />
 
       {/* 04 · Selected Work */}
-      <section className="border-b border-navy/12 bg-white py-12 sm:py-18 lg:py-20">
+      <section className="tcu-lazy-section border-b border-navy/12 bg-white py-12 sm:py-18 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -215,7 +239,7 @@ export default function HomePage() {
       </section>
 
       {/* 05 · How We Work */}
-      <section className="border-b border-navy/12 bg-paper py-12 sm:py-18 lg:py-20">
+      <section className="tcu-lazy-section border-b border-navy/12 bg-paper py-12 sm:py-18 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="mb-8 space-y-2">
@@ -233,7 +257,7 @@ export default function HomePage() {
       </section>
 
       {/* 06 · Creative Divisions — 4-Column Visual Grid */}
-      <section className="border-b border-navy/12 bg-white py-12 sm:py-18 lg:py-20">
+      <section className="tcu-lazy-section border-b border-navy/12 bg-white py-12 sm:py-18 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -269,7 +293,7 @@ export default function HomePage() {
       </section>
 
       {/* Collaborator Network Band */}
-      <section className="bg-paper py-12 sm:py-16">
+      <section className="tcu-lazy-section bg-paper py-12 sm:py-16">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
           <div className="max-w-2xl space-y-2.5">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
@@ -304,7 +328,7 @@ export default function HomePage() {
       </div>
 
       {/* Start a Conversation — Full-Bleed Navy Band with Lime Highlight */}
-      <section className="border-b border-white/10 bg-navy py-14 text-white sm:py-18 lg:py-22">
+      <section className="tcu-lazy-section border-b border-white/10 bg-navy py-14 text-white sm:py-18 lg:py-22">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">

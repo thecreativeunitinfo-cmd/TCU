@@ -154,7 +154,7 @@ export default function ClientsPage() {
             <section
               key={group.sectorSlug}
               id={`sector-${group.sectorSlug}`}
-              className={`${isEven ? "bg-white" : "bg-paper"} scroll-mt-24 py-12 sm:py-14`}
+              className={`${isEven ? "bg-white" : "bg-paper"} tcu-lazy-section scroll-mt-24 py-12 sm:py-14`}
             >
               <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="mb-6 flex flex-col gap-2 sm:mb-8 sm:flex-row sm:items-end sm:justify-between">

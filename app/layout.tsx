@@ -4,10 +4,8 @@ import "./globals.css";
 import { SITE_URL, siteConfig } from "@/content/site";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
-import { WhatsAppFab } from "@/components/WhatsAppFab";
-import { FirstVisitLoader } from "@/components/FirstVisitLoader";
+import { ClientChrome } from "@/components/ClientChrome";
 import { JsonLd } from "@/components/JsonLd";
-import { AnalyticsScripts } from "@/components/AnalyticsScripts";
 import { MotionProvider } from "@/components/MotionProvider";
 
 const anton = Anton({
@@ -56,15 +54,13 @@ export default function RootLayout({
             Skip to main content
           </a>
 
-          <FirstVisitLoader />
           <Nav />
 
           <main id="main-content">{children}</main>
 
           <Footer />
-          <WhatsAppFab />
+          <ClientChrome />
           <JsonLd />
-          <AnalyticsScripts />
         </MotionProvider>
       </body>
     </html>

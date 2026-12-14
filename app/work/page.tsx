@@ -157,7 +157,7 @@ export default function WorkPage() {
       </section>
 
       {/* Brand Retainer Profiles */}
-      <section className="border-b border-navy/12 bg-white py-12 sm:py-16 lg:py-20">
+      <section className="tcu-lazy-section border-b border-navy/12 bg-white py-12 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex items-baseline justify-between border-b border-navy/12 pb-3">
             <div>
@@ -247,7 +247,7 @@ export default function WorkPage() {
       </section>
 
       {/* Bottom Conversion Strip */}
-      <section className="bg-navy py-14 text-white sm:py-18">
+      <section className="tcu-lazy-section bg-navy py-14 text-white sm:py-18">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
           <div className="max-w-2xl space-y-2">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-lime">

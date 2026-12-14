@@ -8,7 +8,7 @@ import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export function Footer() {
   return (
-    <footer className="border-t border-navy/15 bg-navy text-white">
+    <footer className="tcu-lazy-section border-t border-navy/15 bg-navy text-white">
       {/* Six-layer logo spectrum bar */}
       <div className="grid h-1.5 w-full grid-cols-6" aria-hidden="true">
         <div className="bg-stack-orange" />

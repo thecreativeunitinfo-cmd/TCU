@@ -1,4 +1,5 @@
 import React, { Suspense } from "react";
+import dynamic from "next/dynamic";
 import { ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import {
   buildBreadcrumbSchema,
@@ -6,11 +7,21 @@ import {
   buildWebPageSchema,
 } from "@/lib/seo";
 import { siteConfig } from "@/content/site";
-import { EnquiryForm } from "@/components/EnquiryForm";
 import { TrackedLink } from "@/components/TrackedLink";
 import { CopyActionButton } from "@/components/CopyActionButton";
 import { PageJsonLd } from "@/components/PageJsonLd";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+
+const EnquiryForm = dynamic(
+  () => import("@/components/EnquiryForm").then((m) => m.EnquiryForm),
+  {
+    loading: () => (
+      <div className="h-[460px] rounded-[14px] border-[1.5px] border-navy/15 bg-white p-8 text-sm text-ink-muted">
+        Loading enquiry form...
+      </div>
+    ),
+  }
+);
 
 export const metadata = buildPageMetadata({
   title: "Contact Studio — Chhatrapati Sambhajinagar, Pune & Mumbai",

@@ -1,18 +1,29 @@
 "use client";
 
 import React, { useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { Menu, ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/content/site";
-import { MobileMenu } from "@/components/MobileMenu";
 import { ScrollSpectrumBar } from "@/components/ScrollSpectrumBar";
+
+const LazyMobileMenu = dynamic(
+  () => import("@/components/MobileMenu").then((m) => m.MobileMenu),
+  { ssr: false }
+);
 
 export function Nav() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [hasOpenedMenu, setHasOpenedMenu] = useState(false);
+
+  const openMenu = () => {
+    setHasOpenedMenu(true);
+    setMenuOpen(true);
+  };
 
   return (
     <>
@@ -75,7 +86,7 @@ export function Nav() {
 
             <button
               type="button"
-              onClick={() => setMenuOpen(true)}
+              onClick={openMenu}
               aria-expanded={menuOpen}
               aria-controls="mobile-navigation-drawer"
               aria-label="Open navigation menu"
@@ -88,11 +99,13 @@ export function Nav() {
         <ScrollSpectrumBar />
       </header>
 
-      <MobileMenu
-        open={menuOpen}
-        pathname={pathname}
-        onClose={() => setMenuOpen(false)}
-      />
+      {hasOpenedMenu ? (
+        <LazyMobileMenu
+          open={menuOpen}
+          pathname={pathname}
+          onClose={() => setMenuOpen(false)}
+        />
+      ) : null}
     </>
   );
 }
