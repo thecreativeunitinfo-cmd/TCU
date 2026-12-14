@@ -148,7 +148,7 @@ export function DivisionCard({
             {division.description}
           </p>
 
-          <ul className="space-y-1.5 border-t border-navy/10 pt-3 text-xs text-charcoal">
+          <ul className="space-y-1.5 border-t border-navy/10 pt-3 text-xs text-navy">
             {division.highlights.map((item) => (
               <li key={item} className="flex items-start gap-2">
                 <span

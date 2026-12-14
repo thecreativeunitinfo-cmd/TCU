@@ -163,8 +163,7 @@ export const services: ServiceItem[] = [
     slug: "ai-powered-creativity",
     number: "07",
     title: "AI Content & AI Films",
-    shortDescription:
-      "AI visuals, videos and films by TCU AI Productions.",
+    shortDescription: "AI visuals, videos and films by TCU AI Productions.",
     summary:
       "We pair agency art direction with modern generative video and image workflows under TCU AI Productions—building historical narratives, speculative commercials, and campaign visuals always labelled AI visual by TCU.",
     accentColor: "#C600EE",
@@ -211,8 +210,7 @@ export const services: ServiceItem[] = [
     slug: "ui-design",
     number: "09",
     title: "UI Design",
-    shortDescription:
-      "Clean, easy-to-use interfaces for apps and websites.",
+    shortDescription: "Clean, easy-to-use interfaces for apps and websites.",
     summary:
       "We design intuitive, conversion-ready web and product interfaces with clear hierarchy, structured design tokens, and responsive clarity across desktop and mobile.",
     accentColor: "#0466D1",
@@ -235,8 +233,7 @@ export const services: ServiceItem[] = [
     slug: "web-development",
     number: "10",
     title: "Web Development",
-    shortDescription:
-      "Fast, modern business and brand websites.",
+    shortDescription: "Fast, modern business and brand websites.",
     summary:
       "We engineer fast, search-friendly, mobile-responsive websites and landing experiences wired cleanly to analytics, lead forms, and WhatsApp conversion flows.",
     accentColor: "#B0FB24",
@@ -333,4 +330,15 @@ export function getServiceBySlug(slug: string): ServiceItem | undefined {
   return services.find(
     (service) => service.slug === slug || service.legacySlugs?.includes(slug)
   );
+}
+
+export function getAllServiceSlugParams(): { slug: string }[] {
+  const params: { slug: string }[] = [];
+  for (const service of services) {
+    params.push({ slug: service.slug });
+    for (const legacy of service.legacySlugs ?? []) {
+      params.push({ slug: legacy });
+    }
+  }
+  return params;
 }

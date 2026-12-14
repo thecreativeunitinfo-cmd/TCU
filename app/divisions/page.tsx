@@ -45,11 +45,12 @@ export default function DivisionsPage() {
           Four Creative Divisions
         </p>
         <h1 className="font-display text-4xl uppercase leading-[0.96] text-navy sm:text-5xl lg:text-6xl">
-          Dedicated Channels For Client Craft, Studio BTS, City Culture &amp; AI Film.
+          Dedicated Channels For Client Craft, Studio BTS, City Culture &amp; AI
+          Film.
         </h1>
         <p className="text-base leading-relaxed text-ink-muted sm:text-lg lg:text-xl">
-          Each division operates with its own creative lens while feeding back into one
-          integrated agency ecosystem.
+          Each division operates with its own creative lens while feeding back
+          into one integrated agency ecosystem.
         </p>
       </header>
 

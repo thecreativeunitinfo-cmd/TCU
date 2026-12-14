@@ -70,7 +70,8 @@ export function EnquiryForm({
 
     if (!result.ok) {
       setServerError(
-        result.error || "Unable to submit right now. Please try WhatsApp directly."
+        result.error ||
+          "Unable to submit right now. Please try WhatsApp directly."
       );
       return;
     }
@@ -90,7 +91,7 @@ export function EnquiryForm({
   };
 
   const inputBaseClass =
-    "min-h-[46px] w-full rounded-[12px] border-[1.5px] bg-white px-4 py-3 text-base text-charcoal placeholder:text-ink-muted/60 focus:border-blue sm:text-sm";
+    "min-h-[46px] w-full rounded-[12px] border-[1.5px] bg-white px-4 py-3 text-base text-navy placeholder:text-ink-muted/60 focus:border-blue sm:text-sm";
 
   if (submittedResult) {
     return (
@@ -108,8 +109,10 @@ export function EnquiryForm({
               Thank you, {submittedResult.name}.
             </h3>
             <p className="text-sm leading-relaxed text-ink-muted">
-              Your brief for <strong className="text-navy">{submittedResult.service}</strong>{" "}
-              is ready. Continue directly on WhatsApp for the fastest response from our studio.
+              Your brief for{" "}
+              <strong className="text-navy">{submittedResult.service}</strong>{" "}
+              is ready. Continue directly on WhatsApp for the fastest response
+              from our studio.
             </p>
           </div>
         </div>
@@ -119,7 +122,10 @@ export function EnquiryForm({
             href={submittedResult.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            eventParams={{ location: "enquiry_thank_you", service: submittedResult.service }}
+            eventParams={{
+              location: "enquiry_thank_you",
+              service: submittedResult.service,
+            }}
             className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-navy px-6 py-3 text-xs font-extrabold uppercase tracking-[0.16em] text-white transition hover:bg-blue"
           >
             Continue on WhatsApp
@@ -181,7 +187,9 @@ export function EnquiryForm({
             }`}
           />
           {errors.name ? (
-            <p className="mt-1.5 text-xs font-medium text-rose-600">{errors.name.message}</p>
+            <p className="mt-1.5 text-xs font-medium text-rose-600">
+              {errors.name.message}
+            </p>
           ) : null}
         </div>
 
@@ -204,7 +212,9 @@ export function EnquiryForm({
             }`}
           />
           {errors.phone ? (
-            <p className="mt-1.5 text-xs font-medium text-rose-600">{errors.phone.message}</p>
+            <p className="mt-1.5 text-xs font-medium text-rose-600">
+              {errors.phone.message}
+            </p>
           ) : null}
         </div>
       </div>
@@ -228,7 +238,9 @@ export function EnquiryForm({
           }`}
         />
         {errors.email ? (
-          <p className="mt-1.5 text-xs font-medium text-rose-600">{errors.email.message}</p>
+          <p className="mt-1.5 text-xs font-medium text-rose-600">
+            {errors.email.message}
+          </p>
         ) : null}
       </div>
 
@@ -248,7 +260,7 @@ export function EnquiryForm({
                 className={`min-h-[38px] rounded-full border-[1.5px] px-3.5 py-1.5 text-xs font-bold transition ${
                   active
                     ? "border-navy bg-navy text-white"
-                    : "border-navy/18 bg-paper text-charcoal hover:border-blue hover:text-blue"
+                    : "border-navy/18 bg-paper text-navy hover:border-blue hover:text-blue"
                 }`}
               >
                 {city}
@@ -258,7 +270,9 @@ export function EnquiryForm({
         </div>
         <input type="hidden" {...register("city")} />
         {errors.city ? (
-          <p className="mt-1.5 text-xs font-medium text-rose-600">{errors.city.message}</p>
+          <p className="mt-1.5 text-xs font-medium text-rose-600">
+            {errors.city.message}
+          </p>
         ) : null}
       </div>
 
@@ -277,11 +291,13 @@ export function EnquiryForm({
               <button
                 key={title}
                 type="button"
-                onClick={() => setValue("service", title, { shouldValidate: true })}
+                onClick={() =>
+                  setValue("service", title, { shouldValidate: true })
+                }
                 className={`min-h-[34px] rounded-full border px-3 py-1 text-[11px] font-bold transition ${
                   active
                     ? "border-blue bg-blue text-white"
-                    : "border-navy/15 bg-paper text-charcoal hover:border-blue hover:text-blue"
+                    : "border-navy/15 bg-paper text-navy hover:border-blue hover:text-blue"
                 }`}
               >
                 {title}
@@ -304,7 +320,9 @@ export function EnquiryForm({
           ))}
         </select>
         {errors.service ? (
-          <p className="mt-1.5 text-xs font-medium text-rose-600">{errors.service.message}</p>
+          <p className="mt-1.5 text-xs font-medium text-rose-600">
+            {errors.service.message}
+          </p>
         ) : null}
       </div>
 
@@ -321,12 +339,14 @@ export function EnquiryForm({
           aria-invalid={Boolean(errors.message)}
           placeholder="Share your brand name, current goals, and timeline..."
           {...register("message")}
-          className={`min-h-[46px] w-full rounded-[12px] border-[1.5px] bg-white px-4 py-3 text-base text-charcoal placeholder:text-ink-muted/60 focus:border-blue sm:text-sm ${
+          className={`min-h-[46px] w-full rounded-[12px] border-[1.5px] bg-white px-4 py-3 text-base text-navy placeholder:text-ink-muted/60 focus:border-blue sm:text-sm ${
             errors.message ? "border-rose-500" : "border-navy/20"
           }`}
         />
         {errors.message ? (
-          <p className="mt-1.5 text-xs font-medium text-rose-600">{errors.message.message}</p>
+          <p className="mt-1.5 text-xs font-medium text-rose-600">
+            {errors.message.message}
+          </p>
         ) : null}
       </div>
 

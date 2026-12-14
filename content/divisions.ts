@@ -42,7 +42,8 @@ export const divisions: DivisionItem[] = [
     accentColor: "#EAD51B",
     tagline: "Behind the Scenes & Studio Culture",
     coverImage: "/images/about/studio-chhatrapati-sambhajinagar.jpg",
-    coverAlt: "Behind the scenes inside The Creative Unit studio in Chhatrapati Sambhajinagar",
+    coverAlt:
+      "Behind the scenes inside The Creative Unit studio in Chhatrapati Sambhajinagar",
     description:
       "An unfiltered window into shoot days, editing desks, creative brainstorms, and how the TCU production crew brings concepts to life.",
     highlights: [
@@ -79,7 +80,8 @@ export const divisions: DivisionItem[] = [
     accentColor: "#7DCDCB",
     tagline: "AI Films, Speculative Ad Concepts & Visual Worlds",
     coverImage: "/images/showreel/ai-productions-sambhajinagar.jpg",
-    coverAlt: "TCU AI Productions Marathi historical film still — AI visual by TCU",
+    coverAlt:
+      "TCU AI Productions Marathi historical film still — AI visual by TCU",
     coverBadge: "AI visual by TCU",
     description:
       "Our dedicated AI film and visual production unit—home to the 45-second Marathi historical film on Chhatrapati Sambhajinagar crafted with Higgsfield.",
@@ -92,7 +94,7 @@ export const divisions: DivisionItem[] = [
 ];
 
 export const aiProductionsDetail = {
-  eyebrow: "Division 04 · TCU AI Productions",
+  eyebrow: "TCU AI Productions",
   headline: "Cinema-scale imagination without traditional set limits.",
   lead: "TCU AI Productions explores how generative video, sound design, and Marathi-first cultural storytelling can create memorable brand films and speculative ad concepts for regional and national brands.",
   badgeLabel: "AI visual by TCU",

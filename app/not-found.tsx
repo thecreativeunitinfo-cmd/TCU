@@ -24,8 +24,9 @@ export default function NotFound() {
         </h1>
 
         <p className="max-w-xl text-base leading-relaxed text-ink-muted">
-          The link may have moved during our rebuild, or the URL was mistyped. Jump back to
-          our home page, explore client case work, or start a conversation with the studio.
+          The link may have moved during our rebuild, or the URL was mistyped.
+          Jump back to our home page, explore client case work, or start a
+          conversation with the studio.
         </p>
 
         <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:gap-4">

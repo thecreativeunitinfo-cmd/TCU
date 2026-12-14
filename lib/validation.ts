@@ -5,7 +5,10 @@ import { siteConfig } from "@/content/site";
 
 export const serviceTitles = services.map((s) => s.title);
 export const roleTitles = collaboratorRoles.map((r) => r.title);
-export const cityOptions = [...siteConfig.contact.citiesServed, "Other"] as const;
+export const cityOptions = [
+  ...siteConfig.contact.citiesServed,
+  "Other",
+] as const;
 
 const phoneRegex = /^[+\d][\d\s()-]{7,18}$/;
 
@@ -30,7 +33,10 @@ export const enquirySchema = z.object({
   message: z
     .string()
     .trim()
-    .min(10, "Tell us a little about your brand or project (at least 10 characters).")
+    .min(
+      10,
+      "Tell us a little about your brand or project (at least 10 characters)."
+    )
     .max(2000, "Message must be under 2,000 characters."),
   website: z.string().max(200).optional(),
   sourcePage: z.string().max(200).optional(),
@@ -58,18 +64,21 @@ export const registrationSchema = z.object({
   portfolioUrl: z
     .string()
     .trim()
-    .url("Please share a valid URL (https://...) to your portfolio, reel, or profile.")
+    .url(
+      "Please share a valid URL (https://...) to your portfolio, reel, or profile."
+    )
     .max(500, "URL is too long."),
   availability: z
     .string()
     .trim()
-    .refine(
-      (val) => (availabilityOptions as readonly string[]).includes(val),
-      {
-        message: "Please select your availability.",
-      }
-    ),
-  notes: z.string().trim().max(1000, "Notes must be under 1,000 characters.").optional(),
+    .refine((val) => (availabilityOptions as readonly string[]).includes(val), {
+      message: "Please select your availability.",
+    }),
+  notes: z
+    .string()
+    .trim()
+    .max(1000, "Notes must be under 1,000 characters.")
+    .optional(),
   website: z.string().max(200).optional(),
   sourcePage: z.string().max(200).optional(),
 });

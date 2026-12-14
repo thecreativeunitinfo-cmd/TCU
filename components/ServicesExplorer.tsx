@@ -13,7 +13,11 @@ interface CategoryDef {
 }
 
 const SERVICE_CATEGORIES: CategoryDef[] = [
-  { id: "all", label: "All Capabilities", numbers: services.map((s) => s.number) },
+  {
+    id: "all",
+    label: "All Capabilities",
+    numbers: services.map((s) => s.number),
+  },
   {
     id: "strategy-growth",
     label: "Strategy & Growth",
@@ -53,7 +57,11 @@ function ServiceScopeCard({
       whileHover={{ y: -5 }}
       whileTap={{ scale: 0.985 }}
       viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 0.4, delay: Math.min(index, 6) * 0.035, ease: EASE }}
+      transition={{
+        duration: 0.4,
+        delay: Math.min(index, 6) * 0.035,
+        ease: EASE,
+      }}
       className="group flex flex-col justify-between overflow-hidden rounded-[14px] border-[1.5px] border-navy/15 bg-white transition-all duration-200 hover:border-blue hover:shadow-[0_14px_30px_-14px_rgba(4,102,209,0.28)]"
     >
       <div>
@@ -90,7 +98,7 @@ function ServiceScopeCard({
             <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-blue">
               Key Deliverables
             </p>
-            <ul className="space-y-1.5 text-xs text-charcoal">
+            <ul className="space-y-1.5 text-xs text-navy">
               {service.subServices.slice(0, 4).map((item) => (
                 <li key={item} className="flex items-start gap-2">
                   <Check
@@ -107,7 +115,8 @@ function ServiceScopeCard({
 
       <div className="space-y-4 border-t border-navy/10 bg-paper/75 px-6 py-4 sm:px-7">
         <p className="text-xs leading-relaxed text-ink-muted">
-          <strong className="font-bold text-navy">Best fit:</strong> {service.idealFor}
+          <strong className="font-bold text-navy">Best fit:</strong>{" "}
+          {service.idealFor}
         </p>
 
         <div className="flex flex-wrap items-center gap-3">
@@ -155,7 +164,7 @@ export function ServicesExplorer() {
                 className={`relative min-h-[40px] shrink-0 whitespace-nowrap rounded-full border-[1.5px] px-4 py-2 text-xs font-bold uppercase tracking-[0.12em] transition ${
                   active
                     ? "border-navy text-white"
-                    : "border-navy/18 bg-white text-charcoal hover:border-blue hover:text-blue"
+                    : "border-navy/18 bg-white text-navy hover:border-blue hover:text-blue"
                 }`}
               >
                 {active ? (

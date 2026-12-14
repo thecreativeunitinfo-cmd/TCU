@@ -33,7 +33,10 @@ const META_EVENT_MAP: Partial<Record<TrackingEventName, string>> = {
  * Central analytics dispatcher for GA4 (gtag) and Meta Pixel (fbq).
  * Never throws if blockers or missing IDs prevent client scripts from loading.
  */
-export function track(eventName: TrackingEventName, params?: EventParams): void {
+export function track(
+  eventName: TrackingEventName,
+  params?: EventParams
+): void {
   if (typeof window === "undefined") return;
 
   try {

@@ -58,7 +58,11 @@ export const brands: BrandItem[] = [
     instagramHandle: "@rajdarbarnextmenswear",
     instagramUrl: "https://www.instagram.com/rajdarbarnextmenswear/",
     note: "Contemporary menswear line managed with consistent showroom reels and seasonal launches.",
-    servicesDelivered: ["digital-marketing", "video-content-production", "brand-management"],
+    servicesDelivered: [
+      "digital-marketing",
+      "video-content-production",
+      "brand-management",
+    ],
     hasFullCase: false,
   },
   {
@@ -127,7 +131,11 @@ export const brands: BrandItem[] = [
     instagramHandle: "@toontoontrampoline_csn",
     instagramUrl: "https://www.instagram.com/toontoontrampoline_csn/",
     note: "High-energy trampoline park reels and family outing campaigns in Chhatrapati Sambhajinagar.",
-    servicesDelivered: ["digital-marketing", "video-content-production", "influencer-marketing"],
+    servicesDelivered: [
+      "digital-marketing",
+      "video-content-production",
+      "influencer-marketing",
+    ],
     hasFullCase: false,
   },
   {
@@ -138,7 +146,11 @@ export const brands: BrandItem[] = [
     instagramHandle: "@nex.orahomes",
     instagramUrl: "https://www.instagram.com/nex.orahomes/",
     note: "Residential real estate brand presence, project walkthrough reels, and buyer communication.",
-    servicesDelivered: ["digital-marketing", "performance-marketing", "creative-graphic-design"],
+    servicesDelivered: [
+      "digital-marketing",
+      "performance-marketing",
+      "creative-graphic-design",
+    ],
     hasFullCase: false,
   },
   {
@@ -165,7 +177,11 @@ export const brands: BrandItem[] = [
     instagramHandle: "@_wood_zone",
     instagramUrl: "https://www.instagram.com/_wood_zone/",
     note: "Furniture and interior craftsmanship highlighted through product reels and showroom stories.",
-    servicesDelivered: ["digital-marketing", "video-content-production", "creative-graphic-design"],
+    servicesDelivered: [
+      "digital-marketing",
+      "video-content-production",
+      "creative-graphic-design",
+    ],
     hasFullCase: false,
   },
   {
@@ -220,7 +236,11 @@ export const brands: BrandItem[] = [
     instagramHandle: "@kalasagar.official",
     instagramUrl: "https://www.instagram.com/kalasagar.official/",
     note: "Ultimate entertainment—elegance, energy, and event visual storytelling.",
-    servicesDelivered: ["digital-marketing", "event-wedding-content", "video-content-production"],
+    servicesDelivered: [
+      "digital-marketing",
+      "event-wedding-content",
+      "video-content-production",
+    ],
     hasFullCase: false,
   },
   {
@@ -231,7 +251,11 @@ export const brands: BrandItem[] = [
     instagramHandle: "@nisha.group.official",
     instagramUrl: "https://www.instagram.com/nisha.group.official/",
     note: "Real estate brand communications and visual project updates.",
-    servicesDelivered: ["digital-marketing", "creative-graphic-design", "brand-management"],
+    servicesDelivered: [
+      "digital-marketing",
+      "creative-graphic-design",
+      "brand-management",
+    ],
     hasFullCase: false,
   },
   {
@@ -242,7 +266,11 @@ export const brands: BrandItem[] = [
     instagramHandle: "@dr._gangwals_homeocare",
     instagramUrl: "https://www.instagram.com/dr._gangwals_homeocare/",
     note: "Homeopathic healthcare education, patient-friendly reels, and clinic trust building.",
-    servicesDelivered: ["digital-marketing", "creative-graphic-design", "video-content-production"],
+    servicesDelivered: [
+      "digital-marketing",
+      "creative-graphic-design",
+      "video-content-production",
+    ],
     hasFullCase: false,
   },
   {
@@ -253,7 +281,11 @@ export const brands: BrandItem[] = [
     instagramHandle: null,
     instagramUrl: null,
     note: "Launch strategy, brand positioning, and hospitality launch visuals.",
-    servicesDelivered: ["brand-management", "digital-marketing", "creative-graphic-design"],
+    servicesDelivered: [
+      "brand-management",
+      "digital-marketing",
+      "creative-graphic-design",
+    ],
     hasFullCase: false,
   },
 ];
@@ -280,7 +312,10 @@ export function getBrandsGroupedBySector(): Array<{
   sectorSlug: string;
   items: BrandItem[];
 }> {
-  const map = new Map<string, { sector: string; sectorSlug: string; items: BrandItem[] }>();
+  const map = new Map<
+    string,
+    { sector: string; sectorSlug: string; items: BrandItem[] }
+  >();
   for (const brand of brands) {
     const existing = map.get(brand.sectorSlug);
     if (existing) {

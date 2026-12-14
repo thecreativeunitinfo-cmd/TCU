@@ -28,7 +28,10 @@ function FullWidthSpectrumHalf({ prefix }: { prefix: string }) {
  */
 export function HeroMotionDecor() {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 overflow-hidden"
+    >
       {/* Top full-bleed continuous 6-colour spectrum marquee */}
       <div className="absolute top-0 right-0 left-0 h-[3px] overflow-hidden opacity-90">
         <motion.div

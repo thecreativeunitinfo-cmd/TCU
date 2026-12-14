@@ -46,10 +46,14 @@ export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
           transition={{ duration: 0.28, ease: EASE }}
-          className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-white px-5 py-5 text-charcoal sm:px-6 sm:py-6 lg:hidden"
+          className="fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-white px-5 py-5 text-navy sm:px-6 sm:py-6 lg:hidden"
         >
           <div className="flex items-center justify-between border-b border-navy/12 pb-4">
-            <Link href="/" onClick={onClose} className="inline-flex items-center">
+            <Link
+              href="/"
+              onClick={onClose}
+              className="inline-flex items-center"
+            >
               <Image
                 src={siteConfig.logoDarkPath}
                 alt={siteConfig.logoAlt}
@@ -68,18 +72,26 @@ export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
             </button>
           </div>
 
-          <nav aria-label="Mobile navigation" className="my-auto flex flex-col gap-2 py-5">
+          <nav
+            aria-label="Mobile navigation"
+            className="my-auto flex flex-col gap-2 py-5"
+          >
             {links.map((item, idx) => {
               const active =
                 item.href === "/"
                   ? pathname === "/"
-                  : pathname === item.href || pathname.startsWith(`${item.href}/`);
+                  : pathname === item.href ||
+                    pathname.startsWith(`${item.href}/`);
               return (
                 <motion.div
                   key={item.href}
                   initial={{ x: -12, opacity: 0 }}
                   animate={{ x: 0, opacity: 1 }}
-                  transition={{ duration: 0.28, delay: 0.04 + idx * 0.035, ease: EASE }}
+                  transition={{
+                    duration: 0.28,
+                    delay: 0.04 + idx * 0.035,
+                    ease: EASE,
+                  }}
                 >
                   <Link
                     href={item.href}
@@ -109,7 +121,9 @@ export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
               <TrackedLink
-                href={buildWhatsAppUrl("Hi TCU team, I would like to discuss a project.")}
+                href={buildWhatsAppUrl(
+                  "Hi TCU team, I would like to discuss a project."
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
                 eventParams={{ location: "mobile_menu" }}

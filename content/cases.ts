@@ -37,7 +37,8 @@ export const cases: CaseStudy[] = [
     brandName: "OMARA Furnishings",
     sector: "Lifestyle & Retail",
     sectorSlug: "lifestyle-retail",
-    headline: "Instagram strategy overhaul for a modern home furnishings showroom.",
+    headline:
+      "Instagram strategy overhaul for a modern home furnishings showroom.",
     summary:
       "OMARA Furnishings partnered with The Creative Unit to elevate how its upholstery, drapery, and interior collections appear online—moving from ad-hoc product snaps to an editorial showroom feed.",
     approach: [
@@ -66,7 +67,8 @@ export const cases: CaseStudy[] = [
         posterSrc: null,
         posterAlt: "OMARA Furnishings showroom reel preview",
         videoSrc: null,
-        caption: "Placeholder reel slot — replace with exported MP4 loop from @omara_furnishings.",
+        caption:
+          "Placeholder reel slot — replace with exported MP4 loop from @omara_furnishings.",
         isPlaceholder: true,
       },
       {
@@ -110,7 +112,8 @@ export const cases: CaseStudy[] = [
     brandName: "Rajdarbar Menswear",
     sector: "Fashion & Apparel",
     sectorSlug: "fashion-apparel",
-    headline: "Menswear reels and cohesive brand management across festive & wedding seasons.",
+    headline:
+      "Menswear reels and cohesive brand management across festive & wedding seasons.",
     summary:
       "Rajdarbar Menswear works with TCU on continuous menswear reel production and brand management—spotlighting tailored silhouettes, ethnic ensembles, and showroom styling.",
     approach: [
@@ -139,7 +142,8 @@ export const cases: CaseStudy[] = [
         posterSrc: null,
         posterAlt: "Rajdarbar Menswear lookbook reel preview",
         videoSrc: null,
-        caption: "Placeholder reel slot — replace with exported MP4 from @rajdarbarmenswear.",
+        caption:
+          "Placeholder reel slot — replace with exported MP4 from @rajdarbarmenswear.",
         isPlaceholder: true,
       },
       {
@@ -172,7 +176,8 @@ export const cases: CaseStudy[] = [
     brandName: "Sajan Sarita Millennium",
     sector: "Fashion & Apparel",
     sectorSlug: "fashion-apparel",
-    headline: "Showroom storytelling and creator-led festive drops at API Corner.",
+    headline:
+      "Showroom storytelling and creator-led festive drops at API Corner.",
     summary:
       "For Sajan Sarita Millennium's flagship fashion showroom at API Corner in Chhatrapati Sambhajinagar, TCU produces high-frequency collection reels, design assets, and local creator features.",
     approach: [
@@ -234,7 +239,8 @@ export const cases: CaseStudy[] = [
     brandName: "Jaingiri Travels",
     sector: "Travel & Experiences",
     sectorSlug: "travel-experiences",
-    headline: "Google Ads demand capture for a brand built as a symbol of service and luxury.",
+    headline:
+      "Google Ads demand capture for a brand built as a symbol of service and luxury.",
     summary:
       "Jaingiri Travels partners with The Creative Unit to pair search-intent Google Ads with polished digital communication that reflects comfort, reliability, and curated travel.",
     approach: [
@@ -295,7 +301,8 @@ export const cases: CaseStudy[] = [
     brandName: "Tanwani's Kids Fun Zone",
     sector: "Entertainment",
     sectorSlug: "entertainment",
-    headline: "Multi-location family entertainment content across 7 Hills, Osmanpura & Waluj.",
+    headline:
+      "Multi-location family entertainment content across 7 Hills, Osmanpura & Waluj.",
     summary:
       "Operating across three neighbourhoods in Chhatrapati Sambhajinagar, Tanwani's Kids Fun Zone needed energetic visual storytelling for weekend footfall, birthday events, and parent trust.",
     approach: [
@@ -324,7 +331,8 @@ export const cases: CaseStudy[] = [
         posterSrc: null,
         posterAlt: "Tanwani's Kids Fun Zone branch montage reel",
         videoSrc: null,
-        caption: "Placeholder reel slot — 7 Hills, Osmanpura & Waluj highlights.",
+        caption:
+          "Placeholder reel slot — 7 Hills, Osmanpura & Waluj highlights.",
         isPlaceholder: true,
       },
       {
@@ -357,7 +365,8 @@ export const cases: CaseStudy[] = [
     brandName: "Nexora Renewables",
     sector: "Renewable Energy",
     sectorSlug: "renewable-energy",
-    headline: "Meta lead-generation campaigns and clean-energy education for residential & commercial buyers.",
+    headline:
+      "Meta lead-generation campaigns and clean-energy education for residential & commercial buyers.",
     summary:
       "Nexora Renewables partnered with TCU to turn technical solar offerings into clear, credible social communication backed by targeted Meta lead-generation ads.",
     approach: [

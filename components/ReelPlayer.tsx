@@ -172,9 +172,15 @@ export function ReelPlayer({
               <p className="font-display text-2xl uppercase leading-tight tracking-wide text-navy sm:text-3xl">
                 {title}
               </p>
-              <p className="text-xs leading-relaxed text-ink-muted">{posterAlt}</p>
+              <p className="text-xs leading-relaxed text-ink-muted">
+                {posterAlt}
+              </p>
             </div>
-            <SteppedStripes align="right" className="ml-auto w-32" barHeightClass="h-1" />
+            <SteppedStripes
+              align="right"
+              className="ml-auto w-32"
+              barHeightClass="h-1"
+            />
           </div>
         )}
 

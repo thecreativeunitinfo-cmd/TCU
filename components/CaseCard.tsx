@@ -84,7 +84,7 @@ export function CaseCard({
             return (
               <span
                 key={serviceSlug}
-                className="rounded-full border border-navy/12 bg-paper px-3 py-1 text-[11px] font-semibold text-charcoal"
+                className="rounded-full border border-navy/12 bg-paper px-3 py-1 text-[11px] font-semibold text-navy"
               >
                 {service ? service.title : serviceSlug}
               </span>

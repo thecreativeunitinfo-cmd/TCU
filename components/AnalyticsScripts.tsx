@@ -7,7 +7,9 @@ export function AnalyticsScripts() {
   const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim();
 
   const hasValidGa = Boolean(gaId && gaId !== "G-XXXXXXXXXX");
-  const hasValidPixel = Boolean(metaPixelId && metaPixelId !== "000000000000000");
+  const hasValidPixel = Boolean(
+    metaPixelId && metaPixelId !== "000000000000000"
+  );
 
   return (
     <>

@@ -82,7 +82,9 @@ export function JoinShowcase() {
 
                   <div className="border-t border-navy/10 bg-paper/60 px-5 py-2.5">
                     <span className="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-blue">
-                      {isSelected ? "Highlighted in form ↓" : "Apply as this role →"}
+                      {isSelected
+                        ? "Highlighted in form ↓"
+                        : "Apply as this role →"}
                     </span>
                   </div>
                 </button>
@@ -175,8 +177,8 @@ export function JoinShowcase() {
                   Studio Culture · Inside TCU
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-white/80">
-                  See how our crew works on location across Chhatrapati Sambhajinagar, Pune,
-                  Mumbai, and Nashik before applying.
+                  See how our crew works on location across Chhatrapati
+                  Sambhajinagar, Pune, Mumbai, and Nashik before applying.
                 </p>
                 <a
                   href={siteConfig.socials.instagramInside.url}

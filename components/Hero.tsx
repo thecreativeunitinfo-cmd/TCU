@@ -67,7 +67,7 @@ export function Hero() {
               initial={{ y: 12 }}
               animate={{ y: 0 }}
               transition={{ duration: 0.5, delay: 0.18, ease: EASE }}
-              className="text-[11px] font-bold uppercase tracking-[0.16em] text-charcoal sm:text-xs"
+              className="text-[11px] font-bold uppercase tracking-[0.16em] text-navy sm:text-xs"
             >
               {siteConfig.positioning}
             </motion.p>
@@ -107,7 +107,7 @@ export function Hero() {
             </motion.div>
 
             <div className="border-t border-navy/12 pt-5">
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-charcoal/85 sm:text-xs sm:tracking-[0.18em]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-navy/85 sm:text-xs sm:tracking-[0.18em]">
                 {siteConfig.hero.eyebrow}
               </p>
             </div>

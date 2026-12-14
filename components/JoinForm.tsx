@@ -29,7 +29,9 @@ export function JoinForm({
 }: JoinFormProps) {
   const searchParams = useSearchParams();
   const queryRole = selectedRole || searchParams.get("role") || defaultRole;
-  const matchedRole = roleTitles.includes(queryRole) ? queryRole : roleTitles[0];
+  const matchedRole = roleTitles.includes(queryRole)
+    ? queryRole
+    : roleTitles[0];
 
   const [serverError, setServerError] = useState<string | null>(null);
   const [submittedResult, setSubmittedResult] = useState<{
@@ -75,7 +77,8 @@ export function JoinForm({
 
     if (!result.ok) {
       setServerError(
-        result.error || "Unable to submit right now. Please message us on WhatsApp."
+        result.error ||
+          "Unable to submit right now. Please message us on WhatsApp."
       );
       return;
     }
@@ -94,7 +97,7 @@ export function JoinForm({
   };
 
   const inputBaseClass =
-    "min-h-[46px] w-full rounded-[12px] border-[1.5px] bg-white px-4 py-3 text-base text-charcoal placeholder:text-ink-muted/60 focus:border-blue sm:text-sm";
+    "min-h-[46px] w-full rounded-[12px] border-[1.5px] bg-white px-4 py-3 text-base text-navy placeholder:text-ink-muted/60 focus:border-blue sm:text-sm";
 
   if (submittedResult) {
     return (
@@ -112,9 +115,10 @@ export function JoinForm({
               Welcome to the roster, {submittedResult.name}.
             </h3>
             <p className="text-sm leading-relaxed text-ink-muted">
-              Your profile for <strong className="text-navy">{submittedResult.role}</strong>{" "}
-              has been saved. Tap below to introduce yourself on WhatsApp so our production desk
-              can tag your portfolio.
+              Your profile for{" "}
+              <strong className="text-navy">{submittedResult.role}</strong> has
+              been saved. Tap below to introduce yourself on WhatsApp so our
+              production desk can tag your portfolio.
             </p>
           </div>
         </div>
@@ -124,7 +128,10 @@ export function JoinForm({
             href={submittedResult.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            eventParams={{ location: "join_thank_you", role: submittedResult.role }}
+            eventParams={{
+              location: "join_thank_you",
+              role: submittedResult.role,
+            }}
             className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-navy px-6 py-3 text-xs font-extrabold uppercase tracking-[0.16em] text-white transition hover:bg-blue"
           >
             Continue on WhatsApp
@@ -185,7 +192,9 @@ export function JoinForm({
             }`}
           />
           {errors.name ? (
-            <p className="mt-1.5 text-xs font-medium text-rose-600">{errors.name.message}</p>
+            <p className="mt-1.5 text-xs font-medium text-rose-600">
+              {errors.name.message}
+            </p>
           ) : null}
         </div>
 
@@ -208,7 +217,9 @@ export function JoinForm({
             }`}
           />
           {errors.phone ? (
-            <p className="mt-1.5 text-xs font-medium text-rose-600">{errors.phone.message}</p>
+            <p className="mt-1.5 text-xs font-medium text-rose-600">
+              {errors.phone.message}
+            </p>
           ) : null}
         </div>
       </div>
@@ -240,7 +251,9 @@ export function JoinForm({
             ))}
           </select>
           {errors.role ? (
-            <p className="mt-1.5 text-xs font-medium text-rose-600">{errors.role.message}</p>
+            <p className="mt-1.5 text-xs font-medium text-rose-600">
+              {errors.role.message}
+            </p>
           ) : null}
         </div>
 
@@ -289,7 +302,7 @@ export function JoinForm({
                 className={`min-h-[38px] rounded-full border-[1.5px] px-3.5 py-1.5 text-xs font-bold transition ${
                   active
                     ? "border-navy bg-navy text-white"
-                    : "border-navy/18 bg-white text-charcoal hover:border-blue hover:text-blue"
+                    : "border-navy/18 bg-white text-navy hover:border-blue hover:text-blue"
                 }`}
               >
                 {city}
@@ -299,7 +312,9 @@ export function JoinForm({
         </div>
         <input type="hidden" {...register("city")} />
         {errors.city ? (
-          <p className="mt-1.5 text-xs font-medium text-rose-600">{errors.city.message}</p>
+          <p className="mt-1.5 text-xs font-medium text-rose-600">
+            {errors.city.message}
+          </p>
         ) : null}
       </div>
 
@@ -339,10 +354,12 @@ export function JoinForm({
           rows={3}
           placeholder="e.g. Sony FX3, Premiere Pro, Figma, or recent local brand campaigns..."
           {...register("notes")}
-          className="min-h-[46px] w-full rounded-[12px] border-[1.5px] border-navy/20 bg-white px-4 py-3 text-base text-charcoal placeholder:text-ink-muted/60 focus:border-blue sm:text-sm"
+          className="min-h-[46px] w-full rounded-[12px] border-[1.5px] border-navy/20 bg-white px-4 py-3 text-base text-navy placeholder:text-ink-muted/60 focus:border-blue sm:text-sm"
         />
         {errors.notes ? (
-          <p className="mt-1.5 text-xs font-medium text-rose-600">{errors.notes.message}</p>
+          <p className="mt-1.5 text-xs font-medium text-rose-600">
+            {errors.notes.message}
+          </p>
         ) : null}
       </div>
 

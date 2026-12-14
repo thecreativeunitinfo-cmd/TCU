@@ -49,7 +49,10 @@ export default function PrivacyPage() {
 
         <div className="mt-8 space-y-6">
           {siteConfig.privacy.sections.map((section) => (
-            <section key={section.heading} className="space-y-2 border-b border-navy/10 pb-5">
+            <section
+              key={section.heading}
+              className="space-y-2 border-b border-navy/10 pb-5"
+            >
               <h2 className="font-display text-xl uppercase tracking-wide text-navy sm:text-2xl">
                 {section.heading}
               </h2>
