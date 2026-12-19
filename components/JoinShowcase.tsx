@@ -13,16 +13,15 @@ export function JoinShowcase() {
 
   const handleSelectRoleCard = (roleTitle: string) => {
     setSelectedRole(roleTitle);
-    const el = document.getElementById("register-form");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
   };
 
   return (
     <>
       {/* Interactive 8 Collaborator Roles */}
-      <section className="border-b border-navy/12 bg-paper py-12 sm:py-16 lg:py-20">
+      <section
+        id="disciplines"
+        className="scroll-mt-24 border-b border-navy/12 bg-paper py-12 sm:py-16 lg:py-20"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div className="space-y-2">

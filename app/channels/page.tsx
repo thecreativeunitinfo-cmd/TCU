@@ -10,7 +10,7 @@ export const metadata: Metadata = buildPageMetadata({
   noIndex: true,
 });
 
-// Channels & Instagram accounts live in the About page; redirect cleanly.
+// Channels & Instagram accounts live inside the About page; open About at top without auto-scrolling.
 export default function ChannelsRedirectPage() {
-  redirect("/about#channels");
+  redirect("/about");
 }

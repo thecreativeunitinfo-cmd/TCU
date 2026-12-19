@@ -52,11 +52,11 @@ export default function AiProductionsPage() {
         ]}
       />
       <Link
-        href="/about#channels"
+        href="/about"
         className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-blue transition hover:text-navy"
       >
         <ArrowLeft className="h-4 w-4" />
-        Back to About &amp; Channels
+        Back to About
       </Link>
 
       <header className="mt-8 max-w-4xl space-y-5 border-b border-navy/12 pb-10 sm:pb-12">

@@ -10,7 +10,7 @@ export const metadata: Metadata = buildPageMetadata({
   noIndex: true,
 });
 
-// Redirect legacy /divisions URLs to the Channels section on /about.
+// Redirect legacy /divisions URLs to /about without auto-scrolling.
 export default function DivisionsRedirectPage() {
-  redirect("/about#channels");
+  redirect("/about");
 }
