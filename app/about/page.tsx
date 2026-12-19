@@ -1,7 +1,8 @@
 import React from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowDown, ArrowUpRight, MapPin, Users } from "lucide-react";
 import {
   buildBreadcrumbSchema,
   buildPageMetadata,
@@ -9,13 +10,16 @@ import {
 } from "@/lib/seo";
 import { siteConfig } from "@/content/site";
 import { divisions } from "@/content/divisions";
-import { DivisionCard } from "@/components/DivisionCard";
 import { Reveal } from "@/components/Reveal";
 import { PageJsonLd } from "@/components/PageJsonLd";
 
+const DivisionCard = dynamic(() =>
+  import("@/components/DivisionCard").then((m) => m.DivisionCard)
+);
+
 export const metadata = buildPageMetadata({
-  title: "About Us & Channels — Creative Studio in Chhatrapati Sambhajinagar",
-  description: `Founded in 2026 and led by ${siteConfig.founder.name}, The Creative Unit partners with brands across Maharashtra through @thecreativeunit.in, @inside.tcu, and @unfiltered.tcu.`,
+  title: "About Us — Creative Studio in Sambhajinagar",
+  description: `Founded in 2026 by ${siteConfig.founder.name}, The Creative Unit partners with brands across Maharashtra via @thecreativeunit.in and @inside.tcu.`,
   path: "/about",
   keywords: [
     "Shubham S. Toke",
@@ -50,7 +54,7 @@ export default function AboutPage() {
       />
 
       {/* Band 1: Asymmetric Editorial Header + Navy Vision Contrast Card */}
-      <section className="tcu-light-grid border-b border-navy/12 bg-white py-12 sm:py-16 lg:py-20">
+      <section className="tcu-light-grid border-b border-navy/12 bg-white py-10 sm:py-12 lg:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <header className="space-y-5 lg:col-span-7">
@@ -73,10 +77,10 @@ export default function AboutPage() {
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <a
-                  href="#channels"
+                  href="#team"
                   className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-full border-[1.5px] border-navy/25 bg-white px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-navy transition hover:border-blue hover:text-blue"
                 >
-                  Instagram channels
+                  Meet the team
                   <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
                 <a
@@ -84,6 +88,12 @@ export default function AboutPage() {
                   className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-full border-[1.5px] border-navy/25 bg-white px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-navy transition hover:border-blue hover:text-blue"
                 >
                   Leadership
+                </a>
+                <a
+                  href="#channels"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-full border-[1.5px] border-navy/25 bg-white px-5 py-3 text-xs font-bold uppercase tracking-[0.14em] text-navy transition hover:border-blue hover:text-blue"
+                >
+                  Instagram channels
                 </a>
               </div>
             </header>
@@ -124,7 +134,7 @@ export default function AboutPage() {
       </section>
 
       {/* Band 2: Studio Visual & Agency Philosophy Split */}
-      <section className="border-b border-navy/12 bg-paper py-12 sm:py-16 lg:py-20">
+      <section className="border-b border-navy/12 bg-paper py-10 sm:py-12 lg:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
@@ -134,7 +144,7 @@ export default function AboutPage() {
                     src={siteConfig.about.officeImageSrc}
                     alt={siteConfig.about.officeImageAlt}
                     fill
-                    priority
+                    loading="lazy"
                     sizes="(max-width: 1024px) 100vw, 560px"
                     className="object-cover"
                   />
@@ -192,10 +202,10 @@ export default function AboutPage() {
       </section>
 
       {/* Band 3: Three Core Pillars */}
-      <section className="tcu-lazy-section border-b border-navy/12 bg-white py-12 sm:py-16 lg:py-20">
+      <section className="tcu-lazy-section border-b border-navy/12 bg-white py-10 sm:py-12 lg:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="mb-8 space-y-2">
+            <div className="mb-6 space-y-2">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
                 How We Operate
               </p>
@@ -236,42 +246,105 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Band 4: Channels & Instagram Accounts */}
+      {/* Band 4: The Team Showcase */}
       <section
-        id="channels"
-        className="tcu-lazy-section scroll-mt-24 border-b border-navy/12 bg-paper py-12 sm:py-16 lg:py-20"
+        id="team"
+        className="tcu-lazy-section scroll-mt-24 border-b border-navy/12 bg-paper py-10 sm:py-12 lg:py-14"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div className="max-w-2xl space-y-2">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
-                  Channels &amp; Instagram Accounts
+                  {siteConfig.about.teamEyebrow}
                 </p>
                 <h2 className="font-display text-3xl uppercase leading-none text-navy sm:text-4xl lg:text-5xl">
-                  Our Instagram Accounts &amp; Social Channels
+                  {siteConfig.about.teamHeadline}
                 </h2>
               </div>
               <p className="max-w-md text-sm leading-relaxed text-ink-muted">
-                One studio running dedicated social handles for client
-                campaigns, behind-the-scenes culture, city events, and AI visual
-                storytelling.
+                {siteConfig.about.teamLead}
               </p>
             </div>
-          </Reveal>
 
-          <div className="grid gap-6 md:grid-cols-2">
-            {divisions.map((channel, idx) => (
-              <DivisionCard key={channel.slug} division={channel} index={idx} />
-            ))}
-          </div>
+            <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-8">
+              <figure className="tcu-offset-magenta overflow-hidden rounded-[14px] border-[1.5px] border-navy bg-white lg:col-span-7">
+                <div className="relative aspect-video w-full overflow-hidden bg-navy">
+                  <Image
+                    src={siteConfig.about.teamImageSrc}
+                    alt={siteConfig.about.teamImageAlt}
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 1024px) 100vw, 720px"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <figcaption className="flex items-start gap-2.5 border-t border-navy/12 bg-white px-4 py-3 text-xs font-medium text-ink-muted sm:px-5">
+                  <Users
+                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-magenta"
+                    aria-hidden="true"
+                  />
+                  <span>{siteConfig.about.teamCaption}</span>
+                </figcaption>
+              </figure>
+
+              <div className="flex flex-col justify-between gap-4 rounded-[14px] border-[1.5px] border-navy/15 bg-white p-5 sm:p-6 lg:col-span-5">
+                <div className="space-y-3.5">
+                  <div className="space-y-1">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-blue">
+                      Embedded Creative Desk
+                    </p>
+                    <h3 className="font-display text-2xl uppercase leading-tight text-navy sm:text-3xl">
+                      One Crew. Six Core Disciplines.
+                    </h3>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                    {siteConfig.about.teamPods.map((pod) => (
+                      <div
+                        key={pod.title}
+                        className="rounded-[10px] border border-navy/12 bg-paper p-3 transition hover:border-blue/40 hover:bg-white"
+                      >
+                        <div className="flex items-center gap-2">
+                          <span
+                            aria-hidden="true"
+                            className="h-2 w-2 shrink-0 rounded-full"
+                            style={{ backgroundColor: pod.accent }}
+                          />
+                          <p className="font-sans text-xs font-extrabold leading-snug text-navy">
+                            {pod.title}
+                          </p>
+                        </div>
+                        <p className="mt-1 text-[11px] leading-snug text-ink-muted">
+                          {pod.focus}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-navy/10 pt-3.5">
+                  <span className="text-xs font-semibold text-ink-muted">
+                    Studio &amp; creator network across Maharashtra
+                  </span>
+                  <Link
+                    href="/join"
+                    className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full bg-navy px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.14em] text-white transition hover:bg-blue"
+                  >
+                    Join the network
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Band 5: Founder Profile */}
       <section
         id="leadership"
-        className="tcu-lazy-section scroll-mt-24 border-b border-navy/12 bg-white py-12 sm:py-16 lg:py-20"
+        className="tcu-lazy-section scroll-mt-24 border-b border-navy/12 bg-white py-10 sm:py-12 lg:py-14"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
@@ -346,8 +419,40 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Band 6: Full-Bleed Navy Conversion CTA */}
-      <section className="tcu-lazy-section bg-navy py-14 text-white sm:py-18">
+      {/* Band 6: Channels & Instagram Accounts */}
+      <section
+        id="channels"
+        className="tcu-lazy-section scroll-mt-24 border-b border-navy/12 bg-paper py-10 sm:py-12 lg:py-14"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div className="max-w-2xl space-y-2">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
+                  Channels &amp; Instagram Accounts
+                </p>
+                <h2 className="font-display text-3xl uppercase leading-none text-navy sm:text-4xl lg:text-5xl">
+                  Our Instagram Accounts &amp; Social Channels
+                </h2>
+              </div>
+              <p className="max-w-md text-sm leading-relaxed text-ink-muted">
+                One studio running dedicated social handles for client
+                campaigns, behind-the-scenes culture, city events, and AI visual
+                storytelling.
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="grid gap-6 md:grid-cols-2">
+            {divisions.map((channel, idx) => (
+              <DivisionCard key={channel.slug} division={channel} index={idx} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Band 7: Full-Bleed Navy Conversion CTA */}
+      <section className="tcu-lazy-section bg-navy py-12 text-white sm:py-14">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
           <div className="max-w-2xl space-y-2">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-lime">
