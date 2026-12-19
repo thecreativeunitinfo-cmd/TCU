@@ -276,50 +276,54 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="tcu-offset-blue overflow-hidden rounded-[14px] border-[1.5px] border-navy bg-white">
-              <div className="grid lg:grid-cols-12">
-                <div className="flex flex-col justify-between gap-6 bg-navy p-6 text-white sm:p-8 lg:col-span-5 lg:p-10">
-                  <div className="space-y-3">
-                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-lime">
-                      Leadership
-                    </p>
-                    <h2 className="font-display text-4xl uppercase leading-none text-white sm:text-5xl">
-                      {siteConfig.founder.name}
-                    </h2>
-                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/80 sm:text-sm">
-                      {siteConfig.founder.title}
-                    </p>
-                  </div>
-
-                  <div className="space-y-1.5 border-t border-white/15 pt-5 text-xs text-white/75">
-                    <p className="font-mono font-bold text-lime">
-                      {siteConfig.contact.phoneDisplay}
-                    </p>
-                    <p>{siteConfig.contact.officeAddress}</p>
-                  </div>
+              <div className="grid items-stretch lg:grid-cols-12">
+                <div className="relative aspect-[3/4] w-full overflow-hidden border-b border-navy/15 bg-navy lg:col-span-4 lg:aspect-auto lg:min-h-[420px] lg:border-r lg:border-b-0">
+                  <Image
+                    src={siteConfig.founder.imageSrc}
+                    alt={siteConfig.founder.imageAlt}
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 1024px) 100vw, 380px"
+                    className="object-cover object-top"
+                  />
                 </div>
 
-                <div className="space-y-6 p-6 sm:p-8 lg:col-span-7 lg:p-10">
-                  <p className="text-base leading-relaxed text-ink-muted">
-                    {siteConfig.founder.bio}
-                  </p>
+                <div className="flex flex-col justify-between gap-6 p-6 sm:p-8 lg:col-span-8 lg:p-10">
+                  <div className="space-y-4">
+                    <div>
+                      <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
+                        Leadership
+                      </p>
+                      <h2 className="mt-1 font-display text-4xl uppercase leading-none text-navy sm:text-5xl">
+                        {siteConfig.founder.name}
+                      </h2>
+                      <p className="mt-1.5 text-xs font-bold uppercase tracking-[0.16em] text-blue sm:text-sm">
+                        {siteConfig.founder.title}
+                      </p>
+                    </div>
 
-                  <div>
-                    <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-navy">
-                      Focus Areas
+                    <p className="text-base leading-relaxed text-ink-muted">
+                      {siteConfig.founder.bio}
                     </p>
-                    <div className="flex flex-wrap gap-2">
-                      {siteConfig.founder.focusAreas.map((area) => (
-                        <span
-                          key={area}
-                          className="rounded-full border border-navy/15 bg-paper px-3.5 py-1.5 text-xs font-semibold text-navy"
-                        >
-                          {area}
-                        </span>
-                      ))}
+
+                    <div>
+                      <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-navy">
+                        Focus Areas
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {siteConfig.founder.focusAreas.map((area) => (
+                          <span
+                            key={area}
+                            className="rounded-full border border-navy/15 bg-paper px-3.5 py-1.5 text-xs font-semibold text-navy"
+                          >
+                            {area}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
 
-                  <div className="flex flex-col gap-3 border-t border-navy/10 pt-5 sm:flex-row sm:flex-wrap">
+                  <div className="flex flex-col gap-3 border-t border-navy/10 pt-5 sm:flex-row sm:flex-wrap sm:items-center">
                     <Link
                       href="/contact"
                       className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-navy px-6 py-3 text-xs font-extrabold uppercase tracking-[0.16em] text-white transition hover:bg-blue"

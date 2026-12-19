@@ -22,6 +22,7 @@ export function JsonLd() {
           "@type": "Person",
           name: siteConfig.founder.name,
           jobTitle: siteConfig.founder.title,
+          image: `${SITE_URL}${siteConfig.founder.imageSrc}`,
         },
         address: {
           "@type": "PostalAddress",

@@ -35,6 +35,9 @@ export const siteConfig = {
     name: "Shubham S. Toke",
     title: "Founder & Head of Operations",
     fullAttribution: "Shubham S. Toke, Founder & Head of Operations",
+    imageSrc: "/images/about/founder-shubham-toke.jpg",
+    imageAlt:
+      "Shubham S. Toke, Founder and Head of Operations at The Creative Unit",
     bio: "Shubham leads agency strategy, brand partnerships, digital marketing, and AI creative experimentation at The Creative Unit across Chhatrapati Sambhajinagar (Aurangabad), Pune, Mumbai, and Nashik.",
     focusAreas: [
       "Creative entrepreneurship",
