@@ -1,21 +1,27 @@
 import type { Metadata } from "next";
 import { SITE_URL, siteConfig } from "@/content/site";
+import { brands } from "@/content/brands";
 
-export const CORE_SEO_KEYWORDS = [
-  "The Creative Unit",
-  "the creative unit",
-  "TCU",
-  "tcu",
-  "Shubham S. Toke",
-  "Shubham S Toke",
-  "Shubham Toke",
-  "Yash Ghodele",
-  "Mixtape Club",
-  "creative agency Chhatrapati Sambhajinagar",
-  "digital marketing agency Aurangabad",
-  "brand management Maharashtra",
-  "reel production Pune Mumbai Nashik",
-];
+const BRAND_SEO_KEYWORDS = brands.map((brand) => brand.name);
+
+export const CORE_SEO_KEYWORDS = Array.from(
+  new Set([
+    "The Creative Unit",
+    "the creative unit",
+    "TCU",
+    "tcu",
+    "Shubham S. Toke",
+    "Shubham S Toke",
+    "Shubham Toke",
+    "Yash Ghodele",
+    "Mixtape Club",
+    "creative agency Chhatrapati Sambhajinagar",
+    "digital marketing agency Aurangabad",
+    "brand management Maharashtra",
+    "reel production Pune Mumbai Nashik",
+    ...BRAND_SEO_KEYWORDS,
+  ])
+);
 
 interface PageMetadataOptions {
   title: string;
