@@ -13,7 +13,7 @@ All copy and data are imported from `content/` rather than hardcoded inside comp
 - `Footer.tsx` — `#00112C` navy contrast band with 6-layer spectrum bar, `tcu-logo-light.png`, `#B0FB24` lime highlights, navigation, channel links, studio contact, and `/privacy` link.
 - `WhatsAppFab.tsx` — Floating `#00112C` + `#B0FB24` WhatsApp action wrapped in `TrackedLink`.
 - `FirstVisitLoader.tsx` — Pre-paint first-visit splash screen (`tcu-logo-dark.png` + CSS 6-colour bar reveal) activated before first paint via `html.tcu-loading` (`sessionStorage`), synced to `performance.now()` (~`720ms` total from page open + `260ms` exit), and hidden immediately on repeat visits or `prefers-reduced-motion`.
-- `HashRedirect.tsx` — Redirects legacy `/#about`, `/#services`, `/#work`, `/#clients`, `/#divisions`, `/#join`, and `/#contact` URLs to their App Router routes.
+- `HashRedirect.tsx` — Redirects legacy `/#about`, `/#services`, `/#work` (`/clients`), `/#clients`, `/#channels`, `/#divisions` (`/about#channels`), `/#join`, and `/#contact` URLs to their App Router routes.
 
 ## Sections, Motion Graphics & Media
 
@@ -22,11 +22,13 @@ All copy and data are imported from `content/` rather than hardcoded inside comp
 - `ServicesExplorer.tsx` — Category-filterable interactive grid (`All`, `Strategy & Growth`, `Production & AI`, `Design & Web`, `Creators & Events`) displaying expanded deliverables, ideal-fit context, and dual scope/enquiry pills on `/services`.
 - `JoinShowcase.tsx` — Interactive 8-discipline selector + onboarding split syncing role selection directly into `JoinForm` and smoothly scrolling to `#register-form`.
 - `CopyActionButton.tsx` — Accessible one-tap copy pill with copied feedback state for studio phone, email, and Naralibag office address on `/contact`.
-- `SectorGrid.tsx` — Supports both compact inline industry pill clusters (`variant="pills"` on Home) and sector filter cards (`variant="grid"`) linking to sector sections on `/clients`.
-- `NameMarquee.tsx` — `#00112C` contrast band with dual CSS marquees displaying client names as Anton uppercase text only (wrapped cleanly under `prefers-reduced-motion`).
+- `SectorGrid.tsx` — Supports both compact inline industry pill clusters (`variant="pills"` on Home) and sector filter cards (`variant="grid"`) linking to `#sector-*` deep links on `/clients`.
+- `NameMarquee.tsx` — `#00112C` contrast band with dual CSS marquees displaying Active Retainer brands (`lime` dot) and Earlier Collaborations (`magenta` dot) as Anton uppercase text only (wrapped cleanly under `prefers-reduced-motion`).
 - `Steps.tsx` — Five-step creative process (`01 Discover` → `05 Evolve`) featuring top-accented white cards on desktop and compact left-accented mobile cards with Montserrat ExtraBold step titles.
-- `DivisionCard.tsx` — Four-column visual division cards (`compact` mode on Home with top imagery/badges and Montserrat ExtraBold titles) and full-detail cards on `/divisions`.
-- `CaseCard.tsx` — Bordered `4:5` case study preview card supporting `featured` magenta offset shadow (`OMARA Furnishings`), Anton client titles, and mobile horizontal swipe snapping.
+- `DivisionCard.tsx` — Social channel & Instagram account cards (`DivisionCard`) rendered under `#channels` on `/about`.
+- `WorkClientsExplorer.tsx` — Combined structured portfolio explorer on `/clients` with status tabs (`All Partners`, `Active Retainers`, `Earlier Collaborations`), sector filter chips, hash deep-linking (`#sector-*`), and grouped `BrandCard` sections.
+- `BrandCard.tsx` — Text-only brand card (`status: "active" | "past"`, sector, note, deliverables, Instagram / Enquire links) rendered across `/clients` and `/services/[slug]`.
+- `CaseCard.tsx` — Bordered `4:5` case study preview card (currently unused while case studies are hidden from public pages).
 - `ReelPlayer.tsx` — Scroll-settling (`useScroll` + `useTransform`) showcase frame using an `IntersectionObserver` (`rootMargin: 240px`) to defer `.mp4` network loading until scrolled near the viewport, plus click-to-load YouTube embeds, lazy poster images, and light-paper Brand Kit slot cards (`SteppedStripes`) when `posterSrc` is omitted.
 - `Reveal.tsx` — Scroll slide wrapper keeping SSR HTML visible when JavaScript is disabled.
 

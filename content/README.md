@@ -1,14 +1,14 @@
 # `content/` — Typed Agency Data & Copy
 
-Edit files in this folder to update website copy, services, clients, case studies, divisions, or collaborator roles without touching component JSX.
+Edit files in this folder to update website copy, services, clients, channels, or collaborator roles without touching component JSX.
 
 ## Files
 
 - `site.ts` — Agency identity, positioning, official tagline (`"The unit behind your brand."`), Brand Kit dark/light logo paths, founder details, phone/WhatsApp (`+91 77097 75505`), email, office address/hours (`// TODO(decision)` markers), socials, Hero daylight studio image config, agency showreel config, 5-step process, About copy, and Privacy Policy.
 - `services.ts` — All **13 Services 2026** definitions (`/services/[slug]`), with `legacySlugs` alias support for backwards-compatible URLs.
-- `brands.ts` — Full client roster (`brands[]`) and helpers (`getSectorsFromBrands()`, `getBrandsGroupedBySector()`). **Never add client logo fields here.**
-- `cases.ts` — Full case studies (`/work/[slug]`) with `reels[]` slots (`posterSrc` optional when rendering native light-paper placeholder slots) and alias-aware `getCasesByService()`.
-- `divisions.ts` — Four creative divisions and `aiProductionsDetail` for `/divisions/ai-productions`.
+- `brands.ts` — Client roster (`brands[]`) distinguishing `status: "active"` (9 ongoing retainers including `Shubhangi Shoppee`) vs `"past"` (11 earlier collaborations), plus `getActiveBrands()`, `getPastBrands()`, `getBrandsByService()`, `getSectorsFromBrands()`, and `getBrandsGroupedBySector()`. **Never add client logo fields here.**
+- `cases.ts` — Preserved case study entries (currently hidden from public pages and `sitemap.ts`; `/work/[slug]` redirects to `/clients`).
+- `divisions.ts` — Four social channels/Instagram accounts and `aiProductionsDetail` for `/about#channels` and `/channels/ai-productions`.
 - `roles.ts` — Eight collaborator categories, 3-step onboarding copy, and availability options (`/join`).
 
 ## Replacing Placeholder Showreels & Case Reels

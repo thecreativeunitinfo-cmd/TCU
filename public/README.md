@@ -1,5 +1,6 @@
 # `public/` — Static Brand Assets & Visuals
 
+- `assets/logo/tcu-icon.png` — Official `512×512` stacked `"U."` squircle mark on `#00112C` navy (`tcu-icon.png`), used to generate `app/icon.png`, `app/apple-icon.png`, and `app/favicon.ico`.
 - `assets/logo/tcu-logo-dark.png` — Official `3006×768` transparent `#00112C` navy `"The Creative"` + stacked navy-box white `"unit."` mark (`tcu-logo-for-light-bg.png`) for white and light paper surfaces (Navbar, light sections).
 - `assets/logo/tcu-logo-light.png` — Official `3006×768` transparent white `"The Creative"` + stacked white-box black `"unit."` mark (`tcu-logo-for-dark-bg.png`) for `#00112C` navy contrast bands and Footer.
 - `images/hero/studio-hero-portrait.jpg` — Vertical `3:4` daylight architectural creative studio photograph generated via Higgsfield (`gpt_image_2_6`) for the light-theme Hero.
