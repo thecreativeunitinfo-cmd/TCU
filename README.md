@@ -12,7 +12,7 @@ Official Next.js (App Router), React 19, TypeScript, and Tailwind CSS v4 website
 
 - **Framework:** Next.js 16 (App Router, Turbopack, static & SSG pre-rendering)
 - **UI & Type Safety:** React 19 + TypeScript (strict)
-- **Styling:** Tailwind CSS v4 (`@tailwindcss/postcss`) with Brand Kit tokens in [app/globals.css](./app/globals.css) — light paper canvas (`#FFFFFF` / `#F4F7FB`), `#00112C` navy body ink and dark anchor bands, `#555555` muted secondary grey, `#0466D1` blue light-ground accent, `#B0FB24` lime dark-band highlight, `#EE00AE` magenta, `14px` bordered cards (`1.5px`), pill controls (`rounded-full`), and the 6 TCU logo-stack accents (`#F06522`, `#FF0101`, `#7DCDCB`, `#EAD51B`, `#EE00AE`, `#C600EE`)
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/postcss`) with Brand Kit tokens and custom Brand Kit scrollbar styling (`#f4f7fb` paper track, `#00112c` navy thumb, `#0466d1` hover, `#ee00ae` active) in [app/globals.css](./app/globals.css) — light paper canvas (`#FFFFFF` / `#F4F7FB`), `#00112C` navy body ink and dark anchor bands, `#555555` muted secondary grey, `#0466D1` blue light-ground accent, `#B0FB24` lime dark-band highlight, `#EE00AE` magenta, `14px` bordered cards (`1.5px`), pill controls (`rounded-full`), and the 6 TCU logo-stack accents (`#F06522`, `#FF0101`, `#7DCDCB`, `#EAD51B`, `#EE00AE`, `#C600EE`)
 - **Fonts:** `Anton` (Display) and `Montserrat` (Sans 400–800) via `next/font/google`
 - **Animation:** `motion` (`motion/react` via `MotionProvider` with `reducedMotion="user"`) for route transitions, scroll-progress spectrum bar, kinetic Hero framing, staggered card reveals, and hover micro-lifts + CSS marquees
 - **Forms & Validation:** React Hook Form + Zod (client + Server Action validation, honeypot, per-IP rate limiting)
@@ -115,22 +115,21 @@ Dispatched centrally via [`lib/tracking.ts`](./lib/tracking.ts) and [`components
 | Collaborator registered | `collaborator_signup` | `CompleteRegistration` | Successful `JoinForm` submission |
 | WhatsApp click | `whatsapp_click` | Custom `whatsapp_click` | Any `wa.me/` link via `<TrackedLink>` |
 | Phone click | `phone_click` | Custom `phone_click` | Any `tel:` link via `<TrackedLink>` |
-| Case study opened | `view_case` | Custom `view_case` | Visiting `/work/[slug]` |
 
 Every App Router page uses [`buildPageMetadata()`](./lib/seo.ts) and [`<PageJsonLd />`](./components/PageJsonLd.tsx) to emit:
-- Route-specific titles, descriptions, deduplicated local-SEO keywords, `robots` directives (`noindex` on missing dynamic fallback), canonical URLs (`https://thecreativeunit.in/...`), OpenGraph `1200×630` PNG cards (including dynamic `/services/[slug]/opengraph-image` & `/work/[slug]/opengraph-image`), and Twitter `summary_large_image` cards.
-- Structured Schema.org JSON-LD (`LocalBusiness` + `WebSite` root graph in `JsonLd.tsx`, plus per-route `BreadcrumbList`, `Service`, `ItemList`, `CreativeWork`, `VideoObject`, `AboutPage`, `ContactPage`, `CollectionPage`).
+- Route-specific titles (`<= 60` chars), descriptions (`<= 155` chars), deduplicated local-SEO keywords, `robots` directives (`noindex` on missing dynamic fallback), canonical URLs (`https://thecreativeunit.in/...`), OpenGraph `1200×630` PNG cards (including dynamic `/services/[slug]/opengraph-image`), and Twitter `summary_large_image` cards.
+- Structured Schema.org JSON-LD (`LocalBusiness` with `openingHoursSpecification` + `founder.image` + `WebSite` root graph in `JsonLd.tsx`, plus per-route `BreadcrumbList`, `Service`, `ItemList`, `VideoObject`, `AboutPage`, `ContactPage`, `CollectionPage`).
 
 ---
 
 ## Repository Structure
 
-- [`app/`](./app/README.md) — App Router pages, Server Actions, `sitemap.ts`, `robots.ts`, and `opengraph-image.tsx` generators
+- [`app/`](./app/README.md) — App Router pages, Server Actions, `sitemap.ts`, `robots.ts`, `manifest.ts`, and `opengraph-image.tsx` generators
 - [`components/`](./components/README.md) — Reusable editorial, media, navigation, and form UI components
-- [`content/`](./content/README.md) — Typed site copy, services, client directory, cases, divisions, and collaborator roles
+- [`content/`](./content/README.md) — Typed site copy, services, client directory (`9` active + `11` earlier brands), channels, and collaborator roles (`cases.ts` archived locally in gitignored `hidden-content/`)
 - [`lib/`](./lib/README.md) — Zod schemas, bounded per-IP rate limiter, Cloudflare IP + n8n webhook helper, SEO/OG helpers, tracking, and WhatsApp URL builder
-- [`public/`](./public/README.md) — Official TCU logos and visual/reel poster assets
-- [`brand-info/`](./brand-info/README.md) — Brand identity, visual systems, services, divisions, clients, and operations pack
+- [`public/`](./public/README.md) — Official TCU logos, team & founder portraits, and visual/reel poster assets
+- [`brand-info/`](./brand-info/README.md) — Brand identity, visual systems, services, social channels, clients, and operations pack
 - [`doc/`](./doc/README.md) — Product Requirements Document (`TCU Website Update PRD.md`)
 - [`DECISIONS.md`](./DECISIONS.md) — Documented source conflicts, defaulted open questions, and `// TODO(decision)` notes
 
@@ -139,9 +138,9 @@ Every App Router page uses [`buildPageMetadata()`](./lib/seo.ts) and [`<PageJson
 ## Brand & Content Rules
 
 1. **Phone & WhatsApp:** Use `+91 77097 75505` only. Never publish `+91 98505 11502`.
-2. **Clients:** Text names only — never add client logos.
+2. **Clients:** Text names only — never add client logos. Active brands (`9`) and earlier brands (`11`) live together on `/clients`, while archived case study assets stay out of Git/production in gitignored `hidden-content/`.
 3. **No Public Pricing or Fabricated Proof:** Do not publish rate cards, packages, invented testimonials, statistics, or awards.
-4. **Visuals & Placeholders:** Daylight editorial imagery generated via Higgsfield (`gpt_image_2_6`) lives in `public/images/` for Hero, Showreel, Studio, and Featured Case covers; pending reel slots render natively as light-paper Brand Kit `<SteppedStripes />` cards via `ReelPlayer`. Keep `AI visual by TCU` attribution on AI films and visuals.
+4. **Visuals & Placeholders:** Daylight editorial imagery generated via Higgsfield (`gpt_image_2_6`) lives in `public/images/` for Hero, Showreel, Studio, Social Channel cards, and Join alongside the Team group photograph and Founder portrait; below-the-fold images/cards and `Footer` logo use lazy loading, and pending reel slots render natively as light-paper Brand Kit `<SteppedStripes />` cards via `ReelPlayer`. Keep `AI visual by TCU` attribution on AI films and visuals.
 5. **Founder Attribution:** `Shubham S. Toke, Founder & Head of Operations`.
 
 ---

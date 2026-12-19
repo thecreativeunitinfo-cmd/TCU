@@ -1,4 +1,4 @@
-# 04 — Team, Divisions & Collaborator Network
+# 04 — Team, Social Channels & Collaborator Network
 
 ## Core Team
 
@@ -17,7 +17,9 @@ The TCU crew operates with a part-time team largely made up of MGM University st
 
 ---
 
-## Four Divisions
+## Instagram Accounts & Social Channels
+
+TCU operates as one agency with distinct Instagram accounts and social channels showcased on `/about` (and `/channels/ai-productions` for AI reels):
 
 1. **`@thecreativeunit.in` (The Creative Unit)**
    - Official brand campaigns, monthly client retainers, and creative work.
@@ -31,8 +33,8 @@ The TCU crew operates with a part-time team largely made up of MGM University st
    - Wedding and event content, influencer management, and city culture & lifestyle content.
    - Instagram: https://www.instagram.com/unfiltered.tcu/
 
-4. **TCU AI Productions**
-   - The dedicated AI film and visual production division.
+4. **TCU AI Productions (`/channels/ai-productions`)**
+   - Dedicated AI film and visual production channel.
    - **First Showreel:** A 45-second historical film about Chhatrapati Sambhajinagar (Sambhajinagar) with **Marathi narration**, made with **Higgsfield**.
    - YouTube: https://www.youtube.com/@Thecreativeunit.In01
 

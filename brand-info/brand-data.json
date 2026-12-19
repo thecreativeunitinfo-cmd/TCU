@@ -132,7 +132,7 @@
     "Brand Management",
     "Event & Wedding Content"
   ],
-  "divisions": [
+  "channels": [
     {
       "name": "The Creative Unit",
       "handle": "@thecreativeunit.in",
@@ -155,7 +155,7 @@
       "name": "TCU AI Productions",
       "handle": "YouTube @Thecreativeunit.In01",
       "url": "https://www.youtube.com/@Thecreativeunit.In01",
-      "focus": "AI film division; first showreel is a 45-second historical film about Sambhajinagar with Marathi narration made with Higgsfield."
+      "focus": "AI film & visual channel; first showreel is a 45-second historical film about Sambhajinagar with Marathi narration made with Higgsfield."
     }
   ],
   "operations": {
@@ -167,31 +167,32 @@
     "founderContentRoadmap": "TCU Content Operating System (90-day roadmap with Shubham as the face)"
   },
   "currentProjectsNovDec2026": [
-    "Website live on Cloudflare Workers (Next.js/React/OpenNext, https://thecreativeunit.in/)",
+    "Website live on Cloudflare Workers (Next.js/React/OpenNext, https://thecreativeunit.in/) with structured /clients roster, /about social channels, per-page SEO, and visible SSR HTML",
     "Google Business Profile for Chhatrapati Sambhajinagar office",
     "LinkedIn company page",
     "MSME business loan application with Bank of Maharashtra (Bajrang Chowk branch)"
   ],
   "clients": [
-    { "name": "OMARA Furnishings", "sector": "Lifestyle & Retail", "handle": "omara_furnishings", "note": "Instagram strategy overhaul" },
-    { "name": "Tanwani's Kids Fun Zone", "sector": "Entertainment", "handle": "kidsfunzone22", "note": "3 locations (7 Hills, Osmanpura, Waluj)" },
-    { "name": "Kalasagar", "sector": "Entertainment", "handle": "kalasagar.official", "note": "Ultimate entertainment" },
-    { "name": "Nexora Homes", "sector": "Real Estate", "handle": "nex.orahomes", "note": "Homes" },
-    { "name": "Woodzone", "sector": "Lifestyle & Retail", "handle": "_wood_zone", "note": "Furniture and interiors" },
-    { "name": "Brain Booster", "sector": "Education", "handle": "rightbrainbooster", "note": "Build a strong foundation" },
-    { "name": "Sai Kids Wear", "sector": "Fashion & Apparel", "handle": "saikids.wear", "note": "Kids wear" },
-    { "name": "Rajwadi Fashion", "sector": "Fashion & Apparel", "handle": "rajwadi.fashion", "note": "Fashion retail" },
-    { "name": "Nisha Group", "sector": "Real Estate", "handle": "nisha.group.official", "note": "Real estate" },
-    { "name": "Jaingiri Travels", "sector": "Travel & Experiences", "handle": "jaingiritravels", "note": "Google Ads" },
-    { "name": "Dr. Gangwal's Homeocare", "sector": "Healthcare", "handle": "dr._gangwals_homeocare", "note": "Homeopathic care" },
-    { "name": "Rajwadi Fashion Mall", "sector": "Fashion & Apparel", "handle": "rajwadifashionmall", "note": "Fashion mall" },
-    { "name": "ToonToon Trampoline Park", "sector": "Entertainment", "handle": "toontoontrampoline_csn", "note": "Trampoline park" },
-    { "name": "Baba Textiles", "sector": "Fashion & Apparel", "handle": "babatextilesofficial", "note": "Textiles" },
-    { "name": "Nexora Renewables", "sector": "Renewable Energy", "handle": "nex.orarenewables", "note": "Renewable energy" },
-    { "name": "Sajan Sarita Millennium", "sector": "Fashion & Apparel", "handle": "sajansaritamillennium", "note": "Fashion showroom, API Corner" },
-    { "name": "Rajdarbar Menswear", "sector": "Fashion & Apparel", "handle": "rajdarbarmenswear", "note": "Menswear" },
-    { "name": "Rajdarbar Next Menswear", "sector": "Fashion & Apparel", "handle": "rajdarbarnextmenswear", "note": "Menswear" },
-    { "name": "Balle Balle Tandoori & Biryani", "sector": "Food & Hospitality", "handle": null, "note": "Launch strategy" }
+    { "name": "Nexora Homes", "sector": "Real Estate", "handle": "nex.orahomes", "status": "active", "note": "Homes" },
+    { "name": "Nexora Renewables", "sector": "Renewable Energy", "handle": "nex.orarenewables", "status": "active", "note": "Renewable energy" },
+    { "name": "Woodzone", "sector": "Lifestyle & Retail", "handle": "_wood_zone", "status": "active", "note": "Furniture and interiors" },
+    { "name": "Brain Booster", "sector": "Education", "handle": "rightbrainbooster", "status": "active", "note": "Build a strong foundation" },
+    { "name": "Nisha Group", "sector": "Real Estate", "handle": "nisha.group.official", "status": "active", "note": "Real estate" },
+    { "name": "Jaingiri Travels", "sector": "Travel & Experiences", "handle": "jaingiritravels", "status": "active", "note": "Google Ads" },
+    { "name": "Tanwani's Kids Fun Zone", "sector": "Entertainment", "handle": "kidsfunzone22", "status": "active", "note": "3 locations (7 Hills, Osmanpura, Waluj)" },
+    { "name": "Shubhangi Shoppee", "sector": "Lifestyle & Retail", "handle": null, "status": "active", "note": "Retail storefront presence and creative campaigns" },
+    { "name": "OMARA Furnishings", "sector": "Lifestyle & Retail", "handle": "omara_furnishings", "status": "active", "note": "Instagram strategy overhaul" },
+    { "name": "Rajdarbar Menswear", "sector": "Fashion & Apparel", "handle": "rajdarbarmenswear", "status": "past", "note": "Menswear" },
+    { "name": "Rajdarbar Next Menswear", "sector": "Fashion & Apparel", "handle": "rajdarbarnextmenswear", "status": "past", "note": "Menswear" },
+    { "name": "Sajan Sarita Millennium", "sector": "Fashion & Apparel", "handle": "sajansaritamillennium", "status": "past", "note": "Fashion showroom, API Corner" },
+    { "name": "Kalasagar", "sector": "Entertainment", "handle": "kalasagar.official", "status": "past", "note": "Ultimate entertainment" },
+    { "name": "Sai Kids Wear", "sector": "Fashion & Apparel", "handle": "saikids.wear", "status": "past", "note": "Kids wear" },
+    { "name": "Rajwadi Fashion", "sector": "Fashion & Apparel", "handle": "rajwadi.fashion", "status": "past", "note": "Fashion retail" },
+    { "name": "Rajwadi Fashion Mall", "sector": "Fashion & Apparel", "handle": "rajwadifashionmall", "status": "past", "note": "Fashion mall" },
+    { "name": "Dr. Gangwal's Homeocare", "sector": "Healthcare", "handle": "dr._gangwals_homeocare", "status": "past", "note": "Homeopathic care" },
+    { "name": "ToonToon Trampoline Park", "sector": "Entertainment", "handle": "toontoontrampoline_csn", "status": "past", "note": "Trampoline park" },
+    { "name": "Baba Textiles", "sector": "Fashion & Apparel", "handle": "babatextilesofficial", "status": "past", "note": "Textiles" },
+    { "name": "Balle Balle Tandoori & Biryani", "sector": "Food & Hospitality", "handle": null, "status": "past", "note": "Launch strategy" }
   ],
   "pipeline": [
     { "name": "Tulsi Gifts", "type": "Pitch" },
