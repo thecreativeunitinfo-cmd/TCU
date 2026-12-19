@@ -16,6 +16,12 @@ export interface Pillar {
   description: string;
 }
 
+export interface TeamPod {
+  title: string;
+  focus: string;
+  accent: string;
+}
+
 const rawSiteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://thecreativeunit.in";
 export const SITE_URL = rawSiteUrl.replace(/\/+$/, "");
@@ -210,6 +216,47 @@ export const siteConfig = {
       "The Creative Unit studio presence in Chhatrapati Sambhajinagar (Aurangabad)",
     officeCaption:
       "Visit-ready studio in Chhatrapati Sambhajinagar (Aurangabad), serving clients across Pune, Mumbai, and Nashik.",
+    teamEyebrow: "The Crew",
+    teamHeadline: "Meet The Creative Unit",
+    teamLead:
+      "A multidisciplinary team in Chhatrapati Sambhajinagar combining strategy, on-set cinematography, design, tech, and performance marketing under one roof.",
+    teamImageSrc: "/images/about/team-the-creative-unit.jpg",
+    teamImageAlt:
+      "The Creative Unit studio team collaborating together on brand campaigns and production planning",
+    teamCaption:
+      "The Creative Unit crew planning shoots, campaign calendars, and client rollouts together.",
+    teamPods: [
+      {
+        title: "Strategy & Client Partnerships",
+        focus: "Monthly roadmaps, brand positioning & showroom alignment",
+        accent: "#0466D1",
+      },
+      {
+        title: "Scripting & Creative Direction",
+        focus: "Hooks, reel concepts, on-camera storytelling & campaigns",
+        accent: "#EE00AE",
+      },
+      {
+        title: "Cinematography & Post",
+        focus: "On-location shoots, lighting, colour & short-form editing",
+        accent: "#F06522",
+      },
+      {
+        title: "Brand Design & Visuals",
+        focus: "Carousels, visual identities, print & AI-assisted frames",
+        accent: "#C600EE",
+      },
+      {
+        title: "Performance & Growth Ads",
+        focus: "Meta Ads, Google Ads, local lead funnels & reporting",
+        accent: "#7DCDCB",
+      },
+      {
+        title: "Web, Tech & Event Ops",
+        focus: "Custom web builds, launch activations & crew coordination",
+        accent: "#00112C",
+      },
+    ] satisfies TeamPod[],
   },
   homeCta: {
     eyebrow: "Start a Conversation",
