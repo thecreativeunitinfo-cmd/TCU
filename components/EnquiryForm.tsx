@@ -294,7 +294,7 @@ export function EnquiryForm({
                 onClick={() =>
                   setValue("service", title, { shouldValidate: true })
                 }
-                className={`min-h-[34px] rounded-full border px-3 py-1 text-[11px] font-bold transition ${
+                className={`min-h-[40px] rounded-full border px-3.5 py-2 text-[11px] font-bold transition ${
                   active
                     ? "border-blue bg-blue text-white"
                     : "border-navy/15 bg-paper text-navy hover:border-blue hover:text-blue"

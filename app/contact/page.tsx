@@ -24,7 +24,7 @@ const EnquiryForm = dynamic(
 );
 
 export const metadata = buildPageMetadata({
-  title: "Contact Studio — Chhatrapati Sambhajinagar, Pune & Mumbai",
+  title: "Contact Studio — Sambhajinagar & Pune",
   description:
     "Enquire with The Creative Unit in Naralibag, Chhatrapati Sambhajinagar (+91 77097 75505) for branding, reels, digital marketing & ads across Maharashtra.",
   path: "/contact",
@@ -174,7 +174,7 @@ export default function ContactPage() {
                       />
                     </div>
 
-                    <div className="flex items-start justify-between gap-3">
+                    <div className="flex flex-wrap items-start justify-between gap-2.5">
                       <div className="flex min-w-0 items-start gap-3">
                         <Mail className="mt-0.5 h-4 w-4 shrink-0 text-magenta" />
                         <div className="min-w-0">
@@ -183,7 +183,7 @@ export default function ContactPage() {
                           </p>
                           <a
                             href={siteConfig.contact.emailHref}
-                            className="break-all font-bold text-navy hover:text-blue"
+                            className="break-words text-[13px] font-bold text-navy hover:text-blue sm:text-sm"
                           >
                             {siteConfig.contact.email}
                           </a>

@@ -30,10 +30,11 @@ export function ServiceRow({
         whileTap={{ scale: 0.98 }}
         viewport={{ once: true, amount: 0.08 }}
         transition={{ duration: 0.4, delay: staggerDelay, ease: EASE }}
+        className="min-w-0"
       >
         <Link
           href={`/services/${service.slug}`}
-          className="group relative flex h-full items-center justify-between gap-3 overflow-hidden rounded-[14px] border-[1.5px] border-navy/15 bg-white px-4 py-3.5 transition-colors duration-200 hover:border-blue hover:bg-paper md:flex-col md:items-stretch md:justify-between md:p-5 lg:p-6"
+          className="group relative flex h-full min-w-0 items-center justify-between gap-3 overflow-hidden rounded-[14px] border-[1.5px] border-navy/15 bg-white px-4 py-3.5 transition-colors duration-200 hover:border-blue hover:bg-paper md:flex-col md:items-stretch md:justify-between md:p-5 lg:p-6"
         >
           <span
             aria-hidden="true"
@@ -41,12 +42,12 @@ export function ServiceRow({
           />
 
           {/* Mobile: Compact Numbered Strip | Desktop: Header Number + Arrow */}
-          <div className="flex min-w-0 items-center gap-3 md:w-full md:items-start md:justify-between">
-            <span className="font-display text-lg leading-none tracking-wide text-blue transition-transform duration-200 group-hover:scale-105 md:text-2xl">
+          <div className="flex min-w-0 flex-1 items-center gap-3 md:w-full md:flex-none md:items-start md:justify-between">
+            <span className="shrink-0 font-display text-lg leading-none tracking-wide text-blue transition-transform duration-200 group-hover:scale-105 md:text-2xl">
               {service.number}
             </span>
 
-            <h3 className="min-w-0 truncate font-sans text-sm font-extrabold leading-snug text-navy transition group-hover:text-blue md:hidden">
+            <h3 className="min-w-0 font-sans text-sm font-extrabold leading-snug text-navy transition group-hover:text-blue md:hidden">
               {service.title}
             </h3>
 
@@ -85,6 +86,7 @@ export function ServiceRow({
       whileTap={{ scale: 0.99 }}
       viewport={{ once: true, amount: 0.1 }}
       transition={{ duration: 0.4, delay: staggerDelay, ease: EASE }}
+      className="min-w-0"
     >
       <Link
         href={`/services/${service.slug}`}

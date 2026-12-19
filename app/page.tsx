@@ -142,7 +142,7 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="grid gap-3 md:grid-cols-2 md:gap-4 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4 lg:grid-cols-4">
               {services.map((service, idx) => (
                 <ServiceRow
                   key={service.slug}
