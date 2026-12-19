@@ -45,7 +45,7 @@ export function SectorGrid({ limit, variant = "grid" }: SectorGridProps) {
               }}
             >
               <Link
-                href={`/clients#sector-${sector.slug}`}
+                href={`/clients?sector=${sector.slug}`}
                 className="group inline-flex min-h-[46px] items-center gap-2.5 rounded-full border-[1.5px] border-navy/15 bg-white px-5 py-2.5 text-sm font-bold text-navy transition hover:border-blue hover:bg-paper"
               >
                 <span
@@ -81,7 +81,7 @@ export function SectorGrid({ limit, variant = "grid" }: SectorGridProps) {
             }}
           >
             <Link
-              href={`/clients#sector-${sector.slug}`}
+              href={`/clients?sector=${sector.slug}`}
               className="group flex min-h-[172px] flex-col justify-between rounded-[14px] border-[1.5px] border-navy/15 bg-white p-6 transition-colors hover:border-blue sm:p-7"
             >
               <div className="flex items-center justify-between">

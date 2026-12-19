@@ -27,9 +27,17 @@ export function WorkClientsExplorer() {
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [sectorFilter, setSectorFilter] = useState<string>("all");
 
-  // Support deep links like /work#sector-real-estate or /work#earlier-brands
+  // Read initial ?sector= or #sector- filter state without auto-scrolling the page.
   useEffect(() => {
-    const syncFromHash = () => {
+    const syncFromUrl = () => {
+      const params = new URLSearchParams(window.location.search);
+      const querySector = params.get("sector");
+      if (querySector && sectors.some((s) => s.slug === querySector)) {
+        setSectorFilter(querySector);
+        setStatusFilter("all");
+        return;
+      }
+
       const hash = window.location.hash;
       if (hash === "#earlier-brands") {
         setStatusFilter("past");
@@ -48,9 +56,9 @@ export function WorkClientsExplorer() {
       }
     };
 
-    syncFromHash();
-    window.addEventListener("hashchange", syncFromHash);
-    return () => window.removeEventListener("hashchange", syncFromHash);
+    syncFromUrl();
+    window.addEventListener("hashchange", syncFromUrl);
+    return () => window.removeEventListener("hashchange", syncFromUrl);
   }, [sectors]);
 
   const filteredBrands = useMemo(() => {

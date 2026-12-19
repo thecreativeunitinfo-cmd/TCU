@@ -35,7 +35,7 @@
   html {
     background-color: #ffffff;
     color: #00112c;
-    scroll-behavior: smooth;
+    overflow-anchor: none;
     scroll-padding-top: 5.5rem;
   }
 
@@ -45,6 +45,7 @@
     font-family: var(--font-montserrat), system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-anchor: none;
     overflow-x: clip;
   }
 
