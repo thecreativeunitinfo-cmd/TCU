@@ -31,11 +31,18 @@ export function WorkClientsExplorer() {
   useEffect(() => {
     const syncFromUrl = () => {
       const params = new URLSearchParams(window.location.search);
-      const querySector = params.get("sector");
-      if (querySector && sectors.some((s) => s.slug === querySector)) {
-        setSectorFilter(querySector);
-        setStatusFilter("all");
-        return;
+      const querySector = params.get("sector")?.trim();
+      if (querySector) {
+        const matchedSector = sectors.find(
+          (s) =>
+            s.slug === querySector.toLowerCase() ||
+            s.name.toLowerCase() === querySector.toLowerCase()
+        );
+        if (matchedSector) {
+          setSectorFilter(matchedSector.slug);
+          setStatusFilter("all");
+          return;
+        }
       }
 
       const hash = window.location.hash;

@@ -31,7 +31,7 @@ export function MobileMenu({ open, pathname, onClose }: MobileMenuProps) {
     };
   }, [open, onClose]);
 
-  const links = [{ label: "Home", href: "/" }, ...siteConfig.nav];
+  const links = siteConfig.nav;
 
   return (
     <AnimatePresence>
