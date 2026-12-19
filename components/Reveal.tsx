@@ -24,10 +24,11 @@ export function Reveal({
 
   return (
     <motion.div
-      initial={{ y: yOffset, scale: 0.99 }}
+      initial={false}
       whileInView={{ y: 0, scale: 1 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+      data-y-offset={yOffset}
       className={className}
     >
       {children}

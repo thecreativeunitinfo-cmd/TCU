@@ -28,6 +28,7 @@ export function Footer() {
                 alt={siteConfig.logoAlt}
                 width={190}
                 height={52}
+                loading="lazy"
                 className="h-11 w-auto"
               />
             </Link>
