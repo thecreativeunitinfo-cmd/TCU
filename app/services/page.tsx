@@ -85,10 +85,10 @@ export default function ServicesPage() {
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
-                href="/work"
+                href="/clients"
                 className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border-[1.5px] border-navy/25 bg-white px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-navy transition hover:border-blue hover:text-blue"
               >
-                See work in action
+                Browse client roster
               </Link>
             </div>
           </div>

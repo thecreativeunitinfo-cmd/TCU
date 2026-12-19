@@ -6,6 +6,6 @@ export const contentType = "image/png";
 export default function OpenGraphImage() {
   return renderTcuOgImage(
     "Clients",
-    "Brands partnered with The Creative Unit across Maharashtra."
+    "Active brand retainers & collaborations across Maharashtra."
   );
 }

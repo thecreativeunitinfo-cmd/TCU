@@ -5,7 +5,7 @@ export const contentType = "image/png";
 
 export default function OpenGraphImage() {
   return renderTcuOgImage(
-    "Our Work",
-    "Real client campaigns across fashion, retail, real estate & energy."
+    "Work & Clients",
+    "Active brand retainers & collaborations across Maharashtra."
   );
 }

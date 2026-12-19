@@ -9,8 +9,8 @@ import {
   buildServiceSchema,
 } from "@/lib/seo";
 import { getAllServiceSlugParams, getServiceBySlug } from "@/content/services";
-import { getCasesByService } from "@/content/cases";
-import { CaseCard } from "@/components/CaseCard";
+import { getBrandsByService } from "@/content/brands";
+import { BrandCard } from "@/components/BrandCard";
 import { PageJsonLd } from "@/components/PageJsonLd";
 
 interface ServiceDetailProps {
@@ -54,7 +54,7 @@ export default async function ServiceDetailPage({
     notFound();
   }
 
-  const relatedCases = getCasesByService(service.slug);
+  const relatedBrands = getBrandsByService(service.slug);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
@@ -113,10 +113,10 @@ export default async function ServiceDetailPage({
             <ArrowUpRight className="h-4 w-4" />
           </Link>
           <Link
-            href="/work"
+            href="/clients"
             className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-navy/25 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-navy transition hover:border-blue hover:text-blue sm:w-auto"
           >
-            Browse client work
+            Browse client roster
           </Link>
         </div>
       </header>
@@ -173,7 +173,7 @@ export default async function ServiceDetailPage({
         </div>
       </section>
 
-      {/* Related Cases */}
+      {/* Related Brands */}
       <section className="pt-12 sm:pt-16">
         <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
@@ -185,18 +185,18 @@ export default async function ServiceDetailPage({
             </h2>
           </div>
           <Link
-            href="/work"
+            href="/clients"
             className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.16em] text-blue hover:underline"
           >
-            View all selected work
+            View all brand partners
             <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>
 
-        {relatedCases.length > 0 ? (
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {relatedCases.map((item, idx) => (
-              <CaseCard key={item.slug} item={item} index={idx} />
+        {relatedBrands.length > 0 ? (
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {relatedBrands.slice(0, 6).map((brand) => (
+              <BrandCard key={brand.slug} brand={brand} />
             ))}
           </div>
         ) : (
@@ -204,12 +204,12 @@ export default async function ServiceDetailPage({
             <p className="text-sm text-navy">
               See how we pair {service.title} with our full production workflow
               across our{" "}
-              <Link href="/work" className="font-bold text-blue underline">
-                client showcase
+              <Link href="/clients" className="font-bold text-blue underline">
+                client roster
               </Link>{" "}
               and{" "}
               <Link
-                href="/divisions/ai-productions"
+                href="/channels/ai-productions"
                 className="font-bold text-blue underline"
               >
                 TCU AI Productions

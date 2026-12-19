@@ -1,11 +1,10 @@
 import React from "react";
-import { brands } from "@/content/brands";
+import { getActiveBrands, getPastBrands } from "@/content/brands";
 
 // Client names appear as TEXT ONLY across both marquees (no client logos).
 export function NameMarquee() {
-  const midpoint = Math.ceil(brands.length / 2);
-  const rowOne = brands.slice(0, midpoint);
-  const rowTwo = brands.slice(midpoint);
+  const rowOne = getActiveBrands();
+  const rowTwo = getPastBrands();
 
   return (
     <section

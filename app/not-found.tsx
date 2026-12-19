@@ -38,10 +38,10 @@ export default function NotFound() {
             <ArrowUpRight className="h-4 w-4" />
           </Link>
           <Link
-            href="/work"
+            href="/clients"
             className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-navy/25 bg-white px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-navy transition hover:border-blue hover:text-blue sm:w-auto"
           >
-            Our Work
+            Our Clients
           </Link>
           <Link
             href="/contact"
