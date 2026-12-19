@@ -45,6 +45,21 @@ export function JsonLd() {
           name: city,
         })),
         knowsAbout: siteConfig.founder.focusAreas,
+        openingHoursSpecification: [
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+            ],
+            opens: "10:00",
+            closes: "19:00",
+          },
+        ],
         sameAs: [
           siteConfig.socials.instagramMain.url,
           siteConfig.socials.instagramInside.url,

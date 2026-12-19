@@ -12,7 +12,7 @@ import { ReelPlayer } from "@/components/ReelPlayer";
 import { PageJsonLd } from "@/components/PageJsonLd";
 
 export const metadata = buildPageMetadata({
-  title: "TCU AI Productions — AI Brand Films & Speculative Ad Studio",
+  title: "TCU AI Productions — AI Films & Ad Studio",
   description:
     "TCU AI Productions builds AI brand films, commercial ad concepts, and bespoke AI visuals, featuring our 45-second Marathi film on Sambhajinagar.",
   path: "/channels/ai-productions",

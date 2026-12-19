@@ -31,7 +31,7 @@ const ServicesExplorer = dynamic(
 const Steps = dynamic(() => import("@/components/Steps").then((m) => m.Steps));
 
 export const metadata = buildPageMetadata({
-  title: "Services 2026 — 13 Brand, Content & Performance Capabilities",
+  title: "Services 2026 — Brand, Content & Ads",
   description:
     "All 13 Services 2026 by The Creative Unit: social media, brand strategy, Meta & Google Ads, SEO, ad films, AI films, design, web dev & events.",
   path: "/services",
