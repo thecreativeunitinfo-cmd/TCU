@@ -11,7 +11,6 @@ export interface BrandItem {
   instagramUrl: string | null;
   note: string;
   servicesDelivered: string[];
-  hasFullCase: boolean;
   status: BrandStatus;
 }
 
@@ -37,7 +36,6 @@ export const brands: BrandItem[] = [
       "performance-marketing",
       "creative-graphic-design",
     ],
-    hasFullCase: false,
     status: "active",
   },
   {
@@ -54,7 +52,6 @@ export const brands: BrandItem[] = [
       "creative-graphic-design",
       "brand-management",
     ],
-    hasFullCase: true,
     status: "active",
   },
   {
@@ -70,7 +67,6 @@ export const brands: BrandItem[] = [
       "video-content-production",
       "creative-graphic-design",
     ],
-    hasFullCase: false,
     status: "active",
   },
   {
@@ -82,7 +78,6 @@ export const brands: BrandItem[] = [
     instagramUrl: "https://www.instagram.com/rightbrainbooster/",
     note: "Education brand focused on building a strong foundation through parent-focused creatives.",
     servicesDelivered: ["digital-marketing", "creative-graphic-design"],
-    hasFullCase: false,
     status: "active",
   },
   {
@@ -98,7 +93,6 @@ export const brands: BrandItem[] = [
       "creative-graphic-design",
       "brand-management",
     ],
-    hasFullCase: false,
     status: "active",
   },
   {
@@ -114,7 +108,6 @@ export const brands: BrandItem[] = [
       "digital-marketing",
       "creative-graphic-design",
     ],
-    hasFullCase: true,
     status: "active",
   },
   {
@@ -131,7 +124,6 @@ export const brands: BrandItem[] = [
       "influencer-marketing",
       "event-wedding-content",
     ],
-    hasFullCase: true,
     status: "active",
   },
   {
@@ -147,7 +139,6 @@ export const brands: BrandItem[] = [
       "creative-graphic-design",
       "brand-management",
     ],
-    hasFullCase: false,
     status: "active",
   },
   {
@@ -164,7 +155,6 @@ export const brands: BrandItem[] = [
       "creative-graphic-design",
       "video-content-production",
     ],
-    hasFullCase: true,
     status: "active",
   },
 
@@ -183,7 +173,6 @@ export const brands: BrandItem[] = [
       "brand-management",
       "creative-graphic-design",
     ],
-    hasFullCase: true,
     status: "past",
   },
   {
@@ -199,7 +188,6 @@ export const brands: BrandItem[] = [
       "video-content-production",
       "brand-management",
     ],
-    hasFullCase: false,
     status: "past",
   },
   {
@@ -216,7 +204,6 @@ export const brands: BrandItem[] = [
       "influencer-marketing",
       "creative-graphic-design",
     ],
-    hasFullCase: true,
     status: "past",
   },
   {
@@ -228,7 +215,6 @@ export const brands: BrandItem[] = [
     instagramUrl: "https://www.instagram.com/babatextilesofficial/",
     note: "Textile & apparel retail storytelling across reels and catalogue graphics.",
     servicesDelivered: ["digital-marketing", "creative-graphic-design"],
-    hasFullCase: false,
     status: "past",
   },
   {
@@ -244,7 +230,6 @@ export const brands: BrandItem[] = [
       "video-content-production",
       "influencer-marketing",
     ],
-    hasFullCase: false,
     status: "past",
   },
   {
@@ -256,7 +241,6 @@ export const brands: BrandItem[] = [
     instagramUrl: "https://www.instagram.com/saikids.wear/",
     note: "Kids fashion retail reels, seasonal collections, and festive store visuals.",
     servicesDelivered: ["digital-marketing", "video-content-production"],
-    hasFullCase: false,
     status: "past",
   },
   {
@@ -268,7 +252,6 @@ export const brands: BrandItem[] = [
     instagramUrl: "https://www.instagram.com/rajwadi.fashion/",
     note: "Retail fashion storytelling and collection carousels.",
     servicesDelivered: ["digital-marketing", "creative-graphic-design"],
-    hasFullCase: false,
     status: "past",
   },
   {
@@ -280,7 +263,6 @@ export const brands: BrandItem[] = [
     instagramUrl: "https://www.instagram.com/rajwadifashionmall/",
     note: "Large-format apparel mall campaigns and festive shopping reels.",
     servicesDelivered: ["digital-marketing", "video-content-production"],
-    hasFullCase: false,
     status: "past",
   },
   {
@@ -296,7 +278,6 @@ export const brands: BrandItem[] = [
       "event-wedding-content",
       "video-content-production",
     ],
-    hasFullCase: false,
     status: "past",
   },
   {
@@ -312,7 +293,6 @@ export const brands: BrandItem[] = [
       "creative-graphic-design",
       "video-content-production",
     ],
-    hasFullCase: false,
     status: "past",
   },
   {
@@ -328,7 +308,6 @@ export const brands: BrandItem[] = [
       "digital-marketing",
       "creative-graphic-design",
     ],
-    hasFullCase: false,
     status: "past",
   },
 ];
