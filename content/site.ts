@@ -107,9 +107,7 @@ export const siteConfig = {
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
     { label: "Services", href: "/services" },
-    { label: "Work", href: "/work" },
     { label: "Clients", href: "/clients" },
-    { label: "Divisions", href: "/divisions" },
     { label: "Join", href: "/join" },
     { label: "Contact", href: "/contact" },
   ] satisfies NavItem[],
@@ -125,7 +123,7 @@ export const siteConfig = {
       "The Creative Unit sunlit portrait studio overlooking the city with cinema camera rig",
     heroImageCaption: "Strategy · Content · Marketing · Production",
     primaryCta: { label: "Start a project", href: "/contact" },
-    secondaryCta: { label: "Explore our work", href: "/work" },
+    secondaryCta: { label: "Explore our clients", href: "/clients" },
   },
   showreel: {
     eyebrow: "Agency Showreel",

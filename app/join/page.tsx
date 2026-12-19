@@ -80,10 +80,10 @@ export default function JoinPage() {
                   <ArrowDown className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <Link
-                  href="/divisions"
+                  href="/about#channels"
                   className="inline-flex min-h-[46px] items-center justify-center rounded-full border-[1.5px] border-navy/25 bg-white px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-navy transition hover:border-blue hover:text-blue"
                 >
-                  Explore our 4 divisions
+                  Explore our channels
                 </Link>
               </div>
             </header>

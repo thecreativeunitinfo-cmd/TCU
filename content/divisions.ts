@@ -74,9 +74,9 @@ export const divisions: DivisionItem[] = [
     slug: "ai-productions",
     name: "TCU AI Productions",
     handle: "YouTube @Thecreativeunit.In01",
-    platform: "YouTube & AI Film Studio",
+    platform: "YouTube",
     url: "https://www.youtube.com/@Thecreativeunit.In01",
-    internalHref: "/divisions/ai-productions",
+    internalHref: "/channels/ai-productions",
     accentColor: "#7DCDCB",
     tagline: "AI Films, Speculative Ad Concepts & Visual Worlds",
     coverImage: "/images/showreel/ai-productions-sambhajinagar.jpg",
@@ -84,7 +84,7 @@ export const divisions: DivisionItem[] = [
       "TCU AI Productions Marathi historical film still — AI visual by TCU",
     coverBadge: "AI visual by TCU",
     description:
-      "Our dedicated AI film and visual production unit—home to the 45-second Marathi historical film on Chhatrapati Sambhajinagar crafted with Higgsfield.",
+      "Our dedicated AI film and visual channel—home to the 45-second Marathi historical film on Chhatrapati Sambhajinagar crafted with Higgsfield.",
     highlights: [
       "45-second Marathi historical film on Chhatrapati Sambhajinagar",
       "AI-generated brand ad concepts & visual films",

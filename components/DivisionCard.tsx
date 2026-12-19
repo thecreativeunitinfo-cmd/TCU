@@ -73,7 +73,7 @@ export function DivisionCard({
               href={division.internalHref}
               className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-blue transition hover:text-navy"
             >
-              Explore division &amp; film
+              Watch AI showreel
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           ) : (
@@ -174,7 +174,7 @@ export function DivisionCard({
               href={division.internalHref}
               className="group/btn inline-flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-full bg-navy px-5 py-2.5 text-xs font-extrabold uppercase tracking-[0.14em] text-white transition hover:bg-blue sm:w-auto"
             >
-              Explore division &amp; showreel
+              Watch AI showreel
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
             </Link>
           </motion.div>

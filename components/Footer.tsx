@@ -62,7 +62,7 @@ export function Footer() {
                 ))}
                 <li>
                   <Link
-                    href="/divisions/ai-productions"
+                    href="/channels/ai-productions"
                     className="transition hover:text-lime"
                   >
                     TCU AI Productions

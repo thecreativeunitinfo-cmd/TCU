@@ -1,7 +1,7 @@
 import React from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import {
   buildBreadcrumbSchema,
   buildPageMetadata,
@@ -11,8 +11,6 @@ import {
 } from "@/lib/seo";
 import { siteConfig } from "@/content/site";
 import { services } from "@/content/services";
-import { cases } from "@/content/cases";
-import { divisions } from "@/content/divisions";
 import { Hero } from "@/components/Hero";
 import { HashRedirect } from "@/components/HashRedirect";
 import { NameMarquee } from "@/components/NameMarquee";
@@ -38,15 +36,7 @@ const SectorGrid = dynamic(() =>
   import("@/components/SectorGrid").then((m) => m.SectorGrid)
 );
 
-const CaseCard = dynamic(() =>
-  import("@/components/CaseCard").then((m) => m.CaseCard)
-);
-
 const Steps = dynamic(() => import("@/components/Steps").then((m) => m.Steps));
-
-const DivisionCard = dynamic(() =>
-  import("@/components/DivisionCard").then((m) => m.DivisionCard)
-);
 
 export const metadata = buildPageMetadata({
   title: siteConfig.name,
@@ -62,8 +52,6 @@ export const metadata = buildPageMetadata({
 });
 
 export default function HomePage() {
-  const featuredCases = cases.filter((c) => c.featuredOnHome).slice(0, 3);
-
   return (
     <>
       <PageJsonLd
@@ -209,7 +197,7 @@ export default function HomePage() {
                 href="/clients"
                 className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.14em] text-blue transition hover:text-navy"
               >
-                Explore all client sectors
+                Explore all clients &amp; sectors
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </div>
@@ -220,51 +208,6 @@ export default function HomePage() {
       </section>
 
       <NameMarquee />
-
-      {/* Selected Work */}
-      <section className="tcu-lazy-section border-b border-navy/12 bg-white py-12 sm:py-18 lg:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div className="space-y-2">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
-                  Selected Work
-                </p>
-                <h2 className="font-display text-3xl uppercase leading-none text-navy sm:text-4xl lg:text-5xl">
-                  Proof Across Categories
-                </h2>
-              </div>
-              <Link
-                href="/work"
-                className="inline-flex min-h-[42px] w-fit items-center justify-center gap-1.5 rounded-full border-[1.5px] border-navy/25 bg-white px-5 py-2.5 text-xs font-extrabold uppercase tracking-[0.14em] text-navy transition hover:border-blue hover:text-blue"
-              >
-                View all cases &amp; brands
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </div>
-
-            {/* Mobile horizontal swipe track, Desktop 3-column grid */}
-            <div className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:pb-0 lg:grid-cols-3">
-              {featuredCases.map((item, idx) => (
-                <CaseCard
-                  key={item.slug}
-                  item={item}
-                  index={idx}
-                  featured={idx === 0}
-                  className="w-[82vw] shrink-0 snap-start sm:w-[68vw] md:w-auto md:shrink"
-                />
-              ))}
-            </div>
-
-            <p className="mt-3 flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] text-blue md:hidden">
-              <span>
-                Swipe for {featuredCases[1]?.brandName ?? "more cases"}
-              </span>
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </p>
-          </Reveal>
-        </div>
-      </section>
 
       {/* How We Work */}
       <section className="tcu-lazy-section border-b border-navy/12 bg-paper py-12 sm:py-18 lg:py-20">
@@ -284,44 +227,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Creative Divisions — 4-Column Visual Grid */}
-      <section className="tcu-lazy-section border-b border-navy/12 bg-white py-12 sm:py-18 lg:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div className="space-y-2">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
-                  Creative Divisions
-                </p>
-                <h2 className="font-display text-3xl uppercase leading-none text-navy sm:text-4xl lg:text-5xl">
-                  Four Lenses Inside One Unit
-                </h2>
-              </div>
-              <Link
-                href="/divisions"
-                className="inline-flex min-h-[42px] w-fit items-center justify-center gap-1.5 rounded-full border-[1.5px] border-navy/25 bg-white px-5 py-2.5 text-xs font-extrabold uppercase tracking-[0.14em] text-navy transition hover:border-blue hover:text-blue"
-              >
-                Explore all divisions
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </div>
-
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {divisions.map((division, idx) => (
-                <DivisionCard
-                  key={division.slug}
-                  division={division}
-                  compact
-                  index={idx}
-                />
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
       {/* Collaborator Network Band */}
-      <section className="tcu-lazy-section bg-paper py-12 sm:py-16">
+      <section className="tcu-lazy-section bg-white py-12 sm:py-16">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
           <div className="max-w-2xl space-y-2.5">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
