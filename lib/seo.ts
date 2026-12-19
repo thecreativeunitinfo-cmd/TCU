@@ -1,14 +1,27 @@
 import type { Metadata } from "next";
 import { SITE_URL, siteConfig } from "@/content/site";
+import { brands } from "@/content/brands";
 
-export const CORE_SEO_KEYWORDS = [
-  "The Creative Unit",
-  "TCU",
-  "creative agency Chhatrapati Sambhajinagar",
-  "digital marketing agency Aurangabad",
-  "brand management Maharashtra",
-  "reel production Pune Mumbai Nashik",
-];
+const BRAND_SEO_KEYWORDS = brands.map((brand) => brand.name);
+
+export const CORE_SEO_KEYWORDS = Array.from(
+  new Set([
+    "The Creative Unit",
+    "the creative unit",
+    "TCU",
+    "tcu",
+    "Shubham S. Toke",
+    "Shubham S Toke",
+    "Shubham Toke",
+    "Yash Ghodele",
+    "Mixtape Club",
+    "creative agency Chhatrapati Sambhajinagar",
+    "digital marketing agency Aurangabad",
+    "brand management Maharashtra",
+    "reel production Pune Mumbai Nashik",
+    ...BRAND_SEO_KEYWORDS,
+  ])
+);
 
 interface PageMetadataOptions {
   title: string;
@@ -39,7 +52,7 @@ export function buildPageMetadata({
   const canonicalUrl = canonicalForPath(path);
   const fullTitle =
     path === "/"
-      ? `${siteConfig.name} — ${siteConfig.positioning}`
+      ? `${siteConfig.name} — Brand, Content & Digital Marketing Agency`
       : `${title} | ${siteConfig.name}`;
   const mergedKeywords = Array.from(
     new Set([...keywords, ...CORE_SEO_KEYWORDS])
@@ -180,38 +193,6 @@ export function buildServiceSchema({
         },
       })),
     },
-  };
-}
-
-export function buildCaseStudySchema({
-  name,
-  description,
-  slug,
-  sector,
-  imagePath,
-  servicesUsed,
-}: {
-  name: string;
-  description: string;
-  slug: string;
-  sector: string;
-  imagePath: string;
-  servicesUsed: string[];
-}) {
-  const url = canonicalForPath(`/work/${slug}`);
-  return {
-    "@context": "https://schema.org",
-    "@type": "CreativeWork",
-    "@id": `${url}#case-study`,
-    name,
-    headline: name,
-    description,
-    url,
-    image: `${SITE_URL}${imagePath}`,
-    genre: sector,
-    keywords: [sector, ...servicesUsed].join(", "),
-    creator: { "@id": `${SITE_URL}/#organization` },
-    publisher: { "@id": `${SITE_URL}/#organization` },
   };
 }
 

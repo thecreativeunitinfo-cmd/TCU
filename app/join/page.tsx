@@ -23,7 +23,7 @@ const JoinShowcase = dynamic(
 );
 
 export const metadata = buildPageMetadata({
-  title: "Join The Unit — Freelance & Production Collaborator Network",
+  title: "Join The Unit — Creator & Crew Network",
   description:
     "Join The Creative Unit collaborator network for creators, photographers, videographers, editors, designers & developers in Maharashtra.",
   path: "/join",

@@ -9,7 +9,9 @@ const ROUTE_IMAGES: Record<string, string[]> = {
   ],
   "/about": [
     `${SITE_URL}/images/about/studio-chhatrapati-sambhajinagar.jpg`,
+    `${SITE_URL}${siteConfig.about.teamImageSrc}`,
     `${SITE_URL}${siteConfig.founder.imageSrc}`,
+    `${SITE_URL}/images/divisions/unfiltered-tcu.jpg`,
   ],
   "/channels/ai-productions": [
     `${SITE_URL}/images/showreel/ai-productions-sambhajinagar.jpg`,

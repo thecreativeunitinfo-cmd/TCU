@@ -11,7 +11,7 @@ import { WorkClientsExplorer } from "@/components/WorkClientsExplorer";
 import { PageJsonLd } from "@/components/PageJsonLd";
 
 export const metadata = buildPageMetadata({
-  title: "Clients — Active Retainers & Brand Directory",
+  title: "Client Brands & Active Retainers",
   description:
     "Browse active brand retainers and past creative collaborations across Real Estate, Retail, Renewable Energy, Entertainment, Travel, Education & Fashion.",
   path: "/clients",
