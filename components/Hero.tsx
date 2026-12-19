@@ -8,8 +8,6 @@ import { ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/content/site";
 import { HeroMotionDecor } from "@/components/HeroMotionDecor";
 
-const EASE = [0.22, 1, 0.36, 1] as const;
-
 export function Hero() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const { scrollYProgress } = useScroll({
@@ -32,52 +30,23 @@ export function Hero() {
           {/* Left Editorial Column */}
           <div className="space-y-6 lg:col-span-7">
             <h1 className="space-y-0.5">
-              <span className="block overflow-hidden">
-                <motion.span
-                  initial={{ y: "100%" }}
-                  animate={{ y: "0%" }}
-                  transition={{ duration: 0.6, ease: EASE }}
-                  className="block font-display text-5xl uppercase leading-[0.95] tracking-wide text-navy sm:text-6xl lg:text-7xl xl:text-[5.25rem]"
-                >
-                  {siteConfig.hero.headlineLine1}
-                </motion.span>
+              <span className="block font-display text-5xl uppercase leading-[0.95] tracking-wide text-navy sm:text-6xl lg:text-7xl xl:text-[5.25rem]">
+                {siteConfig.hero.headlineLine1}
               </span>
-              <span className="block overflow-hidden">
-                <motion.span
-                  initial={{ y: "100%" }}
-                  animate={{ y: "0%" }}
-                  transition={{ duration: 0.65, delay: 0.08, ease: EASE }}
-                  className="block font-display text-5xl uppercase leading-[0.95] tracking-wide text-navy sm:text-6xl lg:text-7xl xl:text-[5.25rem]"
-                >
-                  {siteConfig.hero.headlineAccent}
-                </motion.span>
+              <span className="block font-display text-5xl uppercase leading-[0.95] tracking-wide text-navy sm:text-6xl lg:text-7xl xl:text-[5.25rem]">
+                {siteConfig.hero.headlineAccent}
               </span>
             </h1>
 
-            <motion.p
-              initial={{ y: 14 }}
-              animate={{ y: 0 }}
-              transition={{ duration: 0.55, delay: 0.14, ease: EASE }}
-              className="max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg"
-            >
+            <p className="max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
               {siteConfig.hero.intro}
-            </motion.p>
+            </p>
 
-            <motion.p
-              initial={{ y: 12 }}
-              animate={{ y: 0 }}
-              transition={{ duration: 0.5, delay: 0.18, ease: EASE }}
-              className="text-[11px] font-bold uppercase tracking-[0.16em] text-navy sm:text-xs"
-            >
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-navy sm:text-xs">
               {siteConfig.positioning}
-            </motion.p>
+            </p>
 
-            <motion.div
-              initial={{ y: 14 }}
-              animate={{ y: 0 }}
-              transition={{ duration: 0.55, delay: 0.22, ease: EASE }}
-              className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
-            >
+            <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
               <motion.div
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
@@ -104,7 +73,7 @@ export function Hero() {
                   {siteConfig.hero.secondaryCta.label}
                 </Link>
               </motion.div>
-            </motion.div>
+            </div>
 
             <div className="border-t border-navy/12 pt-5">
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-navy/85 sm:text-xs sm:tracking-[0.18em]">
@@ -114,13 +83,7 @@ export function Hero() {
           </div>
 
           {/* Right Vertical Portrait Studio Frame with Magenta Offset Shadow */}
-          <motion.div
-            style={{ y: frameY }}
-            initial={{ y: 20, scale: 0.98 }}
-            animate={{ y: 0, scale: 1 }}
-            transition={{ duration: 0.65, delay: 0.12, ease: EASE }}
-            className="lg:col-span-5"
-          >
+          <motion.div style={{ y: frameY }} className="lg:col-span-5">
             <div className="tcu-offset-magenta relative overflow-hidden rounded-[14px] border-[1.5px] border-navy bg-paper">
               <motion.div
                 style={{ scale: imageScale }}
