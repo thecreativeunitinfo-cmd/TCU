@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local hidden/archived content (not tracked or pushed to GitHub)
+/hidden-content/
+/recovered-assets/
