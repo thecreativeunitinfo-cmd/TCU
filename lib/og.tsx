@@ -15,16 +15,45 @@ const STACK_COLORS = [
   "#C600EE",
 ] as const;
 
-const STEPPED_WIDTHS = ["100%", "84%", "68%", "54%", "40%", "28%"] as const;
+const STEPPED_STRIPES = [
+  { color: "#F06522", width: "100%" },
+  { color: "#FF0101", width: "86%" },
+  { color: "#7DCDCB", width: "72%" },
+  { color: "#EAD51B", width: "58%" },
+  { color: "#EE00AE", width: "44%" },
+  { color: "#C600EE", width: "30%" },
+] as const;
 
-let cachedAssetsPromise: Promise<{
-  logoDarkUri: string | null;
-  iconUri: string | null;
-}> | null = null;
+interface OgResources {
+  logoLightUri: string | null;
+  antonFont: ArrayBuffer | null;
+  montserratSemiBold: ArrayBuffer | null;
+  montserratBold: ArrayBuffer | null;
+}
 
-async function readAssetDataUri(relativePath: string): Promise<string | null> {
+let cachedResourcesPromise: Promise<OgResources> | null = null;
+
+async function readBuffer(filePath: string): Promise<ArrayBuffer | null> {
   try {
-    const filePath = path.join(process.cwd(), "public", relativePath);
+    const buffer = await readFile(filePath);
+    return buffer.buffer.slice(
+      buffer.byteOffset,
+      buffer.byteOffset + buffer.byteLength
+    );
+  } catch {
+    return null;
+  }
+}
+
+async function readLogoDataUri(): Promise<string | null> {
+  try {
+    const filePath = path.join(
+      process.cwd(),
+      "public",
+      "assets",
+      "logo",
+      "tcu-logo-light.png"
+    );
     const buffer = await readFile(filePath);
     return `data:image/png;base64,${buffer.toString("base64")}`;
   } catch {
@@ -32,24 +61,75 @@ async function readAssetDataUri(relativePath: string): Promise<string | null> {
   }
 }
 
-function getBrandAssets() {
-  if (!cachedAssetsPromise) {
-    cachedAssetsPromise = Promise.all([
-      readAssetDataUri("assets/logo/tcu-logo-dark.png"),
-      readAssetDataUri("assets/logo/tcu-icon.png"),
-    ]).then(([logoDarkUri, iconUri]) => ({ logoDarkUri, iconUri }));
+function getOgResources(): Promise<OgResources> {
+  if (!cachedResourcesPromise) {
+    cachedResourcesPromise = Promise.all([
+      readLogoDataUri(),
+      readBuffer(path.join(process.cwd(), "lib", "fonts", "Anton-Regular.ttf")),
+      readBuffer(
+        path.join(process.cwd(), "lib", "fonts", "Montserrat-SemiBold.ttf")
+      ),
+      readBuffer(
+        path.join(process.cwd(), "lib", "fonts", "Montserrat-Bold.ttf")
+      ),
+    ]).then(
+      ([logoLightUri, antonFont, montserratSemiBold, montserratBold]) => ({
+        logoLightUri,
+        antonFont,
+        montserratSemiBold,
+        montserratBold,
+      })
+    );
   }
-  return cachedAssetsPromise;
+  return cachedResourcesPromise;
 }
 
 export async function renderTcuOgImage(sectionLabel: string, headline: string) {
-  const { logoDarkUri, iconUri } = await getBrandAssets();
+  const { logoLightUri, antonFont, montserratSemiBold, montserratBold } =
+    await getOgResources();
+
+  const words = headline.trim().toUpperCase().split(/\s+/).filter(Boolean);
+  const accentWordCount = words.length >= 4 ? 2 : words.length >= 2 ? 1 : 0;
+  const splitIndex = Math.max(0, words.length - accentWordCount);
   const headlineSize =
-    headline.length > 58 ? 44 : headline.length > 38 ? 50 : 56;
-  const subline =
-    headline.trim().toLowerCase() === siteConfig.tagline.trim().toLowerCase()
-      ? "Brand management, social media, production, performance ads & AI creative studio in Chhatrapati Sambhajinagar, Pune, Mumbai & Nashik."
-      : `${siteConfig.tagline} Studio in Chhatrapati Sambhajinagar, Pune, Mumbai & Nashik.`;
+    headline.length > 58 ? 50 : headline.length > 36 ? 58 : 68;
+  const isTagline =
+    headline.trim().toLowerCase() === siteConfig.tagline.trim().toLowerCase();
+  const subline = isTagline
+    ? "Brand management, social growth, cinematography, paid media & AI production across Maharashtra."
+    : `${siteConfig.tagline} Studio in Chhatrapati Sambhajinagar, Pune, Mumbai & Nashik.`;
+
+  const displayFamily = antonFont ? "Anton" : "sans-serif";
+  const bodyFamily =
+    montserratSemiBold || montserratBold ? "Montserrat" : "sans-serif";
+
+  const fonts: NonNullable<
+    ConstructorParameters<typeof ImageResponse>[1]
+  >["fonts"] = [];
+  if (antonFont) {
+    fonts.push({
+      name: "Anton",
+      data: antonFont,
+      weight: 400,
+      style: "normal",
+    });
+  }
+  if (montserratSemiBold) {
+    fonts.push({
+      name: "Montserrat",
+      data: montserratSemiBold,
+      weight: 600,
+      style: "normal",
+    });
+  }
+  if (montserratBold) {
+    fonts.push({
+      name: "Montserrat",
+      data: montserratBold,
+      weight: 700,
+      style: "normal",
+    });
+  }
 
   return new ImageResponse(
     <div
@@ -58,356 +138,256 @@ export async function renderTcuOgImage(sectionLabel: string, headline: string) {
         height: "100%",
         display: "flex",
         flexDirection: "column",
+        justifyContent: "space-between",
+        backgroundColor: "#00112C",
+        color: "#FFFFFF",
+        fontFamily: bodyFamily,
         position: "relative",
-        backgroundColor: "#F4F7FB",
-        color: "#00112C",
-        fontFamily: "sans-serif",
       }}
     >
-      {/* Top full-bleed 6-colour TCU Brand Stack ribbon */}
-      <div style={{ display: "flex", width: "100%", height: "12px" }}>
-        {STACK_COLORS.map((color) => (
-          <div
-            key={`top-${color}`}
-            style={{ flex: 1, height: "100%", backgroundColor: color }}
-          />
-        ))}
-      </div>
+      {/* Top 4px Electric Blue accent rule */}
+      <div
+        style={{
+          display: "flex",
+          width: "100%",
+          height: "4px",
+          backgroundColor: "#0466D1",
+        }}
+      />
 
-      {/* Main Centered Canvas */}
+      {/* Main Content Area */}
       <div
         style={{
           flex: 1,
           display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          padding: "40px 58px 46px 72px",
-          position: "relative",
+          flexDirection: "column",
+          justifyContent: "space-between",
+          padding: "46px 64px 36px 64px",
         }}
       >
-        {/* Signature TCU Offset Layer 2 (Purple) */}
+        {/* Top Row: Section Tag + Domain Pill */}
         <div
           style={{
-            position: "absolute",
-            top: "58px",
-            left: "54px",
-            right: "76px",
-            bottom: "28px",
-            borderRadius: "20px",
-            backgroundColor: "#C600EE",
-          }}
-        />
-
-        {/* Signature TCU Offset Layer 1 (Magenta) */}
-        <div
-          style={{
-            position: "absolute",
-            top: "49px",
-            left: "63px",
-            right: "67px",
-            bottom: "37px",
-            borderRadius: "20px",
-            backgroundColor: "#EE00AE",
-          }}
-        />
-
-        {/* Main Split Brand Card */}
-        <div
-          style={{
-            width: "100%",
-            height: "100%",
             display: "flex",
-            flexDirection: "row",
-            position: "relative",
-            borderRadius: "20px",
-            border: "3px solid #00112C",
-            backgroundColor: "#FFFFFF",
-            overflow: "hidden",
+            alignItems: "center",
+            justifyContent: "space-between",
           }}
         >
-          {/* Left Content Panel */}
-          <div
-            style={{
-              flex: 1,
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
-              padding: "40px 44px",
-              backgroundColor: "#FFFFFF",
-            }}
-          >
-            {/* Header Row: Official TCU Logo + Section Pill */}
-            <div
+          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+            <span
               style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
+                fontSize: "15px",
+                fontWeight: 700,
+                letterSpacing: "0.22em",
+                textTransform: "uppercase",
+                color: "#B0FB24",
               }}
             >
-              {logoDarkUri ? (
-                <img
-                  src={logoDarkUri}
-                  alt={siteConfig.name}
-                  width={176}
-                  height={45}
-                  style={{ width: "176px", height: "45px" }}
-                />
-              ) : (
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "12px",
-                  }}
-                >
-                  <div
-                    style={{
-                      display: "flex",
-                      backgroundColor: "#00112C",
-                      color: "#FFFFFF",
-                      padding: "8px 16px",
-                      fontWeight: 900,
-                      fontSize: "24px",
-                      borderRadius: "8px",
-                    }}
-                  >
-                    unit.
-                  </div>
-                  <span
-                    style={{
-                      fontSize: "20px",
-                      fontWeight: 800,
-                      color: "#00112C",
-                    }}
-                  >
-                    {siteConfig.name}
-                  </span>
-                </div>
-              )}
-
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  backgroundColor: "#EEF3FA",
-                  border: "2px solid #0466D1",
-                  borderRadius: "999px",
-                  padding: "8px 18px",
-                  fontSize: "14px",
-                  fontWeight: 800,
-                  letterSpacing: "0.14em",
-                  textTransform: "uppercase",
-                  color: "#0466D1",
-                }}
-              >
-                {sectionLabel}
-              </div>
-            </div>
-
-            {/* Headline & Positioning */}
-            <div
+              {sectionLabel}
+            </span>
+            <span
               style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: "16px",
-                marginTop: "8px",
-                marginBottom: "8px",
+                fontSize: "14px",
+                fontWeight: 600,
+                letterSpacing: "0.14em",
+                textTransform: "uppercase",
+                color: "#94A3B8",
               }}
             >
-              <div
-                style={{
-                  display: "flex",
-                  fontSize: "14px",
-                  fontWeight: 800,
-                  letterSpacing: "0.2em",
-                  textTransform: "uppercase",
-                  color: "#0466D1",
-                }}
-              >
-                CREATIVE · BRAND MANAGEMENT · PRODUCTION
-              </div>
-
-              <div
-                style={{
-                  display: "flex",
-                  fontSize: `${headlineSize}px`,
-                  fontWeight: 900,
-                  lineHeight: 1.08,
-                  letterSpacing: "-0.025em",
-                  color: "#00112C",
-                }}
-              >
-                {headline}
-              </div>
-
-              <div
-                style={{
-                  display: "flex",
-                  fontSize: "19px",
-                  fontWeight: 600,
-                  lineHeight: 1.35,
-                  color: "#475569",
-                }}
-              >
-                {subline}
-              </div>
-            </div>
-
-            {/* Bottom Contact & Domain Bar */}
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                borderTop: "2px solid rgba(0, 17, 44, 0.12)",
-                paddingTop: "18px",
-              }}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "10px",
-                }}
-              >
-                <div
-                  style={{
-                    width: "10px",
-                    height: "10px",
-                    borderRadius: "999px",
-                    backgroundColor: "#0466D1",
-                  }}
-                />
-                <span
-                  style={{
-                    fontSize: "18px",
-                    fontWeight: 800,
-                    color: "#00112C",
-                    letterSpacing: "-0.01em",
-                  }}
-                >
-                  www.thecreativeunit.in
-                </span>
-              </div>
-
-              <span
-                style={{
-                  fontSize: "16px",
-                  fontWeight: 700,
-                  color: "#475569",
-                }}
-              >
-                {siteConfig.contact.phoneDisplay}
-              </span>
-            </div>
+              · EST. 2026
+            </span>
           </div>
 
-          {/* Right Deep Navy Brand Panel */}
           <div
             style={{
-              width: "286px",
               display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
-              padding: "40px 32px",
-              backgroundColor: "#00112C",
-              color: "#FFFFFF",
-              borderLeft: "3px solid #00112C",
+              alignItems: "center",
+              gap: "10px",
+              borderRadius: "999px",
+              border: "1.5px solid rgba(255, 255, 255, 0.22)",
+              backgroundColor: "rgba(255, 255, 255, 0.06)",
+              padding: "9px 20px",
             }}
           >
-            {/* Emblem + Est Badge */}
             <div
               style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: "14px",
+                width: "9px",
+                height: "9px",
+                borderRadius: "999px",
+                backgroundColor: "#B0FB24",
+              }}
+            />
+            <span
+              style={{
+                fontSize: "16px",
+                fontWeight: 700,
+                letterSpacing: "0.02em",
+                color: "#FFFFFF",
               }}
             >
-              {iconUri ? (
-                <img
-                  src={iconUri}
-                  alt="TCU Emblem"
-                  width={76}
-                  height={76}
-                  style={{
-                    width: "76px",
-                    height: "76px",
-                    borderRadius: "18px",
-                    border: "2px solid rgba(255, 255, 255, 0.22)",
-                  }}
-                />
-              ) : null}
+              www.thecreativeunit.in
+            </span>
+          </div>
+        </div>
+
+        {/* Middle Focal Display Block */}
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "18px",
+            marginTop: "8px",
+            marginBottom: "8px",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "baseline",
+              rowGap: "6px",
+              fontFamily: displayFamily,
+              fontSize: `${headlineSize}px`,
+              fontWeight: 400,
+              lineHeight: 1.05,
+              letterSpacing: "0.02em",
+              maxWidth: "1060px",
+            }}
+          >
+            {words.map((word, idx) => (
+              <span
+                key={`${word}-${idx}`}
+                style={{
+                  color: idx >= splitIndex ? "#B0FB24" : "#FFFFFF",
+                  marginRight: idx < words.length - 1 ? "16px" : "0px",
+                }}
+              >
+                {word}
+              </span>
+            ))}
+          </div>
+
+          <div
+            style={{
+              display: "flex",
+              fontSize: "20px",
+              fontWeight: 600,
+              lineHeight: 1.4,
+              color: "#B7C6DE",
+              maxWidth: "960px",
+            }}
+          >
+            {subline}
+          </div>
+        </div>
+
+        {/* Bottom Brand Showcase Row: Official White-on-Navy OG Logo + Studio Contact */}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "flex-end",
+            justifyContent: "space-between",
+          }}
+        >
+          {logoLightUri ? (
+            <img
+              src={logoLightUri}
+              alt={siteConfig.name}
+              width={329}
+              height={84}
+              style={{ width: "329px", height: "84px" }}
+            />
+          ) : (
+            <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
               <div
                 style={{
                   display: "flex",
-                  fontSize: "13px",
-                  fontWeight: 800,
-                  letterSpacing: "0.18em",
-                  textTransform: "uppercase",
-                  color: "#B0FB24",
-                }}
-              >
-                EST. 2026 · INDIA
-              </div>
-            </div>
-
-            {/* Stepped Brand Spectrum Bars */}
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: "8px",
-                width: "100%",
-              }}
-            >
-              {STACK_COLORS.map((color, idx) => (
-                <div
-                  key={`step-${color}`}
-                  style={{
-                    height: "11px",
-                    width: STEPPED_WIDTHS[idx],
-                    borderRadius: "999px",
-                    backgroundColor: color,
-                  }}
-                />
-              ))}
-            </div>
-
-            {/* Footer Origin Tag */}
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: "6px",
-                borderTop: "1px solid rgba(255, 255, 255, 0.16)",
-                paddingTop: "16px",
-              }}
-            >
-              <span
-                style={{
-                  fontSize: "12px",
+                  flexDirection: "column",
+                  alignItems: "flex-end",
+                  fontSize: "24px",
                   fontWeight: 700,
-                  letterSpacing: "0.16em",
-                  textTransform: "uppercase",
-                  color: "#94A3B8",
-                }}
-              >
-                RETAIL &amp; BRAND UNIT
-              </span>
-              <span
-                style={{
-                  fontSize: "15px",
-                  fontWeight: 800,
+                  lineHeight: 1.05,
                   color: "#FFFFFF",
                 }}
               >
-                Maharashtra · Growth Studio
-              </span>
+                <span>The</span>
+                <span>Creative</span>
+              </div>
+              <div
+                style={{
+                  display: "flex",
+                  backgroundColor: "#FFFFFF",
+                  color: "#000000",
+                  padding: "10px 22px",
+                  fontWeight: 700,
+                  fontSize: "34px",
+                }}
+              >
+                unit.
+              </div>
             </div>
+          )}
+
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "flex-end",
+              gap: "6px",
+              paddingBottom: "6px",
+            }}
+          >
+            <span
+              style={{
+                fontSize: "13px",
+                fontWeight: 700,
+                letterSpacing: "0.18em",
+                textTransform: "uppercase",
+                color: "#94A3B8",
+              }}
+            >
+              CHHATRAPATI SAMBHAJINAGAR · PUNE · MUMBAI · NASHIK
+            </span>
+            <span
+              style={{
+                fontSize: "18px",
+                fontWeight: 700,
+                color: "#FFFFFF",
+              }}
+            >
+              {`${siteConfig.contact.phoneDisplay} · ${siteConfig.contact.email}`}
+            </span>
           </div>
         </div>
       </div>
+
+      {/* Bottom Brand Guidelines 6-Layer Stepped Stripes */}
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "flex-end",
+          width: "100%",
+        }}
+      >
+        {STEPPED_STRIPES.map((stripe) => (
+          <div
+            key={`base-${stripe.color}`}
+            style={{
+              display: "flex",
+              width: stripe.width,
+              height: "5px",
+              backgroundColor: stripe.color,
+            }}
+          />
+        ))}
+      </div>
     </div>,
-    OG_SIZE
+    {
+      ...OG_SIZE,
+      ...(fonts.length > 0 ? { fonts } : {}),
+    }
   );
 }
+
+export { STACK_COLORS };
