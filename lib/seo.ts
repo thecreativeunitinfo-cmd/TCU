@@ -35,8 +35,17 @@ interface PageMetadataOptions {
 }
 
 export function canonicalForPath(path: string): string {
-  const normalizedPath = path === "/" ? "" : path;
-  return `${SITE_URL}${normalizedPath}`;
+  const trimmed = path.trim();
+  if (!trimmed || trimmed === "/") return SITE_URL;
+  const withLeadingSlash = trimmed.startsWith("/") ? trimmed : `/${trimmed}`;
+  const cleanPath = withLeadingSlash.replace(/\/+$/, "");
+  return `${SITE_URL}${cleanPath}`;
+}
+
+function toAbsoluteUrl(pathOrUrl: string): string {
+  const trimmed = pathOrUrl.trim();
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  return canonicalForPath(trimmed);
 }
 
 export function buildPageMetadata({
@@ -44,23 +53,33 @@ export function buildPageMetadata({
   description,
   path,
   keywords = [],
-  ogImagePath,
+  ogImagePath = "/opengraph-image",
   ogImageAlt,
   type = "website",
   noIndex = false,
 }: PageMetadataOptions): Metadata {
   const canonicalUrl = canonicalForPath(path);
+  const absoluteOgImage = toAbsoluteUrl(ogImagePath);
+  const normalizedTitle = title.trim();
   const fullTitle =
-    path === "/"
+    path === "/" && normalizedTitle === siteConfig.name
       ? `${siteConfig.name} — Brand, Content & Digital Marketing Agency`
-      : `${title} | ${siteConfig.name}`;
+      : normalizedTitle.endsWith(`| ${siteConfig.name}`)
+        ? normalizedTitle
+        : `${normalizedTitle} | ${siteConfig.name}`;
   const mergedKeywords = Array.from(
-    new Set([...keywords, ...CORE_SEO_KEYWORDS])
+    new Set(
+      [...keywords, ...CORE_SEO_KEYWORDS]
+        .map((keyword) => keyword.trim())
+        .filter(Boolean)
+    )
   );
-  const imageAlt = ogImageAlt ?? `${title} — ${siteConfig.name}`;
+  const imageAlt = ogImageAlt ?? `${normalizedTitle} — ${siteConfig.name}`;
 
   return {
-    title: fullTitle,
+    title: {
+      absolute: fullTitle,
+    },
     description,
     keywords: mergedKeywords,
     alternates: {
@@ -93,24 +112,27 @@ export function buildPageMetadata({
       siteName: siteConfig.name,
       locale: "en_IN",
       type,
-      ...(ogImagePath
-        ? {
-            images: [
-              {
-                url: ogImagePath,
-                width: 1200,
-                height: 630,
-                alt: imageAlt,
-              },
-            ],
-          }
-        : {}),
+      images: [
+        {
+          url: absoluteOgImage,
+          secureUrl: absoluteOgImage,
+          type: "image/png",
+          width: 1200,
+          height: 630,
+          alt: imageAlt,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
-      ...(ogImagePath ? { images: [ogImagePath] } : {}),
+      images: [
+        {
+          url: absoluteOgImage,
+          alt: imageAlt,
+        },
+      ],
     },
   };
 }
@@ -121,9 +143,11 @@ export interface BreadcrumbItem {
 }
 
 export function buildBreadcrumbSchema(items: BreadcrumbItem[]) {
+  const leafPath = items[items.length - 1]?.path ?? "/";
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+    "@id": `${canonicalForPath(leafPath)}#breadcrumb`,
     itemListElement: items.map((item, idx) => ({
       "@type": "ListItem",
       position: idx + 1,
@@ -152,8 +176,10 @@ export function buildWebPageSchema({
     name,
     description,
     url,
+    inLanguage: "en-IN",
     isPartOf: { "@id": `${SITE_URL}/#website` },
     about: { "@id": `${SITE_URL}/#organization` },
+    breadcrumb: { "@id": `${url}#breadcrumb` },
   };
 }
 
@@ -202,7 +228,10 @@ export function buildServicesItemListSchema(
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
+    "@id": `${canonicalForPath("/services")}#services-list`,
     name: "The Creative Unit — Services 2026",
+    numberOfItems: items.length,
+    itemListOrder: "https://schema.org/ItemListOrderAscending",
     itemListElement: items.map((item) => ({
       "@type": "ListItem",
       position: item.position,
@@ -217,16 +246,20 @@ export function buildVideoObjectSchema({
   description,
   thumbnailPath,
   contentPath,
+  embedUrl,
   path,
   duration,
+  uploadDate = `${siteConfig.founded}T00:00:00+05:30`,
   inLanguage = "en",
 }: {
   name: string;
   description: string;
   thumbnailPath: string;
   contentPath?: string | null;
+  embedUrl?: string;
   path: string;
   duration?: string;
+  uploadDate?: string;
   inLanguage?: string;
 }) {
   return {
@@ -234,11 +267,14 @@ export function buildVideoObjectSchema({
     "@type": "VideoObject",
     name,
     description,
-    thumbnailUrl: `${SITE_URL}${thumbnailPath}`,
-    ...(contentPath ? { contentUrl: `${SITE_URL}${contentPath}` } : {}),
+    thumbnailUrl: toAbsoluteUrl(thumbnailPath),
+    uploadDate,
+    ...(contentPath ? { contentUrl: toAbsoluteUrl(contentPath) } : {}),
+    ...(embedUrl ? { embedUrl } : {}),
     ...(duration ? { duration } : {}),
     inLanguage,
     creator: { "@id": `${SITE_URL}/#organization` },
+    publisher: { "@id": `${SITE_URL}/#organization` },
     url: canonicalForPath(path),
   };
 }

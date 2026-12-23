@@ -31,6 +31,7 @@ export default function AiProductionsPage() {
     name: aiProductionsDetail.showreel.title,
     description: aiProductionsDetail.showreel.subtitle,
     thumbnailPath: aiProductionsDetail.showreel.posterSrc,
+    embedUrl: siteConfig.socials.youtube.url,
     path: "/channels/ai-productions",
     duration: "PT45S",
     inLanguage: "mr",
