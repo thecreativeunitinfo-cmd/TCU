@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: `${siteConfig.name} — ${siteConfig.positioning}`,
     short_name: siteConfig.shortName,
-    description: `${siteConfig.tagline} Creative, brand management, digital marketing, and production agency in Chhatrapati Sambhajinagar (Aurangabad), Pune, Mumbai, and Nashik.`,
+    description: `${siteConfig.tagline} Creative, brand management, digital marketing, and production agency in Chhatrapati Sambhajinagar, Pune, Mumbai, Nashik, Jalgaon, and Buldhana.`,
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",

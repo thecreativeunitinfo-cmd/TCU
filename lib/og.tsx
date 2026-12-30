@@ -97,7 +97,7 @@ export async function renderTcuOgImage(sectionLabel: string, headline: string) {
     headline.trim().toLowerCase() === siteConfig.tagline.trim().toLowerCase();
   const subline = isTagline
     ? "Brand management, social growth, cinematography, paid media & AI production across Maharashtra."
-    : `${siteConfig.tagline} Studio in Chhatrapati Sambhajinagar, Pune, Mumbai & Nashik.`;
+    : `${siteConfig.tagline} Studio in Chhatrapati Sambhajinagar, Pune, Mumbai, Nashik, Jalgaon & Buldhana.`;
 
   const displayFamily = antonFont ? "Anton" : "sans-serif";
   const bodyFamily =
@@ -339,14 +339,15 @@ export async function renderTcuOgImage(sectionLabel: string, headline: string) {
           >
             <span
               style={{
-                fontSize: "13px",
+                fontSize: "11px",
                 fontWeight: 700,
-                letterSpacing: "0.18em",
+                letterSpacing: "0.14em",
                 textTransform: "uppercase",
                 color: "#94A3B8",
               }}
             >
-              CHHATRAPATI SAMBHAJINAGAR · PUNE · MUMBAI · NASHIK
+              CHHATRAPATI SAMBHAJINAGAR · PUNE · MUMBAI · NASHIK · JALGAON ·
+              BULDHANA
             </span>
             <span
               style={{

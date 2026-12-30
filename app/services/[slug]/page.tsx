@@ -36,7 +36,7 @@ export async function generateMetadata({
   }
   return buildPageMetadata({
     title: `${service.title} — Services 2026`,
-    description: `${service.shortDescription} Offered by The Creative Unit in Chhatrapati Sambhajinagar, Pune, Mumbai, and Nashik.`,
+    description: `${service.shortDescription} Offered by The Creative Unit in Chhatrapati Sambhajinagar, Pune, Mumbai, Nashik, Jalgaon, and Buldhana.`,
     path: `/services/${service.slug}`,
     keywords: [service.title, ...service.subServices],
     ogImagePath: `/services/${service.slug}/opengraph-image`,

@@ -10,15 +10,25 @@ export const CORE_SEO_KEYWORDS = Array.from(
     "the creative unit",
     "TCU",
     "tcu",
+    "The Creative Unit First Year Anniversary",
+    "One Year Complete The Creative Unit",
+    "TCU The First Take",
+    "The Creative Unit Showreel",
     "Shubham S. Toke",
     "Shubham S Toke",
     "Shubham Toke",
+    "Shubham Toke The Creative Unit",
     "Yash Ghodele",
+    "Yash Ghodele The Creative Unit",
+    "Yash Ghodele developer",
+    "The Creative Unit team",
+    "The Creative Unit team photos",
     "Mixtape Club",
     "creative agency Chhatrapati Sambhajinagar",
     "digital marketing agency Aurangabad",
     "brand management Maharashtra",
-    "reel production Pune Mumbai Nashik",
+    "reel production Pune Mumbai Nashik Jalgaon Buldhana",
+    "digital marketing agency Jalgaon Buldhana Nashik",
     ...BRAND_SEO_KEYWORDS,
   ])
 );
@@ -162,11 +172,13 @@ export function buildWebPageSchema({
   description,
   path,
   pageType = "WebPage",
+  primaryImagePath,
 }: {
   name: string;
   description: string;
   path: string;
   pageType?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
+  primaryImagePath?: string;
 }) {
   const url = canonicalForPath(path);
   return {
@@ -179,7 +191,58 @@ export function buildWebPageSchema({
     inLanguage: "en-IN",
     isPartOf: { "@id": `${SITE_URL}/#website` },
     about: { "@id": `${SITE_URL}/#organization` },
+    ...(primaryImagePath
+      ? { primaryImageOfPage: toAbsoluteUrl(primaryImagePath) }
+      : {}),
     breadcrumb: { "@id": `${url}#breadcrumb` },
+  };
+}
+
+export function buildImageObjectSchema({
+  id,
+  name,
+  caption,
+  description,
+  imagePath,
+  width,
+  height,
+  pagePath,
+  keywords = [],
+  aboutIds = ["organization"],
+  representativeOfPage = false,
+}: {
+  id: string;
+  name: string;
+  caption: string;
+  description: string;
+  imagePath: string;
+  width: number;
+  height: number;
+  pagePath: string;
+  keywords?: string[];
+  aboutIds?: string[];
+  representativeOfPage?: boolean;
+}) {
+  const absoluteImageUrl = toAbsoluteUrl(imagePath);
+  const pageUrl = canonicalForPath(pagePath);
+  return {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    "@id": `${SITE_URL}/#${id}`,
+    name,
+    caption,
+    description,
+    url: absoluteImageUrl,
+    contentUrl: absoluteImageUrl,
+    encodingFormat: "image/jpeg",
+    width,
+    height,
+    representativeOfPage,
+    ...(keywords.length > 0 ? { keywords: keywords.join(", ") } : {}),
+    about: aboutIds.map((targetId) => ({ "@id": `${SITE_URL}/#${targetId}` })),
+    creator: { "@id": `${SITE_URL}/#organization` },
+    copyrightHolder: { "@id": `${SITE_URL}/#organization` },
+    mainEntityOfPage: { "@id": `${pageUrl}#webpage` },
   };
 }
 
@@ -242,39 +305,72 @@ export function buildServicesItemListSchema(
 }
 
 export function buildVideoObjectSchema({
+  id,
   name,
   description,
   thumbnailPath,
   contentPath,
   embedUrl,
+  sameAs,
   path,
   duration,
+  encodingFormat,
+  width,
+  height,
+  keywords,
+  isFamilyFriendly = true,
   uploadDate = `${siteConfig.founded}T00:00:00+05:30`,
   inLanguage = "en",
 }: {
+  id?: string;
   name: string;
   description: string;
   thumbnailPath: string;
   contentPath?: string | null;
   embedUrl?: string;
+  sameAs?: string | string[];
   path: string;
   duration?: string;
+  encodingFormat?: string;
+  width?: number;
+  height?: number;
+  keywords?: string[];
+  isFamilyFriendly?: boolean;
   uploadDate?: string;
   inLanguage?: string;
 }) {
+  const pageUrl = canonicalForPath(path);
   return {
     "@context": "https://schema.org",
     "@type": "VideoObject",
+    ...(id ? { "@id": `${SITE_URL}/#${id}` } : {}),
     name,
     description,
     thumbnailUrl: toAbsoluteUrl(thumbnailPath),
     uploadDate,
     ...(contentPath ? { contentUrl: toAbsoluteUrl(contentPath) } : {}),
     ...(embedUrl ? { embedUrl } : {}),
+    ...(sameAs ? { sameAs } : {}),
     ...(duration ? { duration } : {}),
+    ...(encodingFormat ? { encodingFormat } : {}),
+    ...(width ? { width } : {}),
+    ...(height ? { height } : {}),
+    ...(keywords && keywords.length > 0
+      ? { keywords: keywords.join(", ") }
+      : {}),
+    isFamilyFriendly,
     inLanguage,
     creator: { "@id": `${SITE_URL}/#organization` },
     publisher: { "@id": `${SITE_URL}/#organization` },
-    url: canonicalForPath(path),
+    mainEntityOfPage: { "@id": `${pageUrl}#webpage` },
+    url: pageUrl,
+    ...(embedUrl
+      ? {
+          potentialAction: {
+            "@type": "WatchAction",
+            target: embedUrl,
+          },
+        }
+      : {}),
   };
 }

@@ -176,8 +176,8 @@ export function JoinShowcase() {
                   Studio Culture · Inside TCU
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-white/80">
-                  See how our crew works on location across Chhatrapati
-                  Sambhajinagar, Pune, Mumbai, and Nashik before applying.
+                  See how our crew works on location across{" "}
+                  {siteConfig.contact.citiesServed.join(", ")} before applying.
                 </p>
                 <a
                   href={siteConfig.socials.instagramInside.url}
