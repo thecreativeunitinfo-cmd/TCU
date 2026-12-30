@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     default: `${siteConfig.name} — ${siteConfig.positioning}`,
     template: `%s | ${siteConfig.name}`,
   },
-  description: `${siteConfig.tagline} Creative, brand management, digital marketing, and production agency in Chhatrapati Sambhajinagar (Aurangabad), Pune, Mumbai, and Nashik.`,
+  description: `${siteConfig.tagline} Creative, brand management, digital marketing, and production agency in Sambhajinagar, Pune, Mumbai, Nashik, Jalgaon, and Buldhana.`,
   keywords: CORE_SEO_KEYWORDS,
   openGraph: {
     type: "website",
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     url: SITE_URL,
     siteName: siteConfig.name,
     title: `${siteConfig.name} — Brand, Content & Digital Marketing Agency`,
-    description: `${siteConfig.tagline} Creative, brand management, digital marketing, and production agency in Chhatrapati Sambhajinagar (Aurangabad), Pune, Mumbai, and Nashik.`,
+    description: `${siteConfig.tagline} Creative, brand management, digital marketing, and production agency in Sambhajinagar, Pune, Mumbai, Nashik, Jalgaon, and Buldhana.`,
     images: [
       {
         url: `${SITE_URL}/opengraph-image`,
@@ -60,10 +60,16 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: `${siteConfig.name} — Brand, Content & Digital Marketing Agency`,
-    description: `${siteConfig.tagline} Creative, brand management, digital marketing, and production agency in Chhatrapati Sambhajinagar (Aurangabad), Pune, Mumbai, and Nashik.`,
+    description: `${siteConfig.tagline} Creative, brand management, digital marketing, and production agency in Sambhajinagar, Pune, Mumbai, Nashik, Jalgaon, and Buldhana.`,
     images: [`${SITE_URL}/opengraph-image`],
   },
-  authors: [{ name: siteConfig.founder.name, url: SITE_URL }],
+  authors: [
+    { name: siteConfig.founder.name, url: SITE_URL },
+    {
+      name: siteConfig.developer.name,
+      url: siteConfig.developer.portfolioUrl,
+    },
+  ],
   creator: siteConfig.name,
   publisher: siteConfig.name,
   category: "Creative & Digital Marketing Agency",

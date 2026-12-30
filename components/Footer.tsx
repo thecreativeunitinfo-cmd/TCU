@@ -183,10 +183,24 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/12 pt-6 text-xs text-white/70 sm:flex-row sm:items-center">
-          <p>
-            © {new Date().getFullYear()} {siteConfig.name}.{" "}
-            {siteConfig.founder.fullAttribution}.
-          </p>
+          <div className="space-y-1">
+            <p>
+              © {new Date().getFullYear()} {siteConfig.name}.{" "}
+              {siteConfig.founder.fullAttribution}.
+            </p>
+            <p>
+              Website developed by{" "}
+              <a
+                href={siteConfig.developer.portfolioUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-semibold text-lime underline-offset-4 transition hover:text-white hover:underline"
+              >
+                {siteConfig.developer.name}
+                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+              </a>
+            </p>
+          </div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <Link href="/privacy" className="transition hover:text-white">
               Privacy Policy
