@@ -11,7 +11,7 @@ The TCU crew operates with a part-time team largely made up of MGM University st
 | **Naveen** | **Head of Cinematography** — Runs all video shoots and editing. |
 | **Raj Ingle** | **Designer & Editor** — Designs and edits carousels and stories. |
 | **Tannu** | **HR & Production Support** — Manages HR alongside extra filming and editing support. |
-| **Yash** | **Full Stack Developer & Event Head** — Leads web/tech builds (including Agency OS / web systems) and event operations. |
+| **Yash Ghodele** | **Full Stack Developer & Event Head** — Leads web/tech builds (including `thecreativeunit.in`, Agency OS / web systems) and event operations ([Portfolio](https://yash-ghodele.pages.dev/), [GitHub](https://github.com/yash-ghodele)). |
 
 *(Public website note: individual team members only appear on `/about` with each person's consent.)*
 
