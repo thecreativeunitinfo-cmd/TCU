@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "motion/react";
-import { Film, Play } from "lucide-react";
+import { Film, Play, Volume2, VolumeX } from "lucide-react";
 import { SteppedStripes } from "@/components/SteppedStripes";
 
 interface ReelPlayerProps {
@@ -12,6 +12,7 @@ interface ReelPlayerProps {
   posterAlt: string;
   videoSrc?: string | null;
   youtubeId?: string | null;
+  withAudio?: boolean;
   aspect?: "16:9" | "9:16" | "4:5";
   badge?: string;
   caption?: string;
@@ -29,6 +30,7 @@ export function ReelPlayer({
   posterAlt,
   videoSrc,
   youtubeId,
+  withAudio = false,
   aspect = "16:9",
   badge,
   caption,
@@ -37,6 +39,12 @@ export function ReelPlayer({
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [ytActive, setYtActive] = useState(false);
   const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+  const [isMuted, setIsMuted] = useState(!withAudio);
+  const isMutedRef = useRef(isMuted);
+
+  useEffect(() => {
+    isMutedRef.current = isMuted;
+  }, [isMuted]);
 
   const { scrollYProgress } = useScroll({
     target: figureRef,
@@ -67,7 +75,7 @@ export function ReelPlayer({
     return () => loadObserver.disconnect();
   }, [videoSrc, shouldLoadVideo]);
 
-  // Viewport-gated autoplay for short muted MP4 loops once loaded, respecting reduced motion.
+  // Viewport-gated autoplay (defaulting to Sound On when permitted, falling back to muted if blocked).
   useEffect(() => {
     const el = videoRef.current;
     if (!el || !videoSrc || !shouldLoadVideo) return;
@@ -81,8 +89,16 @@ export function ReelPlayer({
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
+            el.muted = withAudio ? isMutedRef.current : true;
             el.play().catch(() => {
-              // Autoplay fallback handled silently by poster image.
+              if (!el.muted) {
+                el.muted = true;
+                isMutedRef.current = true;
+                setIsMuted(true);
+                el.play().catch(() => {
+                  // Autoplay fallback handled silently by poster image.
+                });
+              }
             });
           } else {
             el.pause();
@@ -94,7 +110,23 @@ export function ReelPlayer({
 
     playObserver.observe(el);
     return () => playObserver.disconnect();
-  }, [videoSrc, shouldLoadVideo]);
+  }, [videoSrc, shouldLoadVideo, withAudio]);
+
+  const handleToggleAudio = () => {
+    const nextMuted = !isMuted;
+    isMutedRef.current = nextMuted;
+    setIsMuted(nextMuted);
+    const el = videoRef.current;
+    if (el) {
+      el.muted = nextMuted;
+      if (!nextMuted) {
+        el.volume = 1;
+        el.play().catch(() => {
+          // Ignore playback promise rejection if blocked by user agent.
+        });
+      }
+    }
+  };
 
   const aspectClass = ASPECT_CLASSES[aspect];
 
@@ -114,19 +146,48 @@ export function ReelPlayer({
         } ${aspectClass}`}
       >
         {videoSrc && shouldLoadVideo ? (
-          <video
-            ref={videoRef}
-            src={videoSrc}
-            poster={posterSrc ?? undefined}
-            autoPlay
-            muted
-            loop
-            playsInline
-            disablePictureInPicture
-            preload="metadata"
-            aria-label={title}
-            className="pointer-events-none h-full w-full object-cover"
-          />
+          <>
+            <video
+              ref={videoRef}
+              src={videoSrc}
+              poster={posterSrc ?? undefined}
+              autoPlay
+              muted={withAudio ? isMuted : true}
+              loop
+              playsInline
+              disablePictureInPicture
+              preload="metadata"
+              aria-label={title}
+              className="pointer-events-none h-full w-full object-cover"
+            />
+            {withAudio ? (
+              <button
+                type="button"
+                onClick={handleToggleAudio}
+                aria-label={isMuted ? "Turn sound on" : "Mute sound"}
+                aria-pressed={!isMuted}
+                className="absolute right-3 bottom-3 z-10 inline-flex min-h-[38px] items-center gap-2 rounded-full border border-white/25 bg-navy/90 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-sm transition hover:border-lime hover:bg-navy"
+              >
+                {isMuted ? (
+                  <>
+                    <VolumeX
+                      className="h-3.5 w-3.5 text-lime"
+                      aria-hidden="true"
+                    />
+                    <span>Sound Off</span>
+                  </>
+                ) : (
+                  <>
+                    <Volume2
+                      className="h-3.5 w-3.5 text-lime"
+                      aria-hidden="true"
+                    />
+                    <span>Sound On</span>
+                  </>
+                )}
+              </button>
+            ) : null}
+          </>
         ) : youtubeId && ytActive ? (
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`}
