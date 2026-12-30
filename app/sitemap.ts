@@ -17,7 +17,40 @@ const ROUTE_IMAGES: Record<string, string[]> = {
     `${SITE_URL}/images/showreel/ai-productions-sambhajinagar.jpg`,
   ],
   "/join": [`${SITE_URL}/images/join/crew-collaboration.jpg`],
+  "/contact": [`${SITE_URL}${siteConfig.contact.studioImageSrc}`],
 };
+
+function escapeXml(value: string): string {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&apos;");
+}
+
+const HOME_VIDEOS: MetadataRoute.Sitemap[number]["videos"] = siteConfig.showreel
+  .videoSrc
+  ? [
+      {
+        title: escapeXml(siteConfig.showreel.title),
+        thumbnail_loc: `${SITE_URL}${siteConfig.showreel.posterSrc}`,
+        description: escapeXml(siteConfig.showreel.description),
+        content_loc: `${SITE_URL}${siteConfig.showreel.videoSrc}`,
+        player_loc: siteConfig.showreel.youtubeId
+          ? `https://www.youtube.com/embed/${siteConfig.showreel.youtubeId}`
+          : siteConfig.showreel.youtubeUrl,
+        duration: siteConfig.showreel.durationSeconds,
+        publication_date: siteConfig.showreel.uploadDate,
+        family_friendly: "yes",
+        uploader: {
+          info: SITE_URL,
+          content: escapeXml(siteConfig.name),
+        },
+        tag: escapeXml(siteConfig.showreel.keywords.join(", ")),
+      },
+    ]
+  : undefined;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
@@ -39,6 +72,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: route === "" ? "weekly" : "monthly",
     priority: route === "" ? 1 : 0.8,
     ...(ROUTE_IMAGES[route] ? { images: ROUTE_IMAGES[route] } : {}),
+    ...(route === "" ? { videos: HOME_VIDEOS } : {}),
   }));
 
   const serviceEntries: MetadataRoute.Sitemap = services.map((service) => ({

@@ -1,8 +1,10 @@
 import React, { Suspense } from "react";
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import { ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import {
   buildBreadcrumbSchema,
+  buildImageObjectSchema,
   buildPageMetadata,
   buildWebPageSchema,
 } from "@/lib/seo";
@@ -30,6 +32,8 @@ export const metadata = buildPageMetadata({
   path: "/contact",
   keywords: [
     "contact The Creative Unit",
+    "Shubham S. Toke",
+    "Shubham Toke",
     "Tridal Apartment Naralibag creative agency",
     "branding enquiry Chhatrapati Sambhajinagar",
     "WhatsApp +91 77097 75505",
@@ -52,51 +56,83 @@ export default function ContactPage() {
               "Start a monthly brand retainer, video production shoot, or performance ads campaign with our studio.",
             path: "/contact",
             pageType: "ContactPage",
+            primaryImagePath: siteConfig.contact.studioImageSrc,
+          }),
+          buildImageObjectSchema({
+            id: "contact-studio-desk-image",
+            name: `${siteConfig.founder.name} at The Creative Unit Studio Desk`,
+            caption: siteConfig.contact.studioImageAlt,
+            description: siteConfig.contact.studioImageAlt,
+            imagePath: siteConfig.contact.studioImageSrc,
+            width: 1920,
+            height: 1080,
+            pagePath: "/contact",
+            representativeOfPage: true,
+            keywords: [
+              "Shubham S. Toke",
+              "Shubham Toke",
+              "The Creative Unit",
+              "Tridal Apartment Naralibag",
+            ],
+            aboutIds: ["shubham-toke", "organization"],
           }),
         ]}
       />
 
       {/* Contact Hero Header */}
-      <section className="tcu-light-grid border-b border-navy/12 bg-white py-12 sm:py-16 lg:py-20">
+      <section className="tcu-light-grid border-b border-navy/12 bg-white py-10 sm:py-14 lg:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <header className="max-w-3xl space-y-4">
+          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+            <header className="space-y-4 lg:col-span-7">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue">
                 Contact &amp; Project Brief
               </p>
               <h1 className="font-display text-4xl uppercase leading-[0.95] text-navy sm:text-5xl lg:text-6xl">
                 Let&apos;s Build Something People Remember.
               </h1>
-              <p className="text-base leading-relaxed text-ink-muted sm:text-lg">
+              <p className="max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
                 Based at {siteConfig.contact.officeCity} (
                 {siteConfig.contact.officeLegacyCity}
                 ), working with brands across{" "}
                 {siteConfig.contact.citiesServed.join(", ")}. Every brief is
                 logged cleanly and hands off straight to WhatsApp.
               </p>
+
+              <div className="flex flex-col gap-3 pt-1 sm:flex-row">
+                <TrackedLink
+                  href={buildWhatsAppUrl(
+                    "Hi The Creative Unit, I'd like to discuss a project."
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  eventParams={{ location: "contact_hero" }}
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-navy px-6 py-3 text-xs font-extrabold uppercase tracking-[0.16em] text-white transition hover:bg-blue"
+                >
+                  WhatsApp Studio Directly
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </TrackedLink>
+                <TrackedLink
+                  href={siteConfig.contact.phoneHref}
+                  eventParams={{ location: "contact_hero" }}
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border-[1.5px] border-navy/25 bg-white px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-navy transition hover:border-blue hover:text-blue"
+                >
+                  <Phone className="h-3.5 w-3.5 text-blue" aria-hidden="true" />
+                  {siteConfig.contact.phoneDisplay}
+                </TrackedLink>
+              </div>
             </header>
 
-            <div className="flex flex-col gap-3 sm:flex-row lg:shrink-0">
-              <TrackedLink
-                href={buildWhatsAppUrl(
-                  "Hi The Creative Unit, I'd like to discuss a project."
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                eventParams={{ location: "contact_hero" }}
-                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-navy px-6 py-3 text-xs font-extrabold uppercase tracking-[0.16em] text-white transition hover:bg-blue"
-              >
-                WhatsApp Studio Directly
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </TrackedLink>
-              <TrackedLink
-                href={siteConfig.contact.phoneHref}
-                eventParams={{ location: "contact_hero" }}
-                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border-[1.5px] border-navy/25 bg-white px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-navy transition hover:border-blue hover:text-blue"
-              >
-                <Phone className="h-3.5 w-3.5 text-blue" aria-hidden="true" />
-                {siteConfig.contact.phoneDisplay}
-              </TrackedLink>
+            <div className="lg:col-span-5">
+              <div className="tcu-offset-blue relative aspect-video w-full overflow-hidden rounded-[14px] border-[1.5px] border-navy bg-navy">
+                <Image
+                  src={siteConfig.contact.studioImageSrc}
+                  alt={siteConfig.contact.studioImageAlt}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 490px"
+                  className="object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>
