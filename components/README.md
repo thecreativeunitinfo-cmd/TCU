@@ -5,12 +5,12 @@ All copy and data are imported from `content/` rather than hardcoded inside comp
 ## Layout, Motion & Chrome
 
 - `MotionProvider.tsx` — Root `<MotionConfig reducedMotion="user">` wrapper respecting system accessibility preferences.
-- `ClientChrome.tsx` — Mounts `RouteScrollReset` (always resets route transitions to top without auto-scrolling down), `FirstVisitLoader` directly (no lazy-chunk flash), and dynamically code-splits floating chrome (`WhatsAppFab`, `AnalyticsScripts`) via `next/dynamic` (`ssr: false`).
+- `ClientChrome.tsx` — Mounts `RouteScrollManager` (restores exact `sessionStorage` scroll position on browser refresh/reload while resetting client-side route transitions to top without auto-scrolling down), `FirstVisitLoader` directly (no lazy-chunk flash), and dynamically code-splits floating chrome (`WhatsAppFab`, `AnalyticsScripts`) via `next/dynamic` (`ssr: false`).
 - `Nav.tsx` — Sticky crisp white glass `max-w-7xl` header with official `tcu-logo-dark.png`, spring `layoutId` active underline, lazily loaded `MobileMenu` (mounted only after user click), and bottom `ScrollSpectrumBar`.
 - `ScrollSpectrumBar.tsx` — Live six-colour TCU brand ribbon scroll-progress bar driven by `useScroll()` + `useSpring()` over a subtle guide track.
 - `SteppedStripes.tsx` — Animated 6-layer stepped horizontal bars (`orange`, `red`, `teal`, `yellow`, `magenta`, `purple`) derived from the `"unit."` stack motif.
 - `MobileMenu.tsx` — Animated (`AnimatePresence`) light full-screen scrollable mobile drawer with staggered link entrance (`Escape` close, `44px` tap targets, Start-a-project / WhatsApp / Call CTAs) reading the 6 unique routes directly from `siteConfig.nav`.
-- `Footer.tsx` — `#00112C` navy contrast band with 6-layer spectrum bar, lazy-loaded `tcu-logo-light.png`, `#B0FB24` lime highlights, navigation, channel links, studio contact, and `/privacy` link.
+- `Footer.tsx` — `#00112C` navy contrast band with 6-layer spectrum bar, lazy-loaded `tcu-logo-light.png`, `#B0FB24` lime highlights, navigation, channel links, studio contact, developer attribution (`Yash Ghodele` → `https://yash-ghodele.pages.dev/`), and `/privacy` link.
 - `WhatsAppFab.tsx` — Floating `#00112C` + `#B0FB24` WhatsApp action wrapped in `TrackedLink`.
 - `FirstVisitLoader.tsx` — Pre-paint first-visit splash screen (`tcu-logo-dark.png` + CSS 6-colour bar reveal) activated before first paint via `html.tcu-loading` (`sessionStorage`), synced to `performance.now()` (~`720ms` total from page open + `260ms` exit), and hidden immediately on repeat visits or `prefers-reduced-motion`.
 - `HashRedirect.tsx` — Redirects legacy `/#about`, `/#services`, `/#work` (`/clients`), `/#clients`, `/#channels`, `/#divisions` (`/about`), `/#join`, and `/#contact` URLs to their App Router routes.
@@ -28,7 +28,7 @@ All copy and data are imported from `content/` rather than hardcoded inside comp
 - `DivisionCard.tsx` — Social channel & Instagram account cards (`DivisionCard`) rendered under `#channels` on `/about`.
 - `WorkClientsExplorer.tsx` — Combined structured portfolio explorer on `/clients` with status tabs (`All Partners`, `Active Retainers`, `Earlier Collaborations`), sector filter chips, `?sector=` slug/name query pre-selection (opening cleanly at the top without auto-scrolling), and grouped `BrandCard` sections.
 - `BrandCard.tsx` — Text-only brand card (`status: "active" | "past"`, sector, note, deliverables, Instagram / Enquire links) rendered across `/clients` and `/services/[slug]`.
-- `ReelPlayer.tsx` — Scroll-settling (`useScroll` + `useTransform`) showcase frame using an `IntersectionObserver` (`rootMargin: 240px`) to defer `.mp4` network loading until scrolled near the viewport, plus click-to-load YouTube embeds, lazy poster images, and light-paper Brand Kit slot cards (`SteppedStripes`) when `posterSrc` is omitted.
+- `ReelPlayer.tsx` — Scroll-settling (`useScroll` + `useTransform`) showcase frame using an `IntersectionObserver` (`rootMargin: 240px`) to defer `.mp4` network loading until scrolled near the viewport, optional `withAudio` sound-toggle pill (used on the First Year Anniversary Showreel), plus click-to-load YouTube embeds, lazy poster images, and light-paper Brand Kit slot cards (`SteppedStripes`) when `posterSrc` is omitted.
 - `Reveal.tsx` — Subtle scroll reveal wrapper (`initial={false}`) keeping all SSR HTML visible at full opacity on initial render and when JavaScript is disabled.
 
 ## Forms, SEO & Tracking
@@ -37,5 +37,5 @@ All copy and data are imported from `content/` rather than hardcoded inside comp
 - `JoinForm.tsx` — Light paper collaborator registration form (React Hook Form + Zod + `submitRegistrationAction` + `collaborator_signup` event + WhatsApp handoff).
 - `TrackedLink.tsx` — Automatic `whatsapp_click` and `phone_click` dispatcher.
 - `AnalyticsScripts.tsx` — Loads GA4 (`GoogleAnalytics`) and Meta Pixel when configured.
-- `JsonLd.tsx` — Outputs root `@graph` (`LocalBusiness` with `Tridal Apartment` address, `openingHoursSpecification`, founder `image`, and `WebSite`) structured data.
-- `PageJsonLd.tsx` — Clean per-route JSON-LD injector outputting `@graph` schemas (`BreadcrumbList`, `Service`, `ItemList`, `AboutPage`, `ContactPage`, `CollectionPage`, `VideoObject`).
+- `JsonLd.tsx` — Outputs root `@graph` (`LocalBusiness`, `Person` profiles for `Shubham S. Toke` and `Yash Ghodele`, team/founder `ImageObject` entities, and `WebSite`) structured data.
+- `PageJsonLd.tsx` — Clean per-route JSON-LD injector outputting `@graph` schemas (`BreadcrumbList`, `ImageObject`, `Service`, `ItemList`, `AboutPage`, `ContactPage`, `CollectionPage`, `VideoObject`).

@@ -1,10 +1,11 @@
 # The Creative Unit (TCU) Website
 
-Official Next.js (App Router), React 19, TypeScript, and Tailwind CSS v4 website for **The Creative Unit (TCU)** — a creative, brand management, digital marketing, and production agency based at 11, A Wing, Tridal Apartment, Naralibag, Chhatrapati Sambhajinagar (Aurangabad), Maharashtra 431001, serving Pune, Mumbai, and Nashik.
+Official Next.js (App Router), React 19, TypeScript, and Tailwind CSS v4 website for **The Creative Unit (TCU)** — a creative, brand management, digital marketing, and production agency based at 11, A Wing, Tridal Apartment, Naralibag, Chhatrapati Sambhajinagar (Aurangabad), Maharashtra 431001, serving Pune, Mumbai, Nashik, Jalgaon, and Buldhana.
 
 - **Positioning:** `Creative | Brand Management | Digital Marketing | Production`
 - **Tagline:** `"The unit behind your brand."`
 - **Official Contact:** `+91 77097 75505` · `thecreativeunit.info@gmail.com`
+- **Website Developer:** [Yash Ghodele](https://github.com/yash-ghodele) · [Portfolio](https://yash-ghodele.pages.dev/)
 
 ---
 
@@ -118,7 +119,7 @@ Dispatched centrally via [`lib/tracking.ts`](./lib/tracking.ts) and [`components
 
 Every App Router page uses [`buildPageMetadata()`](./lib/seo.ts) and [`<PageJsonLd />`](./components/PageJsonLd.tsx) to emit:
 - Route-specific titles (`<= 60` chars), descriptions (`<= 155` chars), deduplicated local-SEO keywords, `robots` directives (`noindex` on missing dynamic fallback), canonical URLs (`https://thecreativeunit.in/...`), OpenGraph `1200×630` PNG cards (including dynamic `/services/[slug]/opengraph-image`), and Twitter `summary_large_image` cards.
-- Structured Schema.org JSON-LD (`LocalBusiness` with `openingHoursSpecification` + `founder.image` + `WebSite` root graph in `JsonLd.tsx`, plus per-route `BreadcrumbList`, `Service`, `ItemList`, `VideoObject`, `AboutPage`, `ContactPage`, `CollectionPage`).
+- Structured Schema.org JSON-LD (`LocalBusiness`, `Person` entities for `Shubham S. Toke` and Website Developer `Yash Ghodele`, linked `ImageObject` nodes for all team/founder/studio portraits, and `WebSite` root graph in `JsonLd.tsx`, plus per-route `BreadcrumbList`, `ImageObject`, `Service`, `ItemList`, `VideoObject`, `AboutPage`, `ContactPage`, `CollectionPage`).
 
 ---
 

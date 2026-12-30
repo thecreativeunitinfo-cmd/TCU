@@ -4,7 +4,7 @@ Edit files in this folder to update website copy, services, clients, channels, o
 
 ## Files
 
-- `site.ts` — Agency identity, positioning, official tagline (`"The unit behind your brand."`), Brand Kit dark/light logo paths, founder details, phone/WhatsApp (`+91 77097 75505`), email, office address/hours (`// TODO(decision)` markers), socials, Hero daylight studio image config, agency showreel config, 5-step process, About copy + `teamImageSrc`/`teamPods`, and Privacy Policy.
+- `site.ts` — Agency identity, positioning, official tagline (`"The unit behind your brand."`), Brand Kit dark/light logo paths, founder details, website developer attribution (`Yash Ghodele`), phone/WhatsApp (`+91 77097 75505`), email, office address/hours (`// TODO(decision)` markers), socials, Hero daylight studio image config, First Year Anniversary Showreel (_One Year Down. This Was Only The First Take._ MP4 + Instagram Reel + YouTube link), 5-step process, About copy + `teamImageSrc`/`teamPods`, Contact studio desk image, and Privacy Policy.
 - `services.ts` — All **13 Services 2026** definitions (`/services/[slug]`), with `legacySlugs` alias support for backwards-compatible URLs.
 - `brands.ts` — Client roster (`brands[]`) distinguishing `status: "active"` (9 ongoing retainers including `Shubhangi Shoppee`) vs `"past"` (11 earlier collaborations), plus `getActiveBrands()`, `getPastBrands()`, `getBrandsByService()`, `getSectorsFromBrands()`, and `getBrandsGroupedBySector()`. **Never add client logo fields here.**
 - `cases.ts` _(hidden locally in gitignored `hidden-content/`, excluded from GitHub and `sitemap.ts`)_
