@@ -10,7 +10,7 @@
 - **Tagline:** `"The unit behind your brand."`
 - **Vision:** To be a strategic growth partner for local retail businesses, not just a reel-making agency.
 - **Home Base:** The Creative Unit, 11, A Wing, Tridal Apartment, Naralibag, Chhatrapati Sambhajinagar, Maharashtra 431001 (visit-ready office).
-- **Cities Served:** Chhatrapati Sambhajinagar (Aurangabad), Pune, Mumbai, Nashik.
+- **Cities Served:** Chhatrapati Sambhajinagar (Aurangabad), Pune, Mumbai, Nashik, Jalgaon, Buldhana.
 
 ## Contact & Channels
 

@@ -42,7 +42,7 @@ TCU operates as one agency with distinct Instagram accounts and social channels 
 
 ## External Collaborator Network (`/join`)
 
-Eight freelance/creator categories onboarded across Chhatrapati Sambhajinagar, Pune, Mumbai, and Nashik:
+Eight freelance/creator categories onboarded across Chhatrapati Sambhajinagar, Pune, Mumbai, Nashik, Jalgaon, and Buldhana:
 1. Influencers
 2. Micro-influencers
 3. Photographers

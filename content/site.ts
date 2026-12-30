@@ -39,12 +39,13 @@ export const siteConfig = {
     "A strategic growth partner for local retail businesses, not just a reel-making agency.",
   founder: {
     name: "Shubham S. Toke",
+    alternateName: "Shubham Toke",
     title: "Founder & Head of Operations",
     fullAttribution: "Shubham S. Toke, Founder & Head of Operations",
     imageSrc: "/images/about/founder-shubham-toke.jpg",
     imageAlt:
-      "Shubham S. Toke, Founder and Head of Operations at The Creative Unit",
-    bio: "Shubham leads agency strategy, brand partnerships, digital marketing, and AI creative experimentation at The Creative Unit across Chhatrapati Sambhajinagar (Aurangabad), Pune, Mumbai, and Nashik.",
+      "Shubham S. Toke (Shubham Toke), Founder and Head of Operations at The Creative Unit in Chhatrapati Sambhajinagar",
+    bio: "Shubham leads agency strategy, brand partnerships, digital marketing, and AI creative experimentation at The Creative Unit across Chhatrapati Sambhajinagar (Aurangabad), Pune, Mumbai, Nashik, Jalgaon, and Buldhana.",
     focusAreas: [
       "Creative entrepreneurship",
       "Digital marketing",
@@ -54,6 +55,11 @@ export const siteConfig = {
       "Content production",
       "Brand collaborations",
     ],
+  },
+  developer: {
+    name: "Yash Ghodele",
+    role: "Website Developer",
+    portfolioUrl: "https://yash-ghodele.pages.dev/",
   },
   contact: {
     phoneDisplay: "+91 77097 75505",
@@ -69,6 +75,9 @@ export const siteConfig = {
     officeLegacyCity: "Aurangabad",
     officeRegion: "Maharashtra",
     officePostalCode: "431001",
+    studioImageSrc: "/images/contact/studio-desk-founder.jpg",
+    studioImageAlt:
+      "Shubham S. Toke (Shubham Toke), Founder of The Creative Unit, at the Chhatrapati Sambhajinagar studio desk beside a cinema camera rig and glass plaque",
     // TODO(decision): Confirm exact studio opening hours shown on Google Business Profile.
     officeHours: "Monday – Saturday, 10:00 AM – 7:00 PM IST",
     // TODO(decision): Replace with exact Google Business Profile share link once verification completes.
@@ -76,13 +85,22 @@ export const siteConfig = {
       "https://www.google.com/maps/search/?api=1&query=Tridal+Apartment,+Naralibag,+Chhatrapati+Sambhajinagar,+Maharashtra+431001",
     mapEmbedUrl:
       "https://www.google.com/maps?q=Tridal+Apartment,+Naralibag,+Chhatrapati+Sambhajinagar,+Maharashtra+431001&output=embed",
-    citiesServed: ["Chhatrapati Sambhajinagar", "Pune", "Mumbai", "Nashik"],
+    citiesServed: [
+      "Chhatrapati Sambhajinagar",
+      "Pune",
+      "Mumbai",
+      "Nashik",
+      "Jalgaon",
+      "Buldhana",
+    ],
     localSeoAreas: [
       "Chhatrapati Sambhajinagar",
       "Aurangabad",
       "Pune",
       "Mumbai",
       "Nashik",
+      "Jalgaon",
+      "Buldhana",
     ],
   },
   socials: {
@@ -122,7 +140,8 @@ export const siteConfig = {
   ] satisfies NavItem[],
   hero: {
     badge: "The Creative Unit · Est. 2026",
-    eyebrow: "Chhatrapati Sambhajinagar · Pune · Mumbai · Nashik",
+    eyebrow:
+      "Chhatrapati Sambhajinagar · Pune · Mumbai · Nashik · Jalgaon · Buldhana",
     headlineLine1: "The unit behind",
     headlineAccent: "your brand.",
     intro:
@@ -135,15 +154,39 @@ export const siteConfig = {
     secondaryCta: { label: "Explore our clients", href: "/clients" },
   },
   showreel: {
-    eyebrow: "Agency Showreel",
-    title: "Production built for retention & recall.",
+    eyebrow: "One Year Complete · Studio Anniversary Showreel",
+    title: "One Year Down. This Was Only The First Take.",
     description:
-      "From on-location shoots in Chhatrapati Sambhajinagar and Pune to full-funnel Meta and Google campaigns, every frame is built around a commercial objective.",
-    posterSrc: "/images/showreel/agency-showreel-poster.jpg",
-    posterAlt: "The Creative Unit sunlit studio production showreel",
-    videoSrc: "/videos/agency-showreel.mp4" as string | null,
-    youtubeId: null as string | null,
-    durationLabel: "Studio Production · Showreel",
+      "One coffee. One table. A name nobody knew yet. Twelve months of late nights, last takes, and the unseen work before the camera rolls—turning strangers into a driven team built to create what lasts in Chhatrapati Sambhajinagar.",
+    quote:
+      "One year down, and this was only the first take. We’re not here to participate. We’re here to dominate.",
+    posterSrc: "/images/showreel/first-take-poster.jpg",
+    posterAlt:
+      "The Creative Unit First Year Anniversary Showreel — opening frame in Chhatrapati Sambhajinagar",
+    videoSrc: "/videos/tcu-the-first-take.mp4" as string | null,
+    instagramUrl: "https://www.instagram.com/reel/Dhk-t4Uop2-/",
+    youtubeUrl: "https://www.youtube.com/watch?v=VaIvrmci5xA",
+    youtubeId: "VaIvrmci5xA" as string | null,
+    duration: "PT1M56S",
+    durationSeconds: 116,
+    durationLabel: "01:56 · First Year Anniversary Film",
+    uploadDate: "2026-12-30T00:00:00+05:30",
+    hashtags: [
+      "#TheCreativeUnit",
+      "#CreativeAgency",
+      "#ChhatrapatiSambhajinagar",
+      "#BrandBuilding",
+      "#FirstYearAnniversary",
+    ],
+    keywords: [
+      "The Creative Unit First Year Anniversary",
+      "One Year Complete The Creative Unit",
+      "Chhatrapati Sambhajinagar Creative Agency",
+      "BrandBuilding",
+      "FirstYearAnniversary",
+      "TCU The First Take",
+      "The Creative Unit Showreel",
+    ],
   },
   steps: [
     {
@@ -215,16 +258,16 @@ export const siteConfig = {
     officeImageAlt:
       "The Creative Unit studio presence in Chhatrapati Sambhajinagar (Aurangabad)",
     officeCaption:
-      "Visit-ready studio in Chhatrapati Sambhajinagar (Aurangabad), serving clients across Pune, Mumbai, and Nashik.",
+      "Visit-ready studio in Chhatrapati Sambhajinagar (Aurangabad), serving clients across Pune, Mumbai, Nashik, Jalgaon, and Buldhana.",
     teamEyebrow: "The Crew",
     teamHeadline: "Meet The Creative Unit",
     teamLead:
       "A multidisciplinary team in Chhatrapati Sambhajinagar combining strategy, on-set cinematography, design, tech, and performance marketing under one roof.",
     teamImageSrc: "/images/about/team-the-creative-unit.jpg",
     teamImageAlt:
-      "The Creative Unit studio team collaborating together on brand campaigns and production planning",
+      "The Creative Unit studio team in Chhatrapati Sambhajinagar — Founder Shubham S. Toke, Website Developer Yash Ghodele, and crew collaborating on brand campaigns",
     teamCaption:
-      "The Creative Unit crew planning shoots, campaign calendars, and client rollouts together.",
+      "The Creative Unit (TCU) team — Founder Shubham S. Toke, Website Developer Yash Ghodele, and studio crew — planning shoots and client rollouts.",
     teamPods: [
       {
         title: "Strategy & Client Partnerships",

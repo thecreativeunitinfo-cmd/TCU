@@ -283,7 +283,7 @@ export const services: ServiceItem[] = [
     shortDescription:
       "Influencer sourcing, collaborations and campaign management.",
     summary:
-      "Through our Maharashtra creator network, we connect brands with local voices, micro-influencers, and anchors across Chhatrapati Sambhajinagar, Pune, Mumbai, and Nashik who bring authentic footfall.",
+      "Through our Maharashtra creator network, we connect brands with local voices, micro-influencers, and anchors across Chhatrapati Sambhajinagar, Pune, Mumbai, Nashik, Jalgaon, and Buldhana who bring authentic footfall.",
     accentColor: "#7DCDCB",
     subServices: [
       "Local creator & micro-influencer shortlisting",
